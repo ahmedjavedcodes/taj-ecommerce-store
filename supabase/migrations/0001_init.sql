@@ -107,3 +107,16 @@ create policy "admin all order_items" on order_items for all using (is_admin()) 
 
 -- Orders are created only through a server function (service role) that checks
 -- stock and prices on the server; anonymous users get no direct insert/select.
+
+-- API access (project created with "grant API access to new tables" off).
+-- RLS above decides which rows each role can actually see or change.
+grant usage on schema public to anon, authenticated, service_role;
+
+grant select on categories, products, product_images, variants to anon;
+
+grant select, insert, update, delete
+  on categories, products, product_images, variants, orders, order_items
+  to authenticated;
+
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
