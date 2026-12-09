@@ -1,0 +1,23 @@
+/* All TAJ brand colours live here. Never hardcode a colour in a component. */
+:root {
+  --ivory: #f7ecd4;
+  --ivory-deep: #efe2c6;
+  --burgundy: #800020;
+  --burgundy-night: #3b0a12; /* dark section background only (hero, niche wall) */
+  --oxblood: #5e0f1a; /* dark surface, second tone */
+  --hairline: #dcc8a3;
+  --accent: #c68642; /* caramel: small badges, active states. Never on the logo */
+}
+
+@theme inline {
+  --color-ivory: var(--ivory);
+  --color-ivory-deep: var(--ivory-deep);
+  --color-burgundy: var(--burgundy);
+  --color-burgundy-night: var(--burgundy-night);
+  --color-oxblood: var(--oxblood);
+  --color-hairline: var(--hairline);
+  --color-accent: var(--accent);
+
+  --font-display: var(--font-playfair);
+  --font-sans: var(--font-raleway);
+}

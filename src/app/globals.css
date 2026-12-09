@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+body {
+  background: var(--ivory);
+  color: var(--burgundy);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display), serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
