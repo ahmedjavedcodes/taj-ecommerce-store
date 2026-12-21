@@ -1,23 +1,91 @@
-/* All TAJ brand colours live here. Never hardcode a colour in a component. */
+/*
+ * All TAJ colours live here. Never hardcode a colour in a component.
+ * The palette is still a placeholder (the brand colours are not final, SPEC.md section 3),
+ * so change a value here and the whole site follows.
+ */
 :root {
-  --ivory: #f7ecd4;
+  /* SPEC.md section 3 */
+  --ink: #0e0e0e; /* text, black buttons, icons */
+  --paper: #ffffff; /* page background */
+  --muted: #5f5c56; /* secondary text */
+  --muted-2: #6b6760; /* small labels */
+  --strike: #77736b; /* compare-at (old) price */
+  --sale: #a11d2b; /* -% tag text */
+  --line: #eeebe5; /* hairline dividers */
+  --line-2: #e6e3dc; /* trust strip hairlines */
+  --placeholder: #eceae5; /* empty image boxes */
+  --placeholder-2: #f5f4f2; /* behind photos while they load */
+  --ivory: #f7f3ec; /* phone menu background */
+
+  /* Other colours the design files use */
+  --hover: #55524c; /* link hover */
+  --nav-hover: #e8837e; /* nav link hover over the hero photo */
+  --ivory-warm: #f4efe7; /* The Private List background */
+  --line-warm: #e4ddd1; /* hairlines on ivory */
+  --kicker: #6b5a45; /* small uppercase labels on ivory */
+  --body-warm: #4a4238; /* paragraphs on ivory */
+  --slot-warm: #ece6dc; /* Instagram post slots */
+  --slot-text: #5f5649;
+  --footer-text: #d8d3c8;
+  --footer-muted: #8e897f;
+  --footer-body: #bdb9b0;
+  --footer-line: #2c2c2c;
+
+  /* Legacy: still used by the old shop, bag, checkout and admin pages until they are rebuilt */
   --ivory-deep: #efe2c6;
   --burgundy: #800020;
-  --burgundy-night: #3b0a12; /* dark section background only (hero, niche wall) */
-  --oxblood: #5e0f1a; /* dark surface, second tone */
+  --burgundy-night: #3b0a12;
+  --oxblood: #5e0f1a;
   --hairline: #dcc8a3;
-  --accent: #c68642; /* caramel: small badges, active states. Never on the logo */
+  --accent: #c68642;
+  --photo: #e9e5df;
 }
 
 @theme inline {
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-muted: var(--muted);
+  --color-muted-2: var(--muted-2);
+  --color-strike: var(--strike);
+  --color-sale: var(--sale);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-placeholder: var(--placeholder);
+  --color-placeholder-2: var(--placeholder-2);
   --color-ivory: var(--ivory);
+  --color-hover: var(--hover);
+  --color-nav-hover: var(--nav-hover);
+  --color-ivory-warm: var(--ivory-warm);
+  --color-line-warm: var(--line-warm);
+  --color-kicker: var(--kicker);
+  --color-body-warm: var(--body-warm);
+  --color-slot-warm: var(--slot-warm);
+  --color-slot-text: var(--slot-text);
+  --color-footer-text: var(--footer-text);
+  --color-footer-muted: var(--footer-muted);
+  --color-footer-body: var(--footer-body);
+  --color-footer-line: var(--footer-line);
+
   --color-ivory-deep: var(--ivory-deep);
   --color-burgundy: var(--burgundy);
   --color-burgundy-night: var(--burgundy-night);
   --color-oxblood: var(--oxblood);
   --color-hairline: var(--hairline);
   --color-accent: var(--accent);
+  --color-photo: var(--photo);
 
-  --font-display: var(--font-playfair);
-  --font-sans: var(--font-raleway);
+  --font-sans: var(--font-archivo);
+  --font-display: var(--font-archivo);
+  --font-script: var(--font-imperial-script);
 }
+
+/* The design's one breakpoint: phone layout at 700px and below. Use as `phone:`. */
+@custom-variant phone (@media (max-width: 700px));
+/* The header has room for the full desktop menu only from 1100px; below that it uses the phone layout. */
+@custom-variant navc (@media (max-width: 1099px));
+/* Tablets and small laptop windows, between the phone and desktop layouts. */
+@custom-variant mid (@media (min-width: 701px) and (max-width: 1023px));
+/* Everything wider than a phone. */
+@custom-variant desk (@media (min-width: 701px));
+/* Desktop with a mouse: product row arrows show on hover only here. */
+@custom-variant hover-desk (@media (hover: hover) and (min-width: 701px));

@@ -2,16 +2,182 @@
 @import "../styles/tokens.css";
 
 body {
-  background: var(--ivory);
-  color: var(--burgundy);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-sans), system-ui, sans-serif;
+  /* The design uses the browser's normal line height, not Tailwind's 1.5 */
+  line-height: normal;
 }
 
-h1, h2, h3 {
-  font-family: var(--font-display), serif;
+*:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Product rows scroll sideways with no visible scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Bottom sheets are centred with left: 50%, so the slide keeps the -50% x offset. */
+@keyframes sheet-up {
+  from {
+    transform: translate(-50%, 100%);
+  }
+  to {
+    transform: translate(-50%, 0);
+  }
+}
+@keyframes heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.28);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes badge-bump {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+/* Hearting a bag: the heart pops once (any button that says it is pressed). */
+button[aria-pressed="true"] > .heart-icon {
+  animation: heart-pop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Page transitions (React <ViewTransition>): quick and soft. */
+::view-transition-group(*) {
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.25s;
+}
+
+/* Quick view photo: once a short window squeezes it wider than tall, show the whole bag, uncropped. */
+.qv-photo {
+  container-type: size;
+}
+@container (min-aspect-ratio: 1 / 1) {
+  .qv-photo img {
+    object-fit: contain !important;
+  }
+}
+
+/*
+ * Minimal scroll animation (owner's request): as a block enters the screen it rises 20px and
+ * fades in, tied to the scroll position (CSS scroll-driven animation, no JavaScript, so nothing
+ * is ever hidden if it doesn't run). Browsers without support, and reduced motion, show it still.
+ */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal] {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-fill {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+@keyframes bag-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes menu-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes menu-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
   * {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;

@@ -40,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw product photos before import (scripts/import-photos.mjs)
+/photos-incoming/
+
+# Local database backups (may contain old supplier names); never committed
+/backups/

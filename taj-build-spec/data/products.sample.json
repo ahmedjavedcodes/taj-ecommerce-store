@@ -1,0 +1,236 @@
+[
+  {
+    "name": "Butterfly floral top-handle bag",
+    "price": "[PRICE]",
+    "compare_at": null,
+    "tags": [
+      "New"
+    ],
+    "sold_out": false,
+    "images": [
+      "images/product-butterfly-floral-top-handle.jpg"
+    ],
+    "colours": [
+      {
+        "name": "Lilac floral",
+        "hex": "#C9C3E0",
+        "images": []
+      },
+      {
+        "name": "Rose floral",
+        "hex": "#F0C8CF",
+        "images": [
+          "images/product-rose-floral-top-handle.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Rose floral top-handle bag",
+    "price": "[PRICE]",
+    "compare_at": null,
+    "tags": [
+      "New"
+    ],
+    "sold_out": false,
+    "images": [
+      "images/product-rose-floral-top-handle.jpg"
+    ],
+    "colours": [
+      {
+        "name": "Rose floral",
+        "hex": "#F0C8CF",
+        "images": []
+      },
+      {
+        "name": "Lilac floral",
+        "hex": "#C9C3E0",
+        "images": [
+          "images/product-butterfly-floral-top-handle.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Chocolate top-handle bag",
+    "price": "[PRICE]",
+    "compare_at": null,
+    "tags": [
+      "New"
+    ],
+    "sold_out": false,
+    "images": [
+      "images/product-chocolate-top-handle.jpg"
+    ],
+    "colours": [
+      {
+        "name": "Chocolate",
+        "hex": "#5A3A2A",
+        "images": []
+      },
+      {
+        "name": "Black",
+        "hex": "#0E0E0E",
+        "images": [
+          "images/product-black-top-handle.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Black top-handle bag",
+    "price": "[PRICE]",
+    "compare_at": null,
+    "tags": [
+      "New"
+    ],
+    "sold_out": false,
+    "images": [
+      "images/product-black-top-handle.jpg"
+    ],
+    "colours": [
+      {
+        "name": "Black",
+        "hex": "#0E0E0E",
+        "images": []
+      },
+      {
+        "name": "Chocolate",
+        "hex": "#5A3A2A",
+        "images": [
+          "images/product-chocolate-top-handle.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Crystal teddy clutch",
+    "price": "Rs.23,500",
+    "compare_at": "Rs.30,000",
+    "tags": [
+      "New",
+      "-22%"
+    ],
+    "sold_out": false,
+    "images": [],
+    "colours": []
+  },
+  {
+    "name": "Watermelon crystal clutch",
+    "price": "Rs.25,500",
+    "compare_at": "Rs.35,000",
+    "tags": [
+      "New",
+      "-27%"
+    ],
+    "sold_out": false,
+    "images": [],
+    "colours": []
+  },
+  {
+    "name": "Crystal star clutch",
+    "price": "Rs.15,500",
+    "compare_at": null,
+    "tags": [
+      "Sold out"
+    ],
+    "sold_out": true,
+    "images": [],
+    "colours": [
+      {
+        "name": "Gold",
+        "hex": "#D9B95A",
+        "images": []
+      },
+      {
+        "name": "Silver",
+        "hex": "#BDBDBD",
+        "images": []
+      }
+    ]
+  },
+  {
+    "name": "Crystal bear clutch",
+    "price": "Rs.15,500",
+    "compare_at": "Rs.22,500",
+    "tags": [
+      "-31%"
+    ],
+    "sold_out": false,
+    "images": [],
+    "colours": [
+      {
+        "name": "Gold",
+        "hex": "#D9B95A",
+        "images": []
+      },
+      {
+        "name": "Silver",
+        "hex": "#BDBDBD",
+        "images": []
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "images": []
+      },
+      {
+        "name": "Black",
+        "hex": "#0E0E0E",
+        "images": []
+      }
+    ]
+  },
+  {
+    "name": "Crystal swan clutch",
+    "price": "Rs.15,500",
+    "compare_at": null,
+    "tags": [],
+    "sold_out": false,
+    "images": [],
+    "colours": []
+  },
+  {
+    "name": "Crystal butterfly wing clutch",
+    "price": "Rs.49,500",
+    "compare_at": "Rs.65,000",
+    "tags": [
+      "-24%"
+    ],
+    "sold_out": false,
+    "images": [],
+    "colours": []
+  },
+  {
+    "name": "Crystal cat clutch",
+    "price": "Rs.15,500",
+    "compare_at": "Rs.19,500",
+    "tags": [
+      "-21%"
+    ],
+    "sold_out": false,
+    "images": [],
+    "colours": [
+      {
+        "name": "Gold",
+        "hex": "#D9B95A",
+        "images": []
+      },
+      {
+        "name": "Silver",
+        "hex": "#BDBDBD",
+        "images": []
+      },
+      {
+        "name": "White",
+        "hex": "#FFFFFF",
+        "images": []
+      },
+      {
+        "name": "Black",
+        "hex": "#0E0E0E",
+        "images": []
+      }
+    ]
+  }
+]
