@@ -33,11 +33,7 @@ export function ProductCard({ product: p, variant = "row" }: { product: Product;
   const light = !grid && p.iconTone === "light";
 
   return (
-    <article
-      data-reveal={grid ? true : undefined}
-      // Grid: the whole card (4:5 photo + name and price, about 320px of page chrome) fits in the window,
-      // so big 2-across cards never need a scroll to read; it is centred in its column.
-      className={`group/card ${grid ? "mx-auto flex w-full max-w-[calc((100svh-320px)*0.8)] min-w-0 flex-col" : "flex flex-[0_0_clamp(230px,24%,360px)] snap-start flex-col"}`}>
+    <article data-reveal={grid ? true : undefined} className={`group/card ${grid ? "flex min-w-0 flex-col" : "flex flex-[0_0_clamp(230px,24%,360px)] snap-start flex-col"}`}>
       <div className="relative">
         <Link href={href} tabIndex={-1} aria-hidden="true" className="block overflow-hidden">
           {/* Same name as the product page photo, so the photo glides from the card into the page. */}

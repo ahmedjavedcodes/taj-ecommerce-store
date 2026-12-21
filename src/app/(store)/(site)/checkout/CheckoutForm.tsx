@@ -15,7 +15,7 @@ import { placeOrder, type CheckoutState } from "./actions";
 const box =
   "peer block w-full rounded-none border border-line-2 bg-paper px-4 pt-[22px] pb-[8px] text-[16px] text-ink outline-none transition-colors placeholder-transparent focus:border-ink aria-[invalid=true]:border-sale";
 const floatLabel =
-  "pointer-events-none absolute top-[7px] left-4 text-[12px] text-muted transition-all peer-placeholder-shown:top-[17px] peer-placeholder-shown:text-[16px] peer-focus:top-[7px] peer-focus:text-[12px]";
+  "pointer-events-none absolute top-[7px] right-4 left-4 truncate text-[12px] text-muted transition-all peer-placeholder-shown:top-[17px] peer-placeholder-shown:text-[16px] peer-focus:top-[7px] peer-focus:text-[12px]";
 const sectionTitle = "m-0 text-[15px] font-semibold tracking-[0.06em] uppercase";
 
 function Field({
@@ -286,10 +286,9 @@ export function CheckoutForm() {
           <Field name="area" label="Area / society (e.g. DHA Phase 5)" autoComplete="address-level3" error={errors.area} />
           <Field
             name="address"
-            label="Full address: house, street, block"
+            label="Full address (e.g. House 24, Street 7, Block K)"
             autoComplete="street-address"
             error={errors.address}
-            hint="Example: House 24, Street 7, Block K, near Jamia Masjid"
           />
           <Field name="notes" label="Notes for us (optional)" textarea error={errors.notes} />
         </section>

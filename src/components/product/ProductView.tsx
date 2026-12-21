@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useId, useRef, useState, ViewTransition } from "react";
+import { useEffect, useId, useRef, useState, ViewTransition } from "react";
 import { useBag } from "@/components/bag/BagProvider";
 import { DeliveryEstimate } from "@/components/bag/DeliveryEstimate";
 import { DELIVERY_CHARGE, DELIVERY_DAYS, FREE_DELIVERY_FROM } from "@/lib/delivery";
@@ -19,7 +19,9 @@ const tabBody = "flex flex-col gap-2 text-[14px] leading-[1.6] text-[#3F3C37]";
 
 /**
  * Product page (SPEC.md 6.6, design: product.html). Desktop: thumbnails stacked on the left, the
- * 4:5 photo beside them (fitting the window), a sticky 460px info column on the right. Phone: photo full width, info below. Tablet (701-1023px): stacked like
+ * 4:5 photo beside them (fitting the window), a sticky 460px info column on the right.
+ * Phone: the photo is a little shorter than 4:5 when needed, so the name, price and colour row show
+ * on the first screen above the fixed Add to bag / Buy it now bar. Phone: photo full width, info below. Tablet (701-1023px): stacked like
  * the phone layout, centred at up to 640px wide, so the photo isn't squeezed by the info column. Tap the photo for the next one.
  */
 export function ProductView({
@@ -50,6 +52,19 @@ export function ProductView({
   const col = p.colours[colour];
   const line = lineFor(p, colour);
   const go = (n: number) => setImg((n + photos.length) % photos.length);
+  const addToBag = () => line && flyToBag(photoBox.current?.getBoundingClientRect(), line.image).then(() => add(line));
+  const buyNow = () => {
+    if (!line) return;
+    add(line, { open: false });
+    router.push("/checkout");
+  };
+  // Phone and tablet: the buttons live in a bar fixed to the bottom of the screen (owner's request);
+  // the page gets room at the bottom so the bar never covers the footer.
+  useEffect(() => {
+    document.documentElement.classList.add("has-buy-bar");
+    return () => document.documentElement.classList.remove("has-buy-bar");
+  }, []);
+
   const details = [
     ...(p.details ?? []),
     "Size: [W × H × D cm]",
@@ -119,7 +134,7 @@ export function ProductView({
               }
             }}
             aria-label={`Next photo, ${k + 1} of ${photos.length}`}
-            className="relative block aspect-[4/5] w-full cursor-pointer touch-pan-y border-none bg-placeholder p-0"
+            className="relative block aspect-[4/5] w-full cursor-pointer touch-pan-y border-none bg-placeholder p-0 phone:aspect-auto phone:h-[clamp(270px,calc(100svh-410px),125vw)]"
           >
             {/* The first photo shares its name with the card photo, so it glides in from the card. */}
             <ViewTransition
@@ -255,17 +270,22 @@ export function ProductView({
           </p>
         </div>
 
-        <div className="flex flex-col gap-[10px]">
+        {/* Phone and tablet: favourites scrolls with the page (only the buy buttons are fixed). */}
+        <button
+          type="button"
+          onClick={toggleFav}
+          aria-pressed={fav}
+          className={buttonClass("outline", "lg", "h-12 w-full min-[1024px]:hidden")}
+        >
+          <HeartIcon size={18} strokeWidth={1.4} filled={fav} />
+          {fav ? "Saved to favourites" : "Add to favourites"}
+        </button>
+
+        <div className="flex flex-col gap-[10px] max-[1023px]:hidden">
           <div className="flex gap-[10px]">
             <button
               type="button"
-              onClick={() =>
-                line &&
-                flyToBag(
-                  photoBox.current?.getBoundingClientRect(),
-                  line.image,
-                ).then(() => add(line))
-              }
+              onClick={addToBag}
               disabled={!line}
               className={buttonClass("dark", "xl", "flex-[1_1_auto]")}
             >
@@ -306,11 +326,7 @@ export function ProductView({
             <button
               type="button"
               disabled={!line}
-              onClick={() => {
-                if (!line) return;
-                add(line, { open: false });
-                router.push("/checkout");
-              }}
+              onClick={buyNow}
               className={buttonClass("outline", "xl")}
             >
               Buy it now
@@ -458,6 +474,23 @@ export function ProductView({
               );
             })}
           </div>
+        )}
+      </div>
+      {/* Phone and tablet: Add to bag and Buy it now always visible at the bottom of the screen. */}
+      <div className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-line bg-paper px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] min-[1024px]:hidden">
+        <button type="button" onClick={addToBag} disabled={!line} className={buttonClass("dark", "lg", "h-12 min-w-0 flex-1 px-3")}>
+          {p.soldOut ? "Sold out" : "Add to bag"}
+        </button>
+        {p.soldOut ? (
+          backHref ? (
+            <a href={backHref} target="_blank" rel="noopener" className={buttonClass("outline", "lg", "h-12 min-w-0 flex-1 px-3 text-[14px]")}>
+              Tell me when back
+            </a>
+          ) : null
+        ) : (
+          <button type="button" onClick={buyNow} disabled={!line} className={buttonClass("outline", "lg", "h-12 min-w-0 flex-1 px-3")}>
+            Buy it now
+          </button>
         )}
       </div>
     </div>
