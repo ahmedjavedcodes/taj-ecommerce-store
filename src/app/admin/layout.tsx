@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "./actions";
+import { NoTrack } from "./NoTrack";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
@@ -10,6 +11,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   return (
     <>
+      <NoTrack />
       {user && (
         <header className="flex items-center justify-between border-b border-hairline px-6 py-3">
           <nav className="flex items-center gap-6 text-sm">
@@ -18,6 +20,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             </Link>
             <Link href="/admin">Bags</Link>
             <Link href="/admin/products/new">Add bag</Link>
+            <Link href="/admin/visitors">Visitors</Link>
           </nav>
           <form action={signOut} className="flex items-center gap-4 text-sm">
             <span className="opacity-70">{user.email}</span>

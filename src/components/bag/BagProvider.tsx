@@ -1,5 +1,7 @@
 "use client";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { trackAddToBag } from "@/lib/pixels";
+import { bagData, track } from "@/lib/track";
 
 /** One line in the bag: a bag in one colour. */
 export type CartLine = {
@@ -53,11 +55,37 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
     if (loaded) localStorage.setItem(KEY, JSON.stringify(lines));
   }, [lines, loaded]);
 
+  // Visitor tracking: what was added or taken out, with the whole bag. Skips loading the saved bag,
+  // changes made in another tab (that tab records them) and emptying the bag after an order.
+  const prev = useRef<CartLine[] | null>(null);
+  const silent = useRef(false);
+  useEffect(() => {
+    if (!loaded) return;
+    const before = prev.current;
+    prev.current = lines;
+    if (before === null || silent.current) {
+      silent.current = false;
+      return;
+    }
+    const data = bagData(lines);
+    for (const l of lines) {
+      const was = before.find((b) => b.variantId === l.variantId)?.qty ?? 0;
+      if (l.qty > was) track("add_to_bag", { product: l.slug, data: { ...data, name: l.name, colour: l.colour, price: l.price } });
+      else if (l.qty < was) track("remove_from_bag", { product: l.slug, data: { ...data, name: l.name, colour: l.colour } });
+    }
+    for (const b of before) {
+      if (!lines.some((l) => l.variantId === b.variantId)) {
+        track("remove_from_bag", { product: b.slug, data: { ...data, name: b.name, colour: b.colour } });
+      }
+    }
+  }, [lines, loaded]);
+
   // Keep several open tabs in step.
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
       if (e.key !== KEY) return;
       try {
+        silent.current = true;
         setLines(JSON.parse(e.newValue || "[]"));
       } catch {}
     };
@@ -73,6 +101,10 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
       if (found) return ls.map((l) => (l === found ? { ...l, ...line, qty: Math.min(l.qty + 1, cap) } : l));
       return [...ls, { ...line, qty: 1 }];
     });
+    // Every add goes through here (product page, card, quick view, bag suggestions), so it is tracked once here.
+    if (Math.min(line.max, MAX_PER_LINE) >= 1) {
+      trackAddToBag({ id: line.slug, name: line.name, price: line.price, qty: 1, colour: line.colour });
+    }
     if (opts?.open !== false) setOpen(true);
   }, []);
 
@@ -85,7 +117,10 @@ export function BagProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const remove = useCallback((variantId: string) => setLines((ls) => ls.filter((l) => l.variantId !== variantId)), []);
-  const clear = useCallback(() => setLines([]), []);
+  const clear = useCallback(() => {
+    silent.current = true;
+    setLines([]);
+  }, []);
 
   const value = useMemo<Bag>(
     () => ({

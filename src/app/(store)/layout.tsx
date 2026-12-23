@@ -2,6 +2,8 @@ import { BagDrawer } from "@/components/bag/BagDrawer";
 import { BagProvider } from "@/components/bag/BagProvider";
 import { ViewTransition } from "react";
 import { Footer } from "@/components/layout/Footer";
+import { Pixels } from "@/components/analytics/Pixels";
+import { VisitTracker } from "@/components/analytics/VisitTracker";
 import { getRow } from "@/lib/products";
 
 /**
@@ -23,6 +25,8 @@ export default function StoreLayout({ children }: { children: React.ReactNode })
         <Footer />
       </div>
       <BagDrawer newArrivals={getRow("newArrivals")} />
+      <Pixels />
+      <VisitTracker />
     </BagProvider>
   );
 }

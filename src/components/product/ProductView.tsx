@@ -13,6 +13,8 @@ import { HeartIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { useFavourite } from "@/lib/favourites";
 import { galleryFor, lineFor, type Product } from "@/lib/products";
+import { trackViewProduct } from "@/lib/pixels";
+import { track } from "@/lib/track";
 
 const TABS = ["Details", "Delivery & returns", "Questions"] as const;
 const tabBody = "flex flex-col gap-2 text-[14px] leading-[1.6] text-[#3F3C37]";
@@ -58,6 +60,13 @@ export function ProductView({
     add(line, { open: false });
     router.push("/checkout");
   };
+  // Product viewed: once on opening, and again when another colour is picked.
+  const viewPrice = line?.price;
+  const viewColour = col?.name;
+  useEffect(() => {
+    trackViewProduct({ id: p.slug, name: p.name, price: viewPrice ?? 0, colour: viewColour });
+    track("view_product", { product: p.slug, data: { name: p.name, colour: viewColour, price: viewPrice ?? 0 } });
+  }, [p.slug, p.name, viewPrice, viewColour]);
   // Phone and tablet: the buttons live in a bar fixed to the bottom of the screen (owner's request);
   // the page gets room at the bottom so the bar never covers the footer.
   useEffect(() => {

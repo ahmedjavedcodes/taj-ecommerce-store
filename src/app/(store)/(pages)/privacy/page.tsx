@@ -21,12 +21,26 @@ export default function Privacy() {
             When you place an order we keep your name, mobile number, city, address and the bags you ordered. We do not
             ask for card details, and you do not need an account.
           </p>
+          <p className="mt-3">
+            At checkout, once you have typed your mobile number, we keep your name, number and city even if you don&apos;t
+            finish the order. Your address and notes are only kept if you place the order.
+          </p>
+          <p className="mt-3">
+            We also record how the shop is used: which pages and bags are viewed, what goes in the bag, and roughly where
+            visitors come from (for example Instagram, and their city). This is linked to a random code in your browser,
+            not to your name.
+          </p>
         </section>
         <section>
           <h2 className="font-display mb-2 text-2xl">Why</h2>
           <p>
-            Only to confirm your order, deliver it and help if something goes wrong. We do not sell your details or use
-            them for advertising.
+            To confirm your order, deliver it and help if something goes wrong. If you leave checkout without ordering, we
+            may message you once on WhatsApp to help you finish it. Knowing how the shop is used helps us improve it. We do
+            not sell your details.
+          </p>
+          <p className="mt-3">
+            When we advertise on Instagram, Facebook, TikTok or Google, their tools on this site note pages viewed, bags
+            added and orders placed, so we can see which ads work. They are not given your name, number or address.
           </p>
         </section>
         <section>

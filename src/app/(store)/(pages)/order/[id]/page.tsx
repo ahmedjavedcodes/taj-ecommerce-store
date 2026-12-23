@@ -8,6 +8,7 @@ import { ClearCart } from "./ClearCart";
 import { SuccessCheck } from "./SuccessCheck";
 import { Rise } from "./Rise";
 import { CopyButton } from "./CopyButton";
+import { TrackPurchase } from "./TrackPurchase";
 
 export const metadata: Metadata = { title: "Your order", robots: { index: false } };
 
@@ -56,6 +57,20 @@ async function Order({ params, searchParams }: Pick<PageProps<"/order/[id]">, "p
   return (
     <>
       {placed && <ClearCart />}
+      {placed && (
+        <TrackPurchase
+          orderId={id}
+          orderNo={o.order_no}
+          total={o.total_pkr}
+          items={items.map((i) => ({
+            id: i.variants.products.slug,
+            name: i.variants.products.name,
+            price: i.unit_price_pkr,
+            qty: i.qty,
+            colour: i.variants.colour_name,
+          }))}
+        />
+      )}
       {placed ? <SuccessCheck /> : null}
       <Rise delay={placed ? 1.1 : 0}>
         <h1 className="font-display mt-6 text-5xl leading-tight md:text-7xl">Thank you, {firstName}.</h1>

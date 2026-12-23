@@ -1,15 +1,17 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useActionState, useEffect, useRef, useState } from "react";
+import { useActionState, useCallback, useEffect, useRef, useState } from "react";
 import { useBag, type CartLine } from "@/components/bag/BagProvider";
 import { buttonClass } from "@/components/ui/Button";
 import { DELIVERY_CHARGE, deliveryFor, FREE_DELIVERY_FROM } from "@/lib/delivery";
 import { FreeDeliveryBar } from "@/components/bag/FreeDeliveryBar";
 import { DeliveryEstimate } from "@/components/bag/DeliveryEstimate";
 import { formatPKR } from "@/lib/format";
-import { checkoutSchema, CITIES, fieldErrors, OTHER_CITY, type CheckoutErrors } from "@/lib/validation";
+import { checkoutSchema, CITIES, fieldErrors, normalisePKMobile, OTHER_CITY, type CheckoutErrors } from "@/lib/validation";
 import { placeOrder, type CheckoutState } from "./actions";
+import { trackStartCheckout } from "@/lib/pixels";
+import { bagData, track } from "@/lib/track";
 
 /** Square, thin-bordered field with its label inside the box (it moves up once there is a value). */
 const box =
@@ -147,6 +149,54 @@ export function CheckoutForm() {
   const [city, setCity] = useState<string>("Lahore");
   const [showSummary, setShowSummary] = useState(false);
   const errors = { ...(state.fields ?? {}), ...(clientErrors ?? {}) };
+  // Checkout started: once, as soon as the saved bag has loaded with something in it.
+  const startTracked = useRef(false);
+  useEffect(() => {
+    if (startTracked.current || lines.length === 0) return;
+    startTracked.current = true;
+    trackStartCheckout(lines.map((l) => ({ id: l.slug, name: l.name, price: l.price, qty: l.qty, colour: l.colour })));
+    track("checkout", { data: bagData(lines) });
+  }, [lines]);
+  // Visitor tracking: started typing their details, and filled them all in. What they type is never sent.
+  const detailsTracked = useRef<{ started?: boolean; ready?: boolean }>({});
+  const onDetailsInput = () => {
+    if (detailsTracked.current.started) return;
+    detailsTracked.current.started = true;
+    track("checkout_details");
+  };
+  // Abandoned checkouts: once the number is a valid mobile, save name, number and city so we can
+  // help on WhatsApp if the order isn't placed (said under the number box). Sent again only if they change.
+  const contactSent = useRef("");
+  const sendContact = useCallback(() => {
+    const form = formRef.current;
+    if (!form) return;
+    const fd = new FormData(form);
+    const phone = normalisePKMobile(String(fd.get("phone") ?? ""));
+    if (!phone) return;
+    const cityValue = String(fd.get("city") ?? "");
+    const contact = {
+      phone,
+      name: String(fd.get("name") ?? "").trim().slice(0, 60),
+      city: (cityValue === OTHER_CITY ? String(fd.get("otherCity") ?? "") : cityValue).trim().slice(0, 60),
+    };
+    const key = JSON.stringify(contact);
+    if (key === contactSent.current) return;
+    contactSent.current = key;
+    track("checkout_contact", { data: contact });
+  }, []);
+  useEffect(() => {
+    sendContact();
+  }, [city, sendContact]);
+  useEffect(() => {
+    // Closing the tab straight from the number box never blurs it.
+    window.addEventListener("pagehide", sendContact);
+    return () => window.removeEventListener("pagehide", sendContact);
+  }, [sendContact]);
+  useEffect(() => {
+    if (missing !== 0 || detailsTracked.current.ready || !detailsTracked.current.started) return;
+    detailsTracked.current.ready = true;
+    track("checkout_ready");
+  }, [missing]);
   // Re-check once on load (the browser may have filled saved details in) and after a city change.
   useEffect(() => {
     recheck();
@@ -216,11 +266,15 @@ export function CheckoutForm() {
         ref={formRef}
         id="co-form"
         action={action}
-        onInput={recheck}
+        onInput={() => {
+          recheck();
+          onDetailsInput();
+        }}
         onChange={recheck}
         onBlur={(e) => {
           const name = (e.target as unknown as { name?: string }).name;
           if (name && name !== "items" && name !== "website" && name !== "payment") checkField(name);
+          if (name === "phone" || name === "name" || name === "otherCity") sendContact();
         }}
         noValidate
         onSubmit={(e) => {
@@ -253,7 +307,7 @@ export function CheckoutForm() {
             inputMode="tel"
             autoComplete="tel"
             error={errors.phone}
-            hint="We'll confirm your order on this number on WhatsApp."
+            hint="We'll confirm your order on this number on WhatsApp. We keep it once you've typed it, so we can help if your order doesn't go through."
           />
           <div className="flex flex-col gap-1">
             <div className="relative">
