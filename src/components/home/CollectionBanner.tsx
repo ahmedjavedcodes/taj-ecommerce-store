@@ -33,8 +33,10 @@ export function CollectionBanner({
   softOnPhone?: boolean;
 }) {
   return (
+    // Desktop: full width but shorter (2:1, owner's request); the photo is trimmed top and bottom,
+    // never stretched. It uses the 2x enlargement, so it stays sharp. Phone: the full 9:16 photo.
     <section aria-label={title}>
-      <div className="relative aspect-[16/9] max-h-[860px] w-full overflow-hidden bg-[#E9E4DA] phone:aspect-[9/16] phone:max-h-none">
+      <div className="relative aspect-[2/1] w-full overflow-hidden bg-[#E9E4DA] phone:aspect-[9/16]">
         <ArtImage {...shot} alt={alt} />
         <div className={`pointer-events-none absolute inset-0 ${gradDesktop} ${softOnPhone ? gradPhoneSoft : gradPhone}`} />
         <div data-reveal className="absolute top-1/2 left-14 z-[1] flex max-w-[460px] -translate-y-1/2 flex-col items-start gap-[14px] text-left text-paper phone:top-11 phone:right-0 phone:bottom-9 phone:left-0 phone:max-w-none phone:translate-y-0 phone:items-center phone:px-5 phone:text-center">

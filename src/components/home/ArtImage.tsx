@@ -50,14 +50,16 @@ export function ArtImage({
 
 const wide = (name: string): Shot => ({ src: `/images/${name}-16x9.jpg`, width: 1344, height: 756 });
 const tall = (name: string): Shot => ({ src: `/images/${name}-9x16.jpg`, width: 756, height: 1344 });
+/** Banners use the 2x enlargement (scripts/upscale-banners.mjs) so retina desktops stay crisp. */
+const wide2x = (name: string): Shot => ({ src: `/images/${name}-16x9@2x.jpg`, width: 2688, height: 1512 });
 
 export const shots = {
   heroClutches: { desktop: wide("hero-clutches"), phonePosition: "57% 50%" },
   heroPremium: { desktop: wide("hero-premium"), phone: tall("hero-premium") },
   heroTotes: { desktop: wide("hero-totes"), phone: tall("hero-totes") },
   heroCrossBody: { desktop: wide("hero-crossbody"), phonePosition: "64% 50%" },
-  floral: { desktop: wide("banner-floral"), phone: tall("banner-floral") },
-  crystal: { desktop: wide("banner-crystal"), phone: tall("banner-crystal") },
-  totes: { desktop: wide("banner-totes"), phone: tall("banner-totes") },
-  curve: { desktop: wide("banner-curve"), phone: tall("banner-curve") },
+  floral: { desktop: wide2x("banner-floral"), phone: tall("banner-floral") },
+  crystal: { desktop: wide2x("banner-crystal"), phone: tall("banner-crystal") },
+  totes: { desktop: wide2x("banner-totes"), phone: tall("banner-totes") },
+  curve: { desktop: wide2x("banner-curve"), phone: tall("banner-curve") },
 };
