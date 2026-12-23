@@ -44,14 +44,6 @@ const slides: Slide[] = [
     cta: "Shop Totes",
     href: categoryLinks.totes.href,
   },
-  {
-    shot: shots.heroCrossBody,
-    alt: "Chestnut cross-body bag worn over an ivory coat on an escalator",
-    script: "Hands free, all day",
-    title: "The Cross-body Collection",
-    cta: "Shop Cross-body",
-    href: categoryLinks.crossBody.href,
-  },
 ];
 
 /** The open slide's text rises into place, one line after another, as the photo arrives. */
@@ -66,7 +58,7 @@ const fadeSide =
 /**
  * Hero slideshow (SPEC.md 6.2). Slides move sideways (owner's request); a touch swipe drags them. Its height is the design's 880px (760px on phone) but never taller
  * than the window, so the whole hero, button included, is visible without scrolling.
- * 4 slides, 6 seconds each, looping. Thin dashes under it:
+ * 3 slides (Cross-body removed at the owner's request), 6 seconds each, looping. Thin dashes under it:
  * the open slide's dash is long and fills over the 6 seconds; tapping a dash jumps there.
  * Swipe on phone. Pauses while the tab is hidden; no autoplay with reduced motion.
  */

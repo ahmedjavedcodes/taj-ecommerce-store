@@ -27,6 +27,9 @@ export function ArtImage({
   const phoneSet = phone ? getImageProps({ ...common, ...phone }).props.srcSet : undefined;
   const { props } = getImageProps({
     ...common,
+    // With no tall photo, a phone shows only a narrow slice of the wide one at full screen height,
+    // so it needs the full-size original (a 100vw request would fetch a smaller, blurrier copy).
+    sizes: phonePosition ? "(max-width: 700px) 400vw, 100vw" : "100vw",
     ...desktop,
     loading: eager ? "eager" : "lazy",
     fetchPriority: eager ? "high" : undefined,
