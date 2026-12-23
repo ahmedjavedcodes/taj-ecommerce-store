@@ -65,6 +65,18 @@ function QuickViewSheet({ product: p, onClose }: { product: Product; onClose: ()
 
   const go = (n: number) => setImg((n + photos.length) % photos.length);
 
+  // Keep the selected thumbnail in view when the big photo is swiped or tapped.
+  const thumbRow = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = thumbRow.current;
+    const t = row?.querySelector<HTMLElement>(`[data-thumb="${k}"]`);
+    if (!row || !t) return;
+    const left = t.offsetLeft - row.offsetLeft;
+    if (left < row.scrollLeft + 20 || left + t.offsetWidth > row.scrollLeft + row.clientWidth - 20) {
+      row.scrollTo({ left: left - (row.clientWidth - t.offsetWidth) / 2, behavior: "smooth" });
+    }
+  }, [k, colour]);
+
   // Lock page scroll, start focus inside, close on Esc and keep Tab inside the sheet.
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -198,10 +210,13 @@ function QuickViewSheet({ product: p, onClose }: { product: Product; onClose: ()
           </div>
 
           <div className="flex flex-none flex-col gap-5 px-5 pt-4 pb-6 [@media(max-height:700px)]:gap-4 [@media(max-height:700px)]:pt-3 [@media(max-height:700px)]:pb-4">
-            <div className="flex gap-2">
+            {/* More photos than fit across a phone: the row swipes sideways (no scrollbar), edge to edge,
+                with room for the selected photo's outline. */}
+            <div ref={thumbRow} className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto overscroll-x-contain px-5 py-[3px]">
               {photos.map((ph, j) => (
                 <button
                   key={`${colour}-${j}`}
+                  data-thumb={j}
                   type="button"
                   onClick={() => setImg(j)}
                   aria-label={`Photo ${j + 1}`}
