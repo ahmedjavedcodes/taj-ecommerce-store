@@ -11,6 +11,8 @@ export type ProductColour = {
   hex: string;
   /** Photos of this colour. Empty means it uses the product's own photos. */
   images: string[];
+  /** The photo to show when this colour is picked on a card. Missing = the card keeps its current photo. */
+  cover?: string;
 };
 
 export type SampleProduct = {
@@ -48,17 +50,20 @@ export const sampleProducts: SampleProduct[] = [
       {
         "name": "Gold",
         "hex": "#F2D04B",
-        "images": []
+        "images": [],
+        "cover": "/products/rose-flower-crystal-clutch/2.webp"
       },
       {
         "name": "Silver",
         "hex": "#BDBDBD",
-        "images": []
+        "images": [],
+        "cover": "/products/rose-flower-crystal-clutch/3.webp"
       },
       {
         "name": "Black",
         "hex": "#000000",
-        "images": []
+        "images": [],
+        "cover": "/products/rose-flower-crystal-clutch/4.webp"
       }
     ],
     "iconTone": "dark"
@@ -78,42 +83,7 @@ export const sampleProducts: SampleProduct[] = [
       "/products/bow-crystal-clutch/3.webp",
       "/products/bow-crystal-clutch/4.webp",
       "/products/bow-crystal-clutch/5.webp",
-      "/products/bow-crystal-clutch/6.webp",
-      "/products/bow-crystal-clutch/7.webp",
-      "/products/bow-crystal-clutch/8.webp",
-      "/products/bow-crystal-clutch/9.webp",
-      "/products/bow-crystal-clutch/10.webp",
-      "/products/bow-crystal-clutch/11.webp",
-      "/products/bow-crystal-clutch/12.webp",
-      "/products/bow-crystal-clutch/13.webp",
-      "/products/bow-crystal-clutch/14.webp",
-      "/products/bow-crystal-clutch/15.webp",
-      "/products/bow-crystal-clutch/16.webp",
-      "/products/bow-crystal-clutch/17.webp",
-      "/products/bow-crystal-clutch/18.webp",
-      "/products/bow-crystal-clutch/19.webp",
-      "/products/bow-crystal-clutch/20.webp",
-      "/products/bow-crystal-clutch/21.webp",
-      "/products/bow-crystal-clutch/22.webp",
-      "/products/bow-crystal-clutch/23.webp",
-      "/products/bow-crystal-clutch/24.webp",
-      "/products/bow-crystal-clutch/25.webp",
-      "/products/bow-crystal-clutch/26.webp",
-      "/products/bow-crystal-clutch/27.webp",
-      "/products/bow-crystal-clutch/28.webp",
-      "/products/bow-crystal-clutch/29.webp",
-      "/products/bow-crystal-clutch/30.webp",
-      "/products/bow-crystal-clutch/31.webp",
-      "/products/bow-crystal-clutch/32.webp",
-      "/products/bow-crystal-clutch/33.webp",
-      "/products/bow-crystal-clutch/34.webp",
-      "/products/bow-crystal-clutch/35.webp",
-      "/products/bow-crystal-clutch/36.webp",
-      "/products/bow-crystal-clutch/37.webp",
-      "/products/bow-crystal-clutch/38.webp",
-      "/products/bow-crystal-clutch/39.webp",
-      "/products/bow-crystal-clutch/40.webp",
-      "/products/bow-crystal-clutch/41.webp"
+      "/products/bow-crystal-clutch/6.webp"
     ],
     "colours": [],
     "iconTone": "dark"
@@ -133,16 +103,7 @@ export const sampleProducts: SampleProduct[] = [
       "/products/teddy-bear-crystal-clutch/3.webp",
       "/products/teddy-bear-crystal-clutch/4.webp",
       "/products/teddy-bear-crystal-clutch/5.webp",
-      "/products/teddy-bear-crystal-clutch/6.webp",
-      "/products/teddy-bear-crystal-clutch/7.webp",
-      "/products/teddy-bear-crystal-clutch/8.webp",
-      "/products/teddy-bear-crystal-clutch/9.webp",
-      "/products/teddy-bear-crystal-clutch/10.webp",
-      "/products/teddy-bear-crystal-clutch/11.webp",
-      "/products/teddy-bear-crystal-clutch/12.webp",
-      "/products/teddy-bear-crystal-clutch/13.webp",
-      "/products/teddy-bear-crystal-clutch/14.webp",
-      "/products/teddy-bear-crystal-clutch/15.webp"
+      "/products/teddy-bear-crystal-clutch/6.webp"
     ],
     "colours": [
       {
@@ -153,22 +114,26 @@ export const sampleProducts: SampleProduct[] = [
       {
         "name": "Gold",
         "hex": "#F2D04B",
-        "images": []
+        "images": [],
+        "cover": "/products/teddy-bear-crystal-clutch/1.webp"
       },
       {
         "name": "Silver",
         "hex": "#BDBDBD",
-        "images": []
+        "images": [],
+        "cover": "/products/teddy-bear-crystal-clutch/2.webp"
       },
       {
         "name": "Bronze",
         "hex": "#B08D57",
-        "images": []
+        "images": [],
+        "cover": "/products/teddy-bear-crystal-clutch/3.webp"
       },
       {
         "name": "Black",
         "hex": "#000000",
-        "images": []
+        "images": [],
+        "cover": "/products/teddy-bear-crystal-clutch/4.webp"
       },
       {
         "name": "Floral",
@@ -193,29 +158,32 @@ export const sampleProducts: SampleProduct[] = [
       "/products/cat-crystal-clutch/3.webp",
       "/products/cat-crystal-clutch/4.webp",
       "/products/cat-crystal-clutch/5.webp",
-      "/products/cat-crystal-clutch/6.webp",
-      "/products/cat-crystal-clutch/7.webp"
+      "/products/cat-crystal-clutch/6.webp"
     ],
     "colours": [
       {
         "name": "Gold",
         "hex": "#F2D04B",
-        "images": []
+        "images": [],
+        "cover": "/products/cat-crystal-clutch/2.webp"
       },
       {
         "name": "Silver",
         "hex": "#BDBDBD",
-        "images": []
+        "images": [],
+        "cover": "/products/cat-crystal-clutch/3.webp"
       },
       {
         "name": "Bronze",
         "hex": "#B08D57",
-        "images": []
+        "images": [],
+        "cover": "/products/cat-crystal-clutch/4.webp"
       },
       {
         "name": "Black",
         "hex": "#000000",
-        "images": []
+        "images": [],
+        "cover": "/products/cat-crystal-clutch/5.webp"
       }
     ],
     "iconTone": "dark"
@@ -231,52 +199,42 @@ export const sampleProducts: SampleProduct[] = [
     "soldOut": false,
     "images": [
       "/products/swan-crystal-clutch/1.webp",
-      "/products/swan-crystal-clutch/2.webp",
-      "/products/swan-crystal-clutch/3.webp",
       "/products/swan-crystal-clutch/4.webp",
-      "/products/swan-crystal-clutch/5.webp",
       "/products/swan-crystal-clutch/6.webp",
-      "/products/swan-crystal-clutch/7.webp",
       "/products/swan-crystal-clutch/8.webp",
-      "/products/swan-crystal-clutch/9.webp",
       "/products/swan-crystal-clutch/10.webp",
-      "/products/swan-crystal-clutch/11.webp",
-      "/products/swan-crystal-clutch/12.webp",
-      "/products/swan-crystal-clutch/13.webp",
-      "/products/swan-crystal-clutch/14.webp",
-      "/products/swan-crystal-clutch/15.webp",
-      "/products/swan-crystal-clutch/16.webp",
-      "/products/swan-crystal-clutch/17.webp",
-      "/products/swan-crystal-clutch/18.webp",
-      "/products/swan-crystal-clutch/19.webp",
-      "/products/swan-crystal-clutch/20.webp",
-      "/products/swan-crystal-clutch/21.webp"
+      "/products/swan-crystal-clutch/11.webp"
     ],
     "colours": [
       {
         "name": "Grey",
         "hex": "#9A9A9A",
-        "images": []
+        "images": [],
+        "cover": "/products/swan-crystal-clutch/11.webp"
       },
       {
         "name": "Gold",
         "hex": "#F2D04B",
-        "images": []
+        "images": [],
+        "cover": "/products/swan-crystal-clutch/10.webp"
       },
       {
         "name": "Floral",
         "hex": "#E7B7C4",
-        "images": []
+        "images": [],
+        "cover": "/products/swan-crystal-clutch/8.webp"
       },
       {
         "name": "Multicolor",
         "hex": "#C9A0DC",
-        "images": []
+        "images": [],
+        "cover": "/products/swan-crystal-clutch/4.webp"
       },
       {
         "name": "Pink",
         "hex": "#F0A6C0",
-        "images": []
+        "images": [],
+        "cover": "/products/swan-crystal-clutch/6.webp"
       },
       {
         "name": "Silver",
@@ -296,49 +254,29 @@ export const sampleProducts: SampleProduct[] = [
     "images": [
       "/products/bird-crystal-clutch/1.webp",
       "/products/bird-crystal-clutch/2.webp",
-      "/products/bird-crystal-clutch/3.webp",
       "/products/bird-crystal-clutch/4.webp",
       "/products/bird-crystal-clutch/5.webp",
       "/products/bird-crystal-clutch/6.webp",
-      "/products/bird-crystal-clutch/7.webp",
-      "/products/bird-crystal-clutch/8.webp",
-      "/products/bird-crystal-clutch/9.webp",
-      "/products/bird-crystal-clutch/10.webp",
-      "/products/bird-crystal-clutch/11.webp",
-      "/products/bird-crystal-clutch/12.webp",
-      "/products/bird-crystal-clutch/13.webp",
-      "/products/bird-crystal-clutch/14.webp",
-      "/products/bird-crystal-clutch/15.webp",
-      "/products/bird-crystal-clutch/16.webp",
-      "/products/bird-crystal-clutch/17.webp",
-      "/products/bird-crystal-clutch/18.webp",
-      "/products/bird-crystal-clutch/19.webp",
-      "/products/bird-crystal-clutch/20.webp",
-      "/products/bird-crystal-clutch/21.webp",
-      "/products/bird-crystal-clutch/22.webp",
-      "/products/bird-crystal-clutch/23.webp",
-      "/products/bird-crystal-clutch/24.webp",
-      "/products/bird-crystal-clutch/25.webp",
-      "/products/bird-crystal-clutch/26.webp",
-      "/products/bird-crystal-clutch/27.webp",
-      "/products/bird-crystal-clutch/28.webp",
-      "/products/bird-crystal-clutch/29.webp"
+      "/products/bird-crystal-clutch/7.webp"
     ],
     "colours": [
       {
         "name": "Rose gold",
         "hex": "#E0A899",
-        "images": []
+        "images": [],
+        "cover": "/products/bird-crystal-clutch/7.webp"
       },
       {
         "name": "Silver",
         "hex": "#BDBDBD",
-        "images": []
+        "images": [],
+        "cover": "/products/bird-crystal-clutch/6.webp"
       },
       {
         "name": "Gold",
         "hex": "#F2D04B",
-        "images": []
+        "images": [],
+        "cover": "/products/bird-crystal-clutch/4.webp"
       },
       {
         "name": "Multicolor",
@@ -348,12 +286,14 @@ export const sampleProducts: SampleProduct[] = [
       {
         "name": "Red",
         "hex": "#E53A2A",
-        "images": []
+        "images": [],
+        "cover": "/products/bird-crystal-clutch/5.webp"
       },
       {
         "name": "Green",
         "hex": "#3E8E5A",
-        "images": []
+        "images": [],
+        "cover": "/products/bird-crystal-clutch/2.webp"
       },
       {
         "name": "Black",
@@ -402,22 +342,26 @@ export const sampleProducts: SampleProduct[] = [
       {
         "name": "Pink",
         "hex": "#F0A6C0",
-        "images": []
+        "images": [],
+        "cover": "/products/cupcake-crystal-clutch/1.webp"
       },
       {
         "name": "Green",
         "hex": "#3E8E5A",
-        "images": []
+        "images": [],
+        "cover": "/products/cupcake-crystal-clutch/2.webp"
       },
       {
         "name": "Silver",
         "hex": "#BDBDBD",
-        "images": []
+        "images": [],
+        "cover": "/products/cupcake-crystal-clutch/3.webp"
       },
       {
         "name": "Multicolor",
         "hex": "#C9A0DC",
-        "images": []
+        "images": [],
+        "cover": "/products/cupcake-crystal-clutch/4.webp"
       },
       {
         "name": "Red",
@@ -456,8 +400,7 @@ export const sampleProducts: SampleProduct[] = [
       "/products/globe-crystal-clutch/3.webp",
       "/products/globe-crystal-clutch/4.webp",
       "/products/globe-crystal-clutch/5.webp",
-      "/products/globe-crystal-clutch/6.webp",
-      "/products/globe-crystal-clutch/7.webp"
+      "/products/globe-crystal-clutch/6.webp"
     ],
     "colours": [],
     "iconTone": "dark"
@@ -495,45 +438,38 @@ export const sampleProducts: SampleProduct[] = [
       "/products/coach-tabby-bag/3.webp",
       "/products/coach-tabby-bag/4.webp",
       "/products/coach-tabby-bag/5.webp",
-      "/products/coach-tabby-bag/6.webp",
-      "/products/coach-tabby-bag/7.webp",
-      "/products/coach-tabby-bag/8.webp",
-      "/products/coach-tabby-bag/9.webp",
-      "/products/coach-tabby-bag/10.webp",
-      "/products/coach-tabby-bag/11.webp",
-      "/products/coach-tabby-bag/12.webp",
-      "/products/coach-tabby-bag/13.webp",
-      "/products/coach-tabby-bag/14.webp",
-      "/products/coach-tabby-bag/15.webp",
-      "/products/coach-tabby-bag/16.webp",
-      "/products/coach-tabby-bag/17.webp",
-      "/products/coach-tabby-bag/18.webp"
+      "/products/coach-tabby-bag/6.webp"
     ],
     "colours": [
       {
         "name": "Blue",
         "hex": "#4A78D0",
-        "images": []
+        "images": [],
+        "cover": "/products/coach-tabby-bag/1.webp"
       },
       {
         "name": "Black",
         "hex": "#000000",
-        "images": []
+        "images": [],
+        "cover": "/products/coach-tabby-bag/2.webp"
       },
       {
         "name": "Multicolor",
         "hex": "#C9A0DC",
-        "images": []
+        "images": [],
+        "cover": "/products/coach-tabby-bag/3.webp"
       },
       {
         "name": "Tie-dye",
         "hex": "#8FB3E0",
-        "images": []
+        "images": [],
+        "cover": "/products/coach-tabby-bag/4.webp"
       },
       {
         "name": "Animal",
         "hex": "#B8905A",
-        "images": []
+        "images": [],
+        "cover": "/products/coach-tabby-bag/5.webp"
       }
     ],
     "iconTone": "dark"
@@ -553,8 +489,7 @@ export const sampleProducts: SampleProduct[] = [
       "/products/chanel-classic-flap-quilted-bag/3.webp",
       "/products/chanel-classic-flap-quilted-bag/4.webp",
       "/products/chanel-classic-flap-quilted-bag/5.webp",
-      "/products/chanel-classic-flap-quilted-bag/6.webp",
-      "/products/chanel-classic-flap-quilted-bag/7.webp"
+      "/products/chanel-classic-flap-quilted-bag/6.webp"
     ],
     "colours": [],
     "iconTone": "dark"
@@ -578,7 +513,8 @@ export const sampleProducts: SampleProduct[] = [
       {
         "name": "Floral",
         "hex": "#E7B7C4",
-        "images": []
+        "images": [],
+        "cover": "/products/aldo-floral-flap-bag/1.webp"
       },
       {
         "name": "Black",
@@ -588,12 +524,14 @@ export const sampleProducts: SampleProduct[] = [
       {
         "name": "Blue",
         "hex": "#4A78D0",
-        "images": []
+        "images": [],
+        "cover": "/products/aldo-floral-flap-bag/2.webp"
       },
       {
         "name": "Shocking pink",
         "hex": "#F0449B",
-        "images": []
+        "images": [],
+        "cover": "/products/aldo-floral-flap-bag/3.webp"
       },
       {
         "name": "Red",
@@ -618,35 +556,32 @@ export const sampleProducts: SampleProduct[] = [
       "/products/coach-teri-hobo-bag/3.webp",
       "/products/coach-teri-hobo-bag/4.webp",
       "/products/coach-teri-hobo-bag/5.webp",
-      "/products/coach-teri-hobo-bag/6.webp",
-      "/products/coach-teri-hobo-bag/7.webp",
-      "/products/coach-teri-hobo-bag/8.webp",
-      "/products/coach-teri-hobo-bag/9.webp",
-      "/products/coach-teri-hobo-bag/10.webp",
-      "/products/coach-teri-hobo-bag/11.webp",
-      "/products/coach-teri-hobo-bag/12.webp",
-      "/products/coach-teri-hobo-bag/13.webp"
+      "/products/coach-teri-hobo-bag/6.webp"
     ],
     "colours": [
       {
         "name": "Black",
         "hex": "#000000",
-        "images": []
+        "images": [],
+        "cover": "/products/coach-teri-hobo-bag/1.webp"
       },
       {
         "name": "Brown",
         "hex": "#8B5A3C",
-        "images": []
+        "images": [],
+        "cover": "/products/coach-teri-hobo-bag/2.webp"
       },
       {
         "name": "White",
         "hex": "#F5F5F0",
-        "images": []
+        "images": [],
+        "cover": "/products/coach-teri-hobo-bag/3.webp"
       },
       {
         "name": "Green",
         "hex": "#3E8E5A",
-        "images": []
+        "images": [],
+        "cover": "/products/coach-teri-hobo-bag/4.webp"
       }
     ],
     "iconTone": "dark"
@@ -664,13 +599,7 @@ export const sampleProducts: SampleProduct[] = [
       "/products/coach-hobo-with-chain-bag/3.webp",
       "/products/coach-hobo-with-chain-bag/4.webp",
       "/products/coach-hobo-with-chain-bag/5.webp",
-      "/products/coach-hobo-with-chain-bag/6.webp",
-      "/products/coach-hobo-with-chain-bag/7.webp",
-      "/products/coach-hobo-with-chain-bag/8.webp",
-      "/products/coach-hobo-with-chain-bag/9.webp",
-      "/products/coach-hobo-with-chain-bag/10.webp",
-      "/products/coach-hobo-with-chain-bag/11.webp",
-      "/products/coach-hobo-with-chain-bag/12.webp"
+      "/products/coach-hobo-with-chain-bag/6.webp"
     ],
     "colours": [],
     "iconTone": "dark"
@@ -705,14 +634,7 @@ export const sampleProducts: SampleProduct[] = [
       "/products/coach-bucket-bag/3.webp",
       "/products/coach-bucket-bag/4.webp",
       "/products/coach-bucket-bag/5.webp",
-      "/products/coach-bucket-bag/6.webp",
-      "/products/coach-bucket-bag/7.webp",
-      "/products/coach-bucket-bag/8.webp",
-      "/products/coach-bucket-bag/9.webp",
-      "/products/coach-bucket-bag/10.webp",
-      "/products/coach-bucket-bag/11.webp",
-      "/products/coach-bucket-bag/12.webp",
-      "/products/coach-bucket-bag/13.webp"
+      "/products/coach-bucket-bag/6.webp"
     ],
     "colours": [
       {
@@ -723,17 +645,20 @@ export const sampleProducts: SampleProduct[] = [
       {
         "name": "Pink",
         "hex": "#F0A6C0",
-        "images": []
+        "images": [],
+        "cover": "/products/coach-bucket-bag/1.webp"
       },
       {
         "name": "Multicolor",
         "hex": "#C9A0DC",
-        "images": []
+        "images": [],
+        "cover": "/products/coach-bucket-bag/2.webp"
       },
       {
         "name": "Blue",
         "hex": "#4A78D0",
-        "images": []
+        "images": [],
+        "cover": "/products/coach-bucket-bag/3.webp"
       }
     ],
     "iconTone": "dark"
@@ -772,12 +697,14 @@ export const sampleProducts: SampleProduct[] = [
       {
         "name": "Floral",
         "hex": "#E7B7C4",
-        "images": []
+        "images": [],
+        "cover": "/products/lv-onthego-tote-bag/1.webp"
       },
       {
         "name": "Black",
         "hex": "#000000",
-        "images": []
+        "images": [],
+        "cover": "/products/lv-onthego-tote-bag/2.webp"
       }
     ],
     "iconTone": "dark"
@@ -813,39 +740,38 @@ export const sampleProducts: SampleProduct[] = [
       "/products/coach-signature-tote-bag/3.webp",
       "/products/coach-signature-tote-bag/4.webp",
       "/products/coach-signature-tote-bag/5.webp",
-      "/products/coach-signature-tote-bag/6.webp",
-      "/products/coach-signature-tote-bag/7.webp",
-      "/products/coach-signature-tote-bag/8.webp",
-      "/products/coach-signature-tote-bag/9.webp",
-      "/products/coach-signature-tote-bag/10.webp",
-      "/products/coach-signature-tote-bag/11.webp",
-      "/products/coach-signature-tote-bag/12.webp"
+      "/products/coach-signature-tote-bag/6.webp"
     ],
     "colours": [
       {
         "name": "Beige",
         "hex": "#E8DCC2",
-        "images": []
+        "images": [],
+        "cover": "/products/coach-signature-tote-bag/1.webp"
       },
       {
         "name": "Brown",
         "hex": "#8B5A3C",
-        "images": []
+        "images": [],
+        "cover": "/products/coach-signature-tote-bag/2.webp"
       },
       {
         "name": "Black",
         "hex": "#000000",
-        "images": []
+        "images": [],
+        "cover": "/products/coach-signature-tote-bag/3.webp"
       },
       {
         "name": "Floral",
         "hex": "#E7B7C4",
-        "images": []
+        "images": [],
+        "cover": "/products/coach-signature-tote-bag/4.webp"
       },
       {
         "name": "White",
         "hex": "#F5F5F0",
-        "images": []
+        "images": [],
+        "cover": "/products/coach-signature-tote-bag/5.webp"
       }
     ],
     "iconTone": "dark"
@@ -865,60 +791,38 @@ export const sampleProducts: SampleProduct[] = [
       "/products/coach-mollie-tote-bag/3.webp",
       "/products/coach-mollie-tote-bag/4.webp",
       "/products/coach-mollie-tote-bag/5.webp",
-      "/products/coach-mollie-tote-bag/6.webp",
-      "/products/coach-mollie-tote-bag/7.webp",
-      "/products/coach-mollie-tote-bag/8.webp",
-      "/products/coach-mollie-tote-bag/9.webp",
-      "/products/coach-mollie-tote-bag/10.webp",
-      "/products/coach-mollie-tote-bag/11.webp",
-      "/products/coach-mollie-tote-bag/12.webp",
-      "/products/coach-mollie-tote-bag/13.webp",
-      "/products/coach-mollie-tote-bag/14.webp",
-      "/products/coach-mollie-tote-bag/15.webp",
-      "/products/coach-mollie-tote-bag/16.webp",
-      "/products/coach-mollie-tote-bag/17.webp",
-      "/products/coach-mollie-tote-bag/18.webp",
-      "/products/coach-mollie-tote-bag/19.webp",
-      "/products/coach-mollie-tote-bag/20.webp",
-      "/products/coach-mollie-tote-bag/21.webp",
-      "/products/coach-mollie-tote-bag/22.webp",
-      "/products/coach-mollie-tote-bag/23.webp",
-      "/products/coach-mollie-tote-bag/24.webp",
-      "/products/coach-mollie-tote-bag/25.webp",
-      "/products/coach-mollie-tote-bag/26.webp",
-      "/products/coach-mollie-tote-bag/27.webp",
-      "/products/coach-mollie-tote-bag/28.webp",
-      "/products/coach-mollie-tote-bag/29.webp",
-      "/products/coach-mollie-tote-bag/30.webp",
-      "/products/coach-mollie-tote-bag/31.webp",
-      "/products/coach-mollie-tote-bag/32.webp",
-      "/products/coach-mollie-tote-bag/33.webp"
+      "/products/coach-mollie-tote-bag/6.webp"
     ],
     "colours": [
       {
         "name": "Beige",
         "hex": "#E8DCC2",
-        "images": []
+        "images": [],
+        "cover": "/products/coach-mollie-tote-bag/1.webp"
       },
       {
         "name": "Pink",
         "hex": "#F0A6C0",
-        "images": []
+        "images": [],
+        "cover": "/products/coach-mollie-tote-bag/2.webp"
       },
       {
         "name": "Yellow",
         "hex": "#F4E04D",
-        "images": []
+        "images": [],
+        "cover": "/products/coach-mollie-tote-bag/3.webp"
       },
       {
         "name": "Navy",
         "hex": "#1F2A5C",
-        "images": []
+        "images": [],
+        "cover": "/products/coach-mollie-tote-bag/4.webp"
       },
       {
         "name": "Bronze",
         "hex": "#B08D57",
-        "images": []
+        "images": [],
+        "cover": "/products/coach-mollie-tote-bag/5.webp"
       }
     ],
     "iconTone": "dark"

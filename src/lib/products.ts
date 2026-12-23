@@ -44,7 +44,7 @@ export function lineFor(p: Product, colourIndex = 0) {
   const price = priceNumber(p.price);
   if (p.soldOut || price <= 0) return null;
   const col = p.colours[colourIndex];
-  const photos = col?.images.length ? col.images : p.images;
+  const photos = col?.images.length ? col.images : col?.cover ? [col.cover] : p.images;
   return {
     // Sample products have no catalogue variant yet; the "sample:" id lets checkout refuse them.
     variantId: `sample:${p.slug}:${col?.name ?? "one"}`,
