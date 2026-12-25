@@ -2,11 +2,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useBag } from "@/components/bag/BagProvider";
+import { useFavourites } from "@/lib/favourites";
 import { FreeDeliveryBar } from "@/components/bag/FreeDeliveryBar";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   BagIcon,
   CloseIcon,
+  HeartIcon,
   SearchIcon,
   WhatsAppIcon,
 } from "@/components/ui/icons";
@@ -45,6 +47,7 @@ export function MobileMenu({
 }) {
   const panel = useRef<HTMLDivElement>(null);
   const { subtotal } = useBag();
+  const favCount = useFavourites().slugs.length;
   const closeBtn = useRef<HTMLButtonElement>(null);
   const [leaving, setLeaving] = useState(false);
   // X and Esc slide the menu back out before it closes; links close at once (the page changes anyway).
@@ -123,14 +126,33 @@ export function MobileMenu({
           >
             TAJ
           </Link>
-          <div className="flex justify-end">
+          <div className="flex items-center justify-end gap-1">
+            {/* Favourites beside the bag (owner's request), with how many bags are saved. */}
+            <Link
+              href="/favourites"
+              onClick={onClose}
+              aria-label={favCount ? `Favourites, ${favCount} ${favCount === 1 ? "bag" : "bags"}` : "Favourites"}
+              className={`relative ${iconBtn}`}
+            >
+              <HeartIcon size={22} strokeWidth={1.4} filled={favCount > 0} />
+              {favCount > 0 && (
+                <span className="absolute right-[2px] bottom-[6px] flex h-[18px] min-w-[18px] items-center justify-center rounded-[9px] bg-ink text-[11px] text-paper">
+                  {favCount}
+                </span>
+              )}
+            </Link>
             <button
               type="button"
               onClick={onBag}
               aria-label={`Bag, ${bagCount} items`}
-              className={iconBtn}
+              className={`relative ${iconBtn}`}
             >
               <BagIcon size={22} strokeWidth={1.4} />
+              {bagCount > 0 && (
+                <span className="absolute right-[2px] bottom-[6px] flex h-[18px] min-w-[18px] items-center justify-center rounded-[9px] bg-ink text-[11px] text-paper">
+                  {bagCount}
+                </span>
+              )}
             </button>
           </div>
         </div>

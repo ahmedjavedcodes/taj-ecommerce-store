@@ -42,6 +42,12 @@ export async function Footer() {
             <Link href="/returns" className={link}>
               Returns
             </Link>
+            <Link href="/privacy" className={link}>
+              Privacy policy
+            </Link>
+            <Link href="/terms" className={link}>
+              Terms of Service
+            </Link>
             <a href={wa} className={link}>
               Contact
             </a>
