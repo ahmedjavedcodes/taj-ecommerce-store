@@ -18,33 +18,44 @@ export function getRow(row: keyof typeof rows): Product[] {
 const TO_SHOOT = ["Side view", "Inside", "Detail"];
 
 /**
- * The quick view photos for a product in one colour: the real first photo,
- * then empty slots for the side, inside and detail shots still to be taken.
- * A colour with its own photos shows those instead of the product's.
+ * The photos for the quick view and the product page: every photo of the bag, the group photo first,
+ * then empty slots for any side, inside and detail shots still to be taken (so there are always four).
+ * Picking a colour does not change this list; it jumps to that colour's photo (see coverIndex).
  */
-export function galleryFor(p: Product, colourIndex: number): GalleryItem[] {
-  const own = p.colours[colourIndex]?.images;
-  const photos = own && own.length ? own : p.images;
+export function galleryFor(p: Product): GalleryItem[] {
+  const photos = p.images;
   const first: GalleryItem = { src: photos[0] ?? null, label: p.name };
   const rest = photos.slice(1).map((src, i) => ({ src, label: TO_SHOOT[i] ?? `Photo ${i + 2}` }));
   const slots = TO_SHOOT.slice(rest.length).map((label) => ({ src: null, label }));
   return [first, ...rest, ...slots];
 }
 
+/** Where a colour's own photo sits in the gallery, or -1 when it has none (the photo then stays as it is). */
+export function coverIndex(p: Product, colourIndex: number): number {
+  const cover = p.colours[colourIndex]?.cover;
+  return cover ? p.images.indexOf(cover) : -1;
+}
+
+/** A bag with more than one colour must have a colour picked before it can be added (owner's rule). */
+export const needsColour = (p: Product) => p.colours.length > 1;
+
 export const isDiscountTag = (tag: string) => tag.startsWith("-");
 
 /** The price as a number; 0 while it is still the [PRICE] placeholder. */
 export const priceNumber = (s: string) => Number(s.replace(/[^\d]/g, "")) || 0;
 
+/** True when the bag can be bought at all: not sold out and the price is set. */
+export const sellable = (p: Product) => !p.soldOut && priceNumber(p.price) > 0;
+
 /**
- * The bag line for a product in one colour, or null when it can't be added:
- * sold out, or no price yet (SPEC.md section 9: a [PRICE] bag cannot be added to the bag).
+ * The bag line for a product in one colour, or null when it can't be added: sold out, no price yet
+ * (SPEC.md section 9: a [PRICE] bag cannot be added to the bag), or a multi-colour bag with no colour
+ * picked (`colourIndex` null). The line always carries the chosen colour.
  */
-export function lineFor(p: Product, colourIndex = 0) {
-  const price = priceNumber(p.price);
-  if (p.soldOut || price <= 0) return null;
-  const col = p.colours[colourIndex];
-  const photos = col?.images.length ? col.images : col?.cover ? [col.cover] : p.images;
+export function lineFor(p: Product, colourIndex: number | null = 0) {
+  if (!sellable(p)) return null;
+  if (colourIndex === null && needsColour(p)) return null;
+  const col = colourIndex === null ? undefined : p.colours[colourIndex];
   return {
     // Sample products have no catalogue variant yet; the "sample:" id lets checkout refuse them.
     variantId: `sample:${p.slug}:${col?.name ?? "one"}`,
@@ -52,9 +63,9 @@ export function lineFor(p: Product, colourIndex = 0) {
     name: p.name,
     colour: col?.name ?? "",
     hex: col?.hex ?? null,
-    price,
+    price: priceNumber(p.price),
     max: 10,
-    image: photos[0] ?? null,
+    image: col?.cover ?? p.images[0] ?? null,
   };
 }
 

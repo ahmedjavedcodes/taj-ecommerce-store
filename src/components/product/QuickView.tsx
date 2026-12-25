@@ -4,12 +4,15 @@ import Image from "next/image";
 import { useCart } from "@/components/bag/BagProvider";
 import { flyToBag } from "@/components/bag/flyToBag";
 import { useFavourite } from "@/lib/favourites";
-import { galleryFor, isDiscountTag, lineFor, type Product } from "@/lib/products";
+import { coverIndex, galleryFor, isDiscountTag, lineFor, needsColour, sellable, type Product } from "@/lib/products";
+import { ColourRow } from "./ColourRow";
+import { PhotoStack } from "./PhotoStack";
 import { CloseIcon, HeartIcon } from "@/components/ui/icons";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { chip } from "@/components/ui/styles";
 
-type Ctx = { open: (p: Product, trigger: HTMLElement) => void };
+/** `colour` is the colour already picked on the card, if any; otherwise nothing is chosen. */
+type Ctx = { open: (p: Product, trigger: HTMLElement, colour?: number | null) => void };
 const QuickViewContext = createContext<Ctx | null>(null);
 
 export function useQuickView() {
@@ -20,10 +23,12 @@ export function useQuickView() {
 
 export function QuickViewProvider({ children }: { children: React.ReactNode }) {
   const [product, setProduct] = useState<Product | null>(null);
+  const [startColour, setStartColour] = useState<number | null>(null);
   const trigger = useRef<HTMLElement | null>(null);
 
-  const open = useCallback((p: Product, el: HTMLElement) => {
+  const open = useCallback((p: Product, el: HTMLElement, colour: number | null = null) => {
     trigger.current = el;
+    setStartColour(colour);
     setProduct(p);
   }, []);
 
@@ -37,16 +42,20 @@ export function QuickViewProvider({ children }: { children: React.ReactNode }) {
   return (
     <QuickViewContext.Provider value={value}>
       {children}
-      {product && <QuickViewSheet key={product.slug} product={product} onClose={close} />}
+      {product && <QuickViewSheet key={product.slug} product={product} startColour={startColour} onClose={close} />}
     </QuickViewContext.Provider>
   );
 }
 
 const FOCUSABLE = 'button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
-function QuickViewSheet({ product: p, onClose }: { product: Product; onClose: () => void }) {
-  const [colour, setColour] = useState(0);
-  const [img, setImg] = useState(0);
+function QuickViewSheet({ product: p, startColour, onClose }: { product: Product; startColour: number | null; onClose: () => void }) {
+  // Nothing is chosen at first (owner's rule), unless a colour was already picked on the card.
+  const multi = needsColour(p);
+  const [colour, setColour] = useState<number | null>(multi ? startColour : 0);
+  const [warn, setWarn] = useState(false);
+  const [img, setImg] = useState(() => (multi && startColour !== null ? Math.max(0, coverIndex(p, startColour)) : 0));
+  const colourRow = useRef<HTMLDivElement>(null);
   const [fav, toggleFav] = useFavourite(p.slug);
   const { add } = useCart();
   const sheet = useRef<HTMLDivElement>(null);
@@ -54,10 +63,9 @@ function QuickViewSheet({ product: p, onClose }: { product: Product; onClose: ()
   const photoBox = useRef<HTMLDivElement>(null);
   const swipe = useRef<{ x: number; y: number; moved: boolean } | null>(null);
 
-  const photos = galleryFor(p, colour);
+  const photos = galleryFor(p);
   const k = Math.min(img, photos.length - 1);
-  const main = photos[k];
-  const col = p.colours[colour];
+  const col = colour === null ? undefined : p.colours[colour];
   // Dark heart with a white glow (the home design's quick view): visible on any photo, and on the
   // light grey sides when a short window shows the whole bag.
   const tone = "text-ink";
@@ -75,7 +83,7 @@ function QuickViewSheet({ product: p, onClose }: { product: Product; onClose: ()
     if (left < row.scrollLeft + 20 || left + t.offsetWidth > row.scrollLeft + row.clientWidth - 20) {
       row.scrollTo({ left: left - (row.clientWidth - t.offsetWidth) / 2, behavior: "smooth" });
     }
-  }, [k, colour]);
+  }, [k]);
 
   // Lock page scroll, start focus inside, close on Esc and keep Tab inside the sheet.
   useEffect(() => {
@@ -113,8 +121,22 @@ function QuickViewSheet({ product: p, onClose }: { product: Product; onClose: ()
 
   // Sold out or still [PRICE]: the button is disabled (SPEC.md section 9).
   const line = lineFor(p, colour);
+  const buyable = sellable(p);
+  const pick = (j: number) => {
+    setColour(j);
+    setWarn(false);
+    const at = coverIndex(p, j);
+    if (at >= 0) setImg(at); // instant: every photo is already loaded
+  };
   const addToBag = () => {
-    if (!line) return;
+    if (!line) {
+      // No colour picked yet: show the colour row and say so.
+      if (multi && colour === null && buyable) {
+        setWarn(true);
+        colourRow.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      return;
+    }
     const from = photoBox.current?.getBoundingClientRect();
     onClose();
     // The photo slides into the bag icon, then the bag opens.
@@ -177,11 +199,7 @@ function QuickViewSheet({ product: p, onClose }: { product: Product; onClose: ()
               }}
               className="absolute inset-0 block h-full w-full cursor-pointer touch-pan-y border-none bg-placeholder-2 p-0"
             >
-              {main.src ? (
-                <Image src={main.src} alt={p.name} fill sizes="(max-width: 560px) 100vw, 560px" className="object-cover" />
-              ) : (
-                <PhotoSlot label={main.label} className="absolute inset-0 h-full w-full" />
-              )}
+              <PhotoStack photos={photos} index={k} alt={`${p.name}${col ? `, ${col.name}` : ""}`} sizes="(max-width: 560px) 100vw, 560px" />
             </button>
             <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-white/55">
               <span
@@ -215,7 +233,7 @@ function QuickViewSheet({ product: p, onClose }: { product: Product; onClose: ()
             <div ref={thumbRow} className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto overscroll-x-contain px-5 py-[3px]">
               {photos.map((ph, j) => (
                 <button
-                  key={`${colour}-${j}`}
+                  key={`t-${j}`}
                   data-thumb={j}
                   type="button"
                   onClick={() => setImg(j)}
@@ -225,7 +243,7 @@ function QuickViewSheet({ product: p, onClose }: { product: Product; onClose: ()
                   style={{ outline: j === k ? "1px solid var(--ink)" : "1px solid transparent" }}
                 >
                   {ph.src ? (
-                    <Image src={ph.src} alt="" fill sizes="64px" className="object-cover" />
+                    <Image src={ph.src} alt="" fill sizes="64px" className="bg-[#F5F4F2] object-contain" />
                   ) : (
                     <PhotoSlot label={ph.label} className="h-full w-full" />
                   )}
@@ -233,27 +251,7 @@ function QuickViewSheet({ product: p, onClose }: { product: Product; onClose: ()
               ))}
             </div>
 
-            {p.colours.length > 1 && (
-              <div className="flex items-center justify-between gap-4">
-                <p className="m-0 text-[15px] text-ink">{col?.name}</p>
-                <div className="flex gap-3 pr-1">
-                  {p.colours.map((c, j) => (
-                    <button
-                      key={c.name}
-                      type="button"
-                      onClick={() => {
-                        setColour(j);
-                        setImg(0);
-                      }}
-                      aria-label={c.name}
-                      aria-pressed={j === colour}
-                      className="size-[26px] cursor-pointer rounded-full border-none p-0 shadow-[inset_0_0_0_1px_rgba(14,14,14,0.18)] outline-offset-[3px]"
-                      style={{ background: c.hex, outline: j === colour ? "1px solid var(--ink)" : "1px solid transparent" }}
-                    />
-                  ))}
-                </div>
-              </div>
-            )}
+            {multi && <ColourRow colours={p.colours} selected={colour} onPick={pick} warn={warn} rowRef={colourRow} />}
 
             <p className="m-0 text-[20px] font-medium tabular-nums">
               {p.price}
@@ -267,7 +265,7 @@ function QuickViewSheet({ product: p, onClose }: { product: Product; onClose: ()
             <button
               type="button"
               onClick={addToBag}
-              disabled={!line}
+              disabled={!buyable}
               className="h-[54px] cursor-pointer border-none bg-ink text-[16px] font-bold text-paper disabled:cursor-not-allowed disabled:opacity-40"
             >
               {p.soldOut ? "Sold out" : "Add to bag"}

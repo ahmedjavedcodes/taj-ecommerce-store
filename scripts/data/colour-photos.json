@@ -1,0 +1,83 @@
+{
+ "teddy-bear-crystal-clutch": {
+  "gold": 1,
+  "silver": 2,
+  "bronze": 3,
+  "black": 4
+ },
+ "cat-crystal-clutch": {
+  "gold": 2,
+  "silver": 3,
+  "bronze": 4,
+  "black": 5
+ },
+ "swan-crystal-clutch": {
+  "grey": 11,
+  "gold": 10,
+  "floral": 8,
+  "multicolor": 4,
+  "pink": 6,
+  "silver": 9
+ },
+ "bird-crystal-clutch": {
+  "rose gold": 7,
+  "silver": 6,
+  "gold": 4,
+  "red": 5,
+  "green": 2,
+  "gold & silver": 3,
+  "black": 8
+ },
+ "cupcake-crystal-clutch": {
+  "pink": 1,
+  "green": 2,
+  "silver": 3,
+  "multicolor": 4
+ },
+ "coach-tabby-bag": {
+  "blue": 1,
+  "black": 2,
+  "multicolor": 3,
+  "tie-dye": 4,
+  "animal": 5
+ },
+ "aldo-floral-flap-bag": {
+  "floral": 1,
+  "blue": 2,
+  "shocking pink": 3
+ },
+ "coach-teri-hobo-bag": {
+  "black": 1,
+  "brown": 2,
+  "white": 3,
+  "green": 4
+ },
+ "coach-bucket-bag": {
+  "pink": 1,
+  "multicolor": 2,
+  "blue": 3
+ },
+ "lv-onthego-tote-bag": {
+  "floral": 1,
+  "black": 2
+ },
+ "coach-signature-tote-bag": {
+  "beige": 1,
+  "brown": 2,
+  "black": 3,
+  "floral": 4,
+  "white": 5
+ },
+ "coach-mollie-tote-bag": {
+  "beige": 1,
+  "pink": 2,
+  "yellow": 3,
+  "navy": 4,
+  "bronze": 5
+ },
+ "rose-flower-crystal-clutch": {
+  "gold": 2,
+  "silver": 3,
+  "black": 4
+ }
+}

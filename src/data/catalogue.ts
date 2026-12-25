@@ -16,8 +16,8 @@ export type Product = SampleProduct & {
   details?: string[];
 };
 
-/** Fancy Clutches are crystal or metal; there is no type field, so it comes from the name. */
-const typeFromName = (name: string) => (/metal/i.test(name) ? "Metal" : "Crystal");
+/** Fancy Clutches are crystal or metal: the listing says which, and bags without one go by their name. */
+const typeOf = (p: SampleProduct) => (p.type ? p.type.charAt(0).toUpperCase() + p.type.slice(1) : /metal/i.test(p.name) ? "Metal" : "Crystal");
 
 const categoryOf = (slug: string): CategorySlug => categoryBySlug[slug] ?? "premium-bags";
 
@@ -26,7 +26,7 @@ function toProduct(p: SampleProduct): Product {
   return {
     ...p,
     category,
-    type: category === "fancy-clutches" ? typeFromName(p.name) : null,
+    type: category === "fancy-clutches" ? typeOf(p) : null,
     isNew: (rows.newArrivals as readonly string[]).includes(p.slug),
   };
 }

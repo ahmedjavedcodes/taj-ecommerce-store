@@ -1,0 +1,1032 @@
+{
+  "version": 1,
+  "currency": "PKR",
+  "categories": [
+    "fancy-clutches",
+    "cross-body",
+    "premium-bags",
+    "totes"
+  ],
+  "products": [
+    {
+      "slug": "rose-flower-crystal-clutch",
+      "name": "Rose Flower Crystal Clutch",
+      "category": "fancy-clutches",
+      "type": "metal",
+      "price_pkr": 1500,
+      "compare_at_pkr": null,
+      "description": "A sculpted flower clutch with a mirror-polished metallic finish, made for weddings, dholkis and dinners.",
+      "details": [
+        "Sculpted flower shape with six petals",
+        "Mirror-polished metallic finish",
+        "Hinged opening",
+        "Two rings at the top for a chain",
+        "Available in gold, black and silver"
+      ],
+      "dimensions": null,
+      "is_new": true,
+      "is_active": true,
+      "colours": [
+        {
+          "name": "Gold",
+          "hex": "#D9B95A",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Black",
+          "hex": "#3A3A3C",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Silver",
+          "hex": "#BDBDBD",
+          "stock": null,
+          "sku": null
+        }
+      ],
+      "images": [
+        {
+          "file": "images/rose-flower-crystal-clutch-all-colours-photo.jpg",
+          "kind": "photo",
+          "colour": null,
+          "alt": "Flower-shaped clutches in gold, black and silver",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/rose-flower-crystal-clutch-gold-product.jpg",
+          "kind": "product",
+          "colour": "Gold",
+          "alt": "Gold flower-shaped clutch, studio shot",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/rose-flower-crystal-clutch-gold-photo.jpg",
+          "kind": "photo",
+          "colour": "Gold",
+          "alt": "Gold flower-shaped clutch, front view",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/rose-flower-crystal-clutch-black-photo.jpg",
+          "kind": "photo",
+          "colour": "Black",
+          "alt": "Black flower-shaped clutch, front view",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/rose-flower-crystal-clutch-silver-photo.jpg",
+          "kind": "photo",
+          "colour": "Silver",
+          "alt": "Silver flower-shaped clutch, front view",
+          "needs_replacement": false
+        }
+      ]
+    },
+    {
+      "slug": "crystal-bow-clutch",
+      "name": "Bow Crystal Clutch",
+      "category": "fancy-clutches",
+      "type": "crystal",
+      "price_pkr": 1500,
+      "compare_at_pkr": null,
+      "description": "A bow-shaped evening clutch covered in crystals, made for weddings, dholkis and dinners.",
+      "details": [
+        "Bow shape, fully covered in crystals",
+        "Two-ball clasp at the top",
+        "Wine red and purple have rows of long-cut stones",
+        "Available in six colours"
+      ],
+      "dimensions": null,
+      "is_new": true,
+      "is_active": true,
+      "colours": [
+        {
+          "name": "Red",
+          "hex": "#B0121F",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Smoke grey",
+          "hex": "#6E6961",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Silver",
+          "hex": "#C6C6C4",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Champagne gold",
+          "hex": "#BF9F72",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Wine red",
+          "hex": "#7A0F1C",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Purple",
+          "hex": "#3D2A7A",
+          "stock": null,
+          "sku": null
+        }
+      ],
+      "images": [
+        {
+          "file": "images/crystal-bow-clutch-all-colours-group-photo.jpg",
+          "kind": "photo",
+          "colour": null,
+          "alt": "Bow Crystal Clutch in six colours",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-bow-clutch-red-photo.jpg",
+          "kind": "photo",
+          "colour": "Red",
+          "alt": "Bow Crystal Clutch in red",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-bow-clutch-smoke-grey-photo.jpg",
+          "kind": "photo",
+          "colour": "Smoke grey",
+          "alt": "Bow Crystal Clutch in smoke grey",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-bow-clutch-silver-photo.jpg",
+          "kind": "photo",
+          "colour": "Silver",
+          "alt": "Bow Crystal Clutch in silver",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-bow-clutch-champagne-gold-photo.jpg",
+          "kind": "photo",
+          "colour": "Champagne gold",
+          "alt": "Bow Crystal Clutch in champagne gold",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-bow-clutch-wine-red-photo.jpg",
+          "kind": "photo",
+          "colour": "Wine red",
+          "alt": "Bow Crystal Clutch in wine red",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-bow-clutch-purple-photo.jpg",
+          "kind": "photo",
+          "colour": "Purple",
+          "alt": "Bow Crystal Clutch in purple",
+          "needs_replacement": false
+        }
+      ]
+    },
+    {
+      "slug": "crystal-bear-clutch",
+      "name": "Teddy Bear Crystal Clutch",
+      "category": "fancy-clutches",
+      "type": "crystal",
+      "price_pkr": 1500,
+      "compare_at_pkr": null,
+      "description": "A teddy-bear-shaped evening clutch covered in crystals.",
+      "details": [
+        "Teddy bear shape, fully covered in crystals",
+        "Flower detail on the front"
+      ],
+      "dimensions": null,
+      "is_new": true,
+      "is_active": true,
+      "colours": [
+        {
+          "name": "Champagne silver",
+          "hex": "#D8CDB8",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Black",
+          "hex": "#1A1A1C",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Silver",
+          "hex": "#C4C4C6",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Antique gold",
+          "hex": "#A98656",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Gold with red bow",
+          "hex": "#C49A68",
+          "stock": null,
+          "sku": null,
+          "swatch": "linear-gradient(135deg,#C49A68 60%,#B0121F 60%)"
+        }
+      ],
+      "images": [
+        {
+          "file": "images/crystal-bear-clutch-all-colours-photo.jpg",
+          "kind": "photo",
+          "colour": null,
+          "alt": "Teddy Bear Crystal Clutch, all colours",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-bear-clutch-champagne-silver-photo.jpg",
+          "kind": "photo",
+          "colour": "Champagne silver",
+          "alt": "Teddy Bear Crystal Clutch in champagne silver",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-bear-clutch-black-photo.jpg",
+          "kind": "photo",
+          "colour": "Black",
+          "alt": "Teddy Bear Crystal Clutch in black",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-bear-clutch-silver-photo.jpg",
+          "kind": "photo",
+          "colour": "Silver",
+          "alt": "Teddy Bear Crystal Clutch in silver",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-bear-clutch-antique-gold-photo.jpg",
+          "kind": "photo",
+          "colour": "Antique gold",
+          "alt": "Teddy Bear Crystal Clutch in antique gold",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-bear-clutch-gold-with-red-bow-photo.jpg",
+          "kind": "photo",
+          "colour": "Gold with red bow",
+          "alt": "Teddy Bear Crystal Clutch in gold with red bow",
+          "needs_replacement": false
+        }
+      ]
+    },
+    {
+      "slug": "cat-crystal-clutch",
+      "name": "Cat Crystal Clutch",
+      "category": "fancy-clutches",
+      "type": "crystal",
+      "price_pkr": 1500,
+      "compare_at_pkr": null,
+      "description": "A sitting-cat-shaped evening clutch covered in crystals.",
+      "details": [
+        "Sitting cat shape, fully covered in crystals"
+      ],
+      "dimensions": null,
+      "is_new": true,
+      "is_active": true,
+      "colours": [
+        {
+          "name": "Antique gold",
+          "hex": "#9C7A4E",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Silver",
+          "hex": "#BEBFBF",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Black",
+          "hex": "#1C1B1D",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Champagne iridescent",
+          "hex": "#D6CCB4",
+          "stock": null,
+          "sku": null,
+          "swatch": "conic-gradient(#CFE3F5,#F3D9EA,#F6F0C4,#D3F0E4,#CFE3F5)"
+        }
+      ],
+      "images": [
+        {
+          "file": "images/cat-crystal-clutch-all-colours-photo.jpg",
+          "kind": "photo",
+          "colour": null,
+          "alt": "Cat Crystal Clutch, all colours",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/cat-crystal-clutch-antique-gold-photo.jpg",
+          "kind": "photo",
+          "colour": "Antique gold",
+          "alt": "Cat Crystal Clutch in antique gold",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/cat-crystal-clutch-silver-photo.jpg",
+          "kind": "photo",
+          "colour": "Silver",
+          "alt": "Cat Crystal Clutch in silver",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/cat-crystal-clutch-black-photo.jpg",
+          "kind": "photo",
+          "colour": "Black",
+          "alt": "Cat Crystal Clutch in black",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/cat-crystal-clutch-champagne-iridescent-photo.jpg",
+          "kind": "photo",
+          "colour": "Champagne iridescent",
+          "alt": "Cat Crystal Clutch in champagne iridescent",
+          "needs_replacement": false
+        }
+      ]
+    },
+    {
+      "slug": "crystal-swan-clutch",
+      "name": "Swan Crystal Clutch",
+      "category": "fancy-clutches",
+      "type": "crystal",
+      "price_pkr": 1500,
+      "compare_at_pkr": null,
+      "description": "A swan-shaped evening clutch covered in crystals.",
+      "details": [
+        "Swan shape, fully covered in crystals"
+      ],
+      "dimensions": null,
+      "is_new": true,
+      "is_active": true,
+      "colours": [
+        {
+          "name": "Multicolour",
+          "hex": "#D8707A",
+          "stock": null,
+          "sku": null,
+          "swatch": "conic-gradient(#B0121F,#D9B95A,#2FA9BF,#E6A0B4,#B0121F)"
+        },
+        {
+          "name": "Silver with black head",
+          "hex": "#C9C9C9",
+          "stock": null,
+          "sku": null,
+          "swatch": "linear-gradient(135deg,#C9C9C9 60%,#151515 60%)"
+        },
+        {
+          "name": "Black",
+          "hex": "#171719",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Gold",
+          "hex": "#B8935C",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Silver",
+          "hex": "#BFC0C2",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Pink",
+          "hex": "#D66F8A",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Iridescent with black head",
+          "hex": "#C3CCD9",
+          "stock": null,
+          "sku": null,
+          "swatch": "linear-gradient(135deg,#CFE3F5 60%,#151515 60%)"
+        },
+        {
+          "name": "Iridescent",
+          "hex": "#C9D2DC",
+          "stock": null,
+          "sku": null,
+          "swatch": "conic-gradient(#CFE3F5,#F3D9EA,#F6F0C4,#D3F0E4,#CFE3F5)"
+        }
+      ],
+      "images": [
+        {
+          "file": "images/crystal-swan-clutch-all-colours-photo.jpg",
+          "kind": "photo",
+          "colour": null,
+          "alt": "Swan Crystal Clutch, all colours",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-swan-clutch-multicolour-photo.jpg",
+          "kind": "photo",
+          "colour": "Multicolour",
+          "alt": "Swan Crystal Clutch in multicolour",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-swan-clutch-silver-with-black-head-photo.jpg",
+          "kind": "photo",
+          "colour": "Silver with black head",
+          "alt": "Swan Crystal Clutch in silver with black head",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-swan-clutch-black-photo.jpg",
+          "kind": "photo",
+          "colour": "Black",
+          "alt": "Swan Crystal Clutch in black",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-swan-clutch-gold-photo.jpg",
+          "kind": "photo",
+          "colour": "Gold",
+          "alt": "Swan Crystal Clutch in gold",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-swan-clutch-silver-photo.jpg",
+          "kind": "photo",
+          "colour": "Silver",
+          "alt": "Swan Crystal Clutch in silver",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-swan-clutch-pink-photo.jpg",
+          "kind": "photo",
+          "colour": "Pink",
+          "alt": "Swan Crystal Clutch in pink",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-swan-clutch-iridescent-with-black-head-photo.jpg",
+          "kind": "photo",
+          "colour": "Iridescent with black head",
+          "alt": "Swan Crystal Clutch in iridescent with black head",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-swan-clutch-iridescent-photo.jpg",
+          "kind": "photo",
+          "colour": "Iridescent",
+          "alt": "Swan Crystal Clutch in iridescent",
+          "needs_replacement": false
+        }
+      ]
+    },
+    {
+      "slug": "crystal-bird-clutch",
+      "name": "Bird Crystal Clutch",
+      "category": "fancy-clutches",
+      "type": "crystal",
+      "price_pkr": 1500,
+      "compare_at_pkr": null,
+      "description": "A bird-shaped evening clutch in crystals over fine metal filigree.",
+      "details": [
+        "Bird shape with open filigree work",
+        "Set with crystals"
+      ],
+      "dimensions": null,
+      "is_new": true,
+      "is_active": true,
+      "colours": [
+        {
+          "name": "Silver",
+          "hex": "#C9CACC",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Gold",
+          "hex": "#C9A566",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Champagne",
+          "hex": "#CDBB97",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Turquoise multicolour",
+          "hex": "#4FB3C4",
+          "stock": null,
+          "sku": null,
+          "swatch": "conic-gradient(#4FB3C4,#B0121F,#D9B95A,#4FB3C4)"
+        },
+        {
+          "name": "Red multicolour",
+          "hex": "#B9545A",
+          "stock": null,
+          "sku": null,
+          "swatch": "conic-gradient(#C87A8A,#B0121F,#D9B95A,#4FB3C4,#C87A8A)"
+        },
+        {
+          "name": "Dark green",
+          "hex": "#14342A",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Black",
+          "hex": "#2B2B2E",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Rose gold",
+          "hex": "#C99A84",
+          "stock": null,
+          "sku": null
+        }
+      ],
+      "images": [
+        {
+          "file": "images/crystal-bird-clutch-all-colours-photo.jpg",
+          "kind": "photo",
+          "colour": null,
+          "alt": "Bird Crystal Clutch, all colours",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-bird-clutch-silver-photo.jpg",
+          "kind": "photo",
+          "colour": "Silver",
+          "alt": "Bird Crystal Clutch in silver",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-bird-clutch-gold-photo.jpg",
+          "kind": "photo",
+          "colour": "Gold",
+          "alt": "Bird Crystal Clutch in gold",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-bird-clutch-champagne-photo.jpg",
+          "kind": "photo",
+          "colour": "Champagne",
+          "alt": "Bird Crystal Clutch in champagne",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-bird-clutch-turquoise-multicolour-photo.jpg",
+          "kind": "photo",
+          "colour": "Turquoise multicolour",
+          "alt": "Bird Crystal Clutch in turquoise multicolour",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-bird-clutch-red-multicolour-photo.jpg",
+          "kind": "photo",
+          "colour": "Red multicolour",
+          "alt": "Bird Crystal Clutch in red multicolour",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-bird-clutch-dark-green-photo.jpg",
+          "kind": "photo",
+          "colour": "Dark green",
+          "alt": "Bird Crystal Clutch in dark green",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-bird-clutch-black-photo.jpg",
+          "kind": "photo",
+          "colour": "Black",
+          "alt": "Bird Crystal Clutch in black",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-bird-clutch-rose-gold-photo.jpg",
+          "kind": "photo",
+          "colour": "Rose gold",
+          "alt": "Bird Crystal Clutch in rose gold",
+          "needs_replacement": false
+        }
+      ]
+    },
+    {
+      "slug": "crystal-horse-clutch",
+      "name": "Horse Crystal Clutch",
+      "category": "fancy-clutches",
+      "type": "crystal",
+      "price_pkr": 1500,
+      "compare_at_pkr": null,
+      "description": "A horse-head evening clutch covered in crystals.",
+      "details": [
+        "Horse head shape, covered in crystals",
+        "Butterfly-style clasp"
+      ],
+      "dimensions": null,
+      "is_new": true,
+      "is_active": true,
+      "colours": [
+        {
+          "name": "Iridescent silver",
+          "hex": "#C9D2D0",
+          "stock": null,
+          "sku": null,
+          "swatch": "conic-gradient(#CFE3F5,#F3D9EA,#F6F0C4,#D3F0E4,#CFE3F5)"
+        },
+        {
+          "name": "Clear on gold",
+          "hex": "#D5C3A0",
+          "stock": null,
+          "sku": null
+        }
+      ],
+      "images": [
+        {
+          "file": "images/crystal-horse-clutch-all-colours-photo.jpg",
+          "kind": "photo",
+          "colour": null,
+          "alt": "Horse Crystal Clutch, all colours",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-horse-clutch-iridescent-silver-photo.jpg",
+          "kind": "photo",
+          "colour": "Iridescent silver",
+          "alt": "Horse Crystal Clutch in iridescent silver",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-horse-clutch-clear-on-gold-photo.jpg",
+          "kind": "photo",
+          "colour": "Clear on gold",
+          "alt": "Horse Crystal Clutch in clear on gold",
+          "needs_replacement": false
+        }
+      ]
+    },
+    {
+      "slug": "flower-basket-clutch",
+      "name": "Cupcake Crystal Clutch",
+      "category": "fancy-clutches",
+      "type": "crystal",
+      "price_pkr": 1500,
+      "compare_at_pkr": null,
+      "description": "A flower-bouquet-shaped evening clutch with crystal roses and a woven stone base.",
+      "details": [
+        "Crystal roses over the top",
+        "Woven-pattern stone base"
+      ],
+      "dimensions": null,
+      "is_new": true,
+      "is_active": true,
+      "colours": [
+        {
+          "name": "Red",
+          "hex": "#8F101C",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Iridescent silver",
+          "hex": "#C8CCD4",
+          "stock": null,
+          "sku": null,
+          "swatch": "conic-gradient(#CFE3F5,#F3D9EA,#F6F0C4,#D3F0E4,#CFE3F5)"
+        },
+        {
+          "name": "Dark green",
+          "hex": "#0F3A25",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Silver",
+          "hex": "#BDBEC0",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Pink",
+          "hex": "#D78C98",
+          "stock": null,
+          "sku": null
+        }
+      ],
+      "images": [
+        {
+          "file": "images/flower-basket-clutch-all-colours-photo.jpg",
+          "kind": "photo",
+          "colour": null,
+          "alt": "Cupcake Crystal Clutch, all colours",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/flower-basket-clutch-red-photo.jpg",
+          "kind": "photo",
+          "colour": "Red",
+          "alt": "Cupcake Crystal Clutch in red",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/flower-basket-clutch-iridescent-silver-photo.jpg",
+          "kind": "photo",
+          "colour": "Iridescent silver",
+          "alt": "Cupcake Crystal Clutch in iridescent silver",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/flower-basket-clutch-dark-green-photo.jpg",
+          "kind": "photo",
+          "colour": "Dark green",
+          "alt": "Cupcake Crystal Clutch in dark green",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/flower-basket-clutch-silver-photo.jpg",
+          "kind": "photo",
+          "colour": "Silver",
+          "alt": "Cupcake Crystal Clutch in silver",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/flower-basket-clutch-pink-photo.jpg",
+          "kind": "photo",
+          "colour": "Pink",
+          "alt": "Cupcake Crystal Clutch in pink",
+          "needs_replacement": false
+        }
+      ]
+    },
+    {
+      "slug": "crystal-pineapple-clutch",
+      "name": "Pineapple Crystal Clutch",
+      "category": "fancy-clutches",
+      "type": "crystal",
+      "price_pkr": 1500,
+      "compare_at_pkr": null,
+      "description": "A pineapple-shaped evening clutch set with crystals.",
+      "details": [
+        "Pineapple shape with a crown of marquise stones"
+      ],
+      "dimensions": null,
+      "is_new": true,
+      "is_active": true,
+      "colours": [
+        {
+          "name": "Gold",
+          "hex": "#B99A68",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Silver",
+          "hex": "#C3C5C7",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Multicolour",
+          "hex": "#2E7D4F",
+          "stock": null,
+          "sku": null,
+          "swatch": "conic-gradient(#B0121F,#D9B95A,#2FA9BF,#E6A0B4,#B0121F)"
+        }
+      ],
+      "images": [
+        {
+          "file": "images/crystal-pineapple-clutch-all-colours-photo.jpg",
+          "kind": "photo",
+          "colour": null,
+          "alt": "Pineapple Crystal Clutch, all colours",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-pineapple-clutch-gold-photo.jpg",
+          "kind": "photo",
+          "colour": "Gold",
+          "alt": "Pineapple Crystal Clutch in gold",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-pineapple-clutch-silver-photo.jpg",
+          "kind": "photo",
+          "colour": "Silver",
+          "alt": "Pineapple Crystal Clutch in silver",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-pineapple-clutch-multicolour-photo.jpg",
+          "kind": "photo",
+          "colour": "Multicolour",
+          "alt": "Pineapple Crystal Clutch in multicolour",
+          "needs_replacement": false
+        }
+      ]
+    },
+    {
+      "slug": "crystal-globe-clutch",
+      "name": "Globe Crystal Clutch",
+      "category": "fancy-clutches",
+      "type": "crystal",
+      "price_pkr": 1500,
+      "compare_at_pkr": null,
+      "description": "A hot-air-balloon-shaped evening clutch set with crystals.",
+      "details": [
+        "Round balloon body with a small basket below",
+        "Set with crystals"
+      ],
+      "dimensions": null,
+      "is_new": true,
+      "is_active": true,
+      "colours": [
+        {
+          "name": "Champagne",
+          "hex": "#D6C6A2",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Iridescent",
+          "hex": "#C7CFE0",
+          "stock": null,
+          "sku": null,
+          "swatch": "conic-gradient(#CFE3F5,#F3D9EA,#F6F0C4,#D3F0E4,#CFE3F5)"
+        },
+        {
+          "name": "Antique gold",
+          "hex": "#A88A5A",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Lilac",
+          "hex": "#A995C8",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Silver",
+          "hex": "#C2C4C8",
+          "stock": null,
+          "sku": null
+        }
+      ],
+      "images": [
+        {
+          "file": "images/crystal-globe-clutch-all-colours-photo.jpg",
+          "kind": "photo",
+          "colour": null,
+          "alt": "Globe Crystal Clutch, all colours",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-globe-clutch-champagne-photo.jpg",
+          "kind": "photo",
+          "colour": "Champagne",
+          "alt": "Globe Crystal Clutch in champagne",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-globe-clutch-iridescent-photo.jpg",
+          "kind": "photo",
+          "colour": "Iridescent",
+          "alt": "Globe Crystal Clutch in iridescent",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-globe-clutch-antique-gold-photo.jpg",
+          "kind": "photo",
+          "colour": "Antique gold",
+          "alt": "Globe Crystal Clutch in antique gold",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-globe-clutch-lilac-photo.jpg",
+          "kind": "photo",
+          "colour": "Lilac",
+          "alt": "Globe Crystal Clutch in lilac",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-globe-clutch-silver-photo.jpg",
+          "kind": "photo",
+          "colour": "Silver",
+          "alt": "Globe Crystal Clutch in silver",
+          "needs_replacement": false
+        }
+      ]
+    },
+    {
+      "slug": "crystal-butterfly-clutch",
+      "name": "Butterfly Crystal Clutch",
+      "category": "fancy-clutches",
+      "type": "crystal",
+      "price_pkr": 1500,
+      "compare_at_pkr": null,
+      "description": "A butterfly-shaped evening clutch covered in crystals.",
+      "details": [
+        "Butterfly shape, covered in crystals"
+      ],
+      "dimensions": null,
+      "is_new": true,
+      "is_active": true,
+      "colours": [
+        {
+          "name": "Silver",
+          "hex": "#C1C3C6",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Antique gold",
+          "hex": "#A9854F",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Champagne",
+          "hex": "#BFAE8C",
+          "stock": null,
+          "sku": null
+        },
+        {
+          "name": "Iridescent",
+          "hex": "#B9CDE0",
+          "stock": null,
+          "sku": null,
+          "swatch": "conic-gradient(#CFE3F5,#F3D9EA,#F6F0C4,#D3F0E4,#CFE3F5)"
+        },
+        {
+          "name": "Pink",
+          "hex": "#C98A99",
+          "stock": null,
+          "sku": null
+        }
+      ],
+      "images": [
+        {
+          "file": "images/crystal-butterfly-clutch-all-colours-photo.jpg",
+          "kind": "photo",
+          "colour": null,
+          "alt": "Butterfly Crystal Clutch, all colours",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-butterfly-clutch-silver-photo.jpg",
+          "kind": "photo",
+          "colour": "Silver",
+          "alt": "Butterfly Crystal Clutch in silver",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-butterfly-clutch-antique-gold-photo.jpg",
+          "kind": "photo",
+          "colour": "Antique gold",
+          "alt": "Butterfly Crystal Clutch in antique gold",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-butterfly-clutch-champagne-photo.jpg",
+          "kind": "photo",
+          "colour": "Champagne",
+          "alt": "Butterfly Crystal Clutch in champagne",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-butterfly-clutch-iridescent-photo.jpg",
+          "kind": "photo",
+          "colour": "Iridescent",
+          "alt": "Butterfly Crystal Clutch in iridescent",
+          "needs_replacement": false
+        },
+        {
+          "file": "images/crystal-butterfly-clutch-pink-photo.jpg",
+          "kind": "photo",
+          "colour": "Pink",
+          "alt": "Butterfly Crystal Clutch in pink",
+          "needs_replacement": false
+        }
+      ]
+    }
+  ]
+}

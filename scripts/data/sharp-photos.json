@@ -1,0 +1,175 @@
+{
+  "_note": "Per-colour photos taken from the full-size supplier originals in photos-incoming/supplier/<from>/<n>.jpg, used instead of the small cropped colour photos in listings/. Group photo (colour null) still comes from listings/. A colour with no entry has no sharp single photo yet and shows the group photo.",
+  "crystal-bear-clutch": {
+    "from": "teddy-bear-crystal-clutch",
+    "colours": {
+      "Champagne silver": [
+        3
+      ],
+      "Black": [
+        4
+      ],
+      "Silver": [
+        2
+      ],
+      "Antique gold": [
+        1
+      ]
+    }
+  },
+  "cat-crystal-clutch": {
+    "from": "cat-crystal-clutch",
+    "colours": {
+      "Antique gold": [
+        2
+      ],
+      "Silver": [
+        3
+      ],
+      "Black": [
+        5
+      ],
+      "Champagne iridescent": [
+        4
+      ]
+    }
+  },
+  "crystal-swan-clutch": {
+    "from": "swan-crystal-clutch",
+    "colours": {
+      "Multicolour": [
+        7
+      ],
+      "Silver with black head": [
+        2
+      ],
+      "Gold": [
+        10
+      ],
+      "Silver": [
+        9
+      ],
+      "Pink": [
+        6
+      ],
+      "Iridescent with black head": [
+        3
+      ],
+      "Iridescent": [
+        5
+      ]
+    }
+  },
+  "crystal-bird-clutch": {
+    "from": "bird-crystal-clutch",
+    "colours": {
+      "Silver": [
+        6
+      ],
+      "Gold": [
+        4
+      ],
+      "Champagne": [
+        3
+      ],
+      "Turquoise multicolour": [
+        5
+      ],
+      "Red multicolour": [
+        23
+      ],
+      "Dark green": [
+        2
+      ],
+      "Black": [
+        8
+      ],
+      "Rose gold": [
+        7
+      ]
+    }
+  },
+  "crystal-horse-clutch": {
+    "from": "horse-crystal-clutch",
+    "colours": {
+      "Iridescent silver": [
+        1
+      ],
+      "Clear on gold": [
+        2
+      ]
+    }
+  },
+  "flower-basket-clutch": {
+    "from": "cupcake-crystal-clutch",
+    "colours": {
+      "Iridescent silver": [
+        4
+      ],
+      "Dark green": [
+        2
+      ],
+      "Silver": [
+        3
+      ],
+      "Pink": [
+        1
+      ]
+    }
+  },
+  "crystal-pineapple-clutch": {
+    "from": "pineapple-crystal-clutch",
+    "colours": {
+      "Gold": [
+        3
+      ],
+      "Silver": [
+        4
+      ],
+      "Multicolour": [
+        2
+      ]
+    }
+  },
+  "crystal-globe-clutch": {
+    "from": "globe-crystal-clutch",
+    "colours": {
+      "Champagne": [
+        6
+      ],
+      "Iridescent": [
+        4,
+        7
+      ],
+      "Antique gold": [
+        5
+      ],
+      "Lilac": [
+        2
+      ],
+      "Silver": [
+        3
+      ]
+    }
+  },
+  "crystal-butterfly-clutch": {
+    "from": "butterfly-crystal-clutch",
+    "colours": {
+      "Silver": [
+        2
+      ],
+      "Antique gold": [
+        6
+      ],
+      "Champagne": [
+        5
+      ],
+      "Iridescent": [
+        4
+      ],
+      "Pink": [
+        3
+      ]
+    }
+  }
+}

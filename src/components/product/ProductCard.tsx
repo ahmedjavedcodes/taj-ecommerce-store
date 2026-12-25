@@ -1,14 +1,15 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, ViewTransition } from "react";
+import { useEffect, useRef, useState, ViewTransition } from "react";
 import { useFavourite } from "@/lib/favourites";
-import { lineFor, type Product } from "@/lib/products";
+import { coverIndex, lineFor, needsColour, sellable, type Product } from "@/lib/products";
 import { useBag } from "@/components/bag/BagProvider";
 import { flyToBag } from "@/components/bag/flyToBag";
 import { chipBox, TagRow } from "@/components/ui/Chip";
 import { BagIcon, HeartIcon, PlusIcon } from "@/components/ui/icons";
 import { titleCase } from "@/components/ui/PhotoSlot";
+import { swatchBackground } from "./ColourRow";
 import { useQuickView } from "./QuickView";
 
 const glow = "drop-shadow-[0_0_1.5px_rgba(255,255,255,0.95)]";
@@ -35,20 +36,40 @@ export function ProductCard({ product: p, variant = "row" }: { product: Product;
   // `rest` is the photo the card settles on; while a mouse is over the photo, `hover` (the next photo) takes over.
   const [rest, setRest] = useState(0);
   const [hover, setHover] = useState<number | null>(null);
-  const [colour, setColour] = useState(0);
+  // No colour is picked at first (owner's rule): the group photo shows and the label says "Choose a colour".
+  const multi = needsColour(p);
+  // A bag with colours: the quick add opens the quick view to pick one.
+  const choose = multi && sellable(p);
+  const [colour, setColour] = useState<number | null>(multi ? null : 0);
   const photoCount = p.images.length;
   const shown = hover ?? rest;
   const go = (step: number) => setRest((i) => (i + step + photoCount) % photoCount);
   const pick = (index: number) => {
     setColour(index);
-    const at = p.colours[index].cover ? p.images.indexOf(p.colours[index].cover) : -1;
-    if (at >= 0) setRest(at); // a colour with no photo of its own keeps the current photo
+    const at = coverIndex(p, index);
+    if (at >= 0) setRest(at); // instant: the photos are already loaded. A colour with no photo of its own keeps the current one.
     setHover(null);
   };
   const swipe = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
-  // Quick add (owner's request): the picked colour, straight into the bag. Null when sold out or [PRICE].
+  // Quick add (owner's request): a bag with one colour goes straight into the bag; a bag with colours opens the
+  // quick view so a colour is picked first. The line is null when sold out, [PRICE] or no colour yet.
   const line = lineFor(p, colour);
+  // The other photos load once the card is near the screen (or touched), so a colour tap swaps the photo at once.
+  const [near, setNear] = useState(false);
+  const card = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = card.current;
+    if (!el || near || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setNear(true);
+      },
+      { rootMargin: "600px 600px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
   const { open } = useQuickView();
   const href = `/products/${p.slug}`;
   const label = titleCase(p.name);
@@ -56,7 +77,7 @@ export function ProductCard({ product: p, variant = "row" }: { product: Product;
   const light = !grid && p.iconTone === "light";
 
   return (
-    <article data-reveal={grid ? true : undefined} className={`group/card ${grid ? "flex min-w-0 flex-col" : "flex flex-[0_0_clamp(230px,24%,360px)] snap-start flex-col"}`}>
+    <article ref={card} onPointerEnter={() => setNear(true)} onTouchStart={() => setNear(true)} data-reveal={grid ? true : undefined} className={`group/card ${grid ? "flex min-w-0 flex-col" : "flex flex-[0_0_clamp(230px,24%,360px)] snap-start flex-col"}`}>
       <div className="relative">
         <Link
           href={href}
@@ -96,21 +117,23 @@ export function ProductCard({ product: p, variant = "row" }: { product: Product;
           {/* Same name as the product page photo, so the photo glides from the card into the page. */}
           <ViewTransition name={`photo-${p.slug}`}>
             {p.images[0] ? (
-              <div className="relative aspect-[4/5] w-full bg-placeholder-2">
-                {/* All the photos (at most 6) are stacked; the one on show is opaque. */}
-                {p.images.map((src, i) => (
-                  <Image
-                    key={src}
-                    src={src}
-                    alt={i === shown ? label : ""}
-                    fill
-                    draggable={false}
-                    sizes={grid ? "(max-width: 700px) 50vw, 25vw" : "(max-width: 700px) 230px, (max-width: 1500px) 24vw, 360px"}
-                    className={`select-none object-cover transition-[scale,opacity] duration-300 ease-[cubic-bezier(.2,.8,.2,1)] group-hover/card:scale-[1.03] ${
-                      i === shown ? "opacity-100" : "opacity-0"
-                    }`}
-                  />
-                ))}
+              <div className="relative aspect-[4/5] w-full bg-[#F5F4F2]">
+                {/* The photos are stacked, the one on show opaque: a swap is instant. The first loads with the page,
+                    the rest as soon as the card is near the screen. */}
+                {p.images.map((src, i) =>
+                  i === 0 || near ? (
+                    <Image
+                      key={src}
+                      src={src}
+                      alt={i === shown ? label : ""}
+                      fill
+                      draggable={false}
+                      {...(i === 0 ? {} : { loading: "eager" as const })}
+                      sizes={grid ? "(max-width: 700px) 50vw, 25vw" : "(max-width: 700px) 230px, (max-width: 1500px) 24vw, 360px"}
+                      className={`select-none object-contain ${i === shown ? "opacity-100" : "opacity-0"}`}
+                    />
+                  ) : null,
+                )}
               </div>
             ) : (
               <div className="flex aspect-[4/5] w-full items-center justify-center bg-placeholder text-[12px] text-muted">
@@ -147,22 +170,31 @@ export function ProductCard({ product: p, variant = "row" }: { product: Product;
         <button
           type="button"
           onClick={(e) => {
+            if (choose) return open(p, e.currentTarget, colour);
             if (!line) return;
             const photo = e.currentTarget.parentElement?.getBoundingClientRect();
             flyToBag(photo, line.image).then(() => add(line));
           }}
-          aria-disabled={!line}
-          aria-label={line ? `Add ${p.name} to bag` : p.soldOut ? `${p.name} is sold out` : `${p.name}: price coming soon`}
-          title={line ? "Add to bag" : p.soldOut ? "Sold out" : "Price coming soon"}
+          aria-disabled={!line && !choose}
+          aria-label={
+            choose
+              ? `Choose a colour for ${p.name}`
+              : line
+                ? `Add ${p.name} to bag`
+                : p.soldOut
+                  ? `${p.name} is sold out`
+                  : `${p.name}: price coming soon`
+          }
+          title={choose ? "Choose a colour" : line ? "Add to bag" : p.soldOut ? "Sold out" : "Price coming soon"}
           className={`${chipBox} absolute bottom-3 left-3 z-[2] flex w-[26px] items-center justify-center border-none p-0 text-ink ${
-            line ? "cursor-pointer" : "cursor-not-allowed opacity-40"
+            line || choose ? "cursor-pointer" : "cursor-not-allowed opacity-40"
           }`}
         >
           <BagIcon size={15} strokeWidth={1.5} />
         </button>
         <button
           type="button"
-          onClick={(e) => open(p, e.currentTarget)}
+          onClick={(e) => open(p, e.currentTarget, colour)}
           aria-label={`Quick view ${p.name}`}
           aria-haspopup="dialog"
           className={`${chipBox} absolute right-3 bottom-3 z-[2] flex w-[26px] cursor-pointer items-center justify-center border-none p-0 text-ink`}
@@ -195,13 +227,11 @@ export function ProductCard({ product: p, variant = "row" }: { product: Product;
             </>
           )}
         </p>
-        {p.colours.length > 1 && (
-          <div
-            aria-label={`Available in ${p.colours.length} colours`}
-            className={grid ? "-mt-1 flex items-center justify-between gap-[10px]" : "-mt-[10px] flex items-center justify-between gap-3"}
-          >
-            <span className="overflow-hidden text-[13px] text-ellipsis whitespace-nowrap text-muted">{p.colours[colour].name}</span>
-            <span className={`flex flex-shrink-0 items-center pr-[3px] ${grid ? "gap-[9px]" : "gap-[10px]"}`}>
+        {multi && (
+          <div aria-label={`Available in ${p.colours.length} colours`} className="-mt-[10px] flex flex-col gap-[10px]">
+            <span className="text-[13px] text-muted">{colour === null ? "Choose a colour" : p.colours[colour].name}</span>
+            {/* The swatches sit on their own line under the name: 18px, 8px apart, wrapping when a bag has many. */}
+            <span className="flex flex-wrap items-center gap-2 pl-[3px]">
               {p.colours.map((c, i) => (
                 <button
                   key={c.name}
@@ -210,9 +240,9 @@ export function ProductCard({ product: p, variant = "row" }: { product: Product;
                   title={c.name}
                   aria-label={c.name}
                   aria-pressed={i === colour}
-                  // The ::before widens the tap area beyond the 14px dot without moving it.
-                  className={`${grid ? "size-[13px]" : "size-[14px]"} relative cursor-pointer rounded-full border-none p-0 shadow-[inset_0_0_0_1px_rgba(14,14,14,0.18)] before:absolute before:-inset-[6px] before:content-['']`}
-                  style={{ background: c.hex, ...(i === colour ? { outline: "1px solid var(--ink)", outlineOffset: 2 } : {}) }}
+                  // The ::before widens the tap area beyond the 18px dot without moving it.
+                  className="relative box-border size-[18px] cursor-pointer rounded-full border border-solid border-[rgba(0,0,0,0.12)] p-0 before:absolute before:-inset-[3px] before:content-['']"
+                  style={{ background: swatchBackground(c), ...(i === colour ? { outline: "1px solid var(--ink)", outlineOffset: 2 } : {}) }}
                 />
               ))}
             </span>

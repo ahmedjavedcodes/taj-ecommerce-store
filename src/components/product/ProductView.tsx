@@ -12,7 +12,10 @@ import { chipBox, TagChip } from "@/components/ui/Chip";
 import { HeartIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { useFavourite } from "@/lib/favourites";
-import { galleryFor, lineFor, type Product } from "@/lib/products";
+import { coverIndex, galleryFor, lineFor, needsColour, sellable, type Product } from "@/lib/products";
+import { ColourRow } from "./ColourRow";
+import { PhotoStack } from "./PhotoStack";
+import { useQuickView } from "./QuickView";
 import { trackViewProduct } from "@/lib/pixels";
 import { track } from "@/lib/track";
 
@@ -38,25 +41,44 @@ export function ProductView({
   askHref: string | null;
   backHref: string | null;
 }) {
-  const [colour, setColour] = useState(0);
+  // Nothing is chosen at first (owner's rule): the group photo shows and a bag with colours waits for a pick.
+  const multi = needsColour(p);
+  const [colour, setColour] = useState<number | null>(multi ? null : 0);
+  const [warn, setWarn] = useState(false);
   const [img, setImg] = useState(0);
   const [tab, setTab] = useState(0);
   const [fav, toggleFav] = useFavourite(p.slug);
   const { add } = useBag();
+  const { open: openQuickView } = useQuickView();
+  const colourRow = useRef<HTMLDivElement>(null);
   const router = useRouter();
   const ids = useId();
   const swipe = useRef<{ x: number; y: number; moved: boolean } | null>(null);
   const photoBox = useRef<HTMLDivElement>(null);
 
-  const photos = galleryFor(p, colour);
+  const photos = galleryFor(p);
   const k = Math.min(img, photos.length - 1);
-  const main = photos[k];
-  const col = p.colours[colour];
+  const col = colour === null ? undefined : p.colours[colour];
   const line = lineFor(p, colour);
+  const buyable = sellable(p);
   const go = (n: number) => setImg((n + photos.length) % photos.length);
-  const addToBag = () => line && flyToBag(photoBox.current?.getBoundingClientRect(), line.image).then(() => add(line));
+  const pick = (j: number) => {
+    setColour(j);
+    setWarn(false);
+    const at = coverIndex(p, j);
+    if (at >= 0) setImg(at); // instant: every photo is already loaded
+  };
+  // Add to bag / Buy it now with no colour picked: bring the colour row into view and say so.
+  const askColour = () => {
+    setWarn(true);
+    colourRow.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+  const addToBag = () => {
+    if (!line) return multi && colour === null && buyable ? askColour() : undefined;
+    flyToBag(photoBox.current?.getBoundingClientRect(), line.image).then(() => add(line));
+  };
   const buyNow = () => {
-    if (!line) return;
+    if (!line) return multi && colour === null && buyable ? askColour() : undefined;
     add(line, { open: false });
     router.push("/checkout");
   };
@@ -89,7 +111,7 @@ export function ProductView({
         <div className="no-scrollbar sticky top-[calc(var(--hdr-offset,0px)+24px)] hidden max-h-[calc(100svh-140px)] w-[88px] flex-none flex-col gap-3 overflow-y-auto p-[2px] min-[1024px]:flex">
           {photos.map((ph, j) => (
             <button
-              key={`v-${colour}-${j}`}
+              key={`v-${j}`}
               type="button"
               onClick={() => setImg(j)}
               aria-label={`Photo ${j + 1}`}
@@ -107,7 +129,7 @@ export function ProductView({
                   alt=""
                   fill
                   sizes="88px"
-                  className="object-cover"
+                  className="bg-[#F5F4F2] object-contain"
                 />
               ) : (
                 <PhotoSlot label={ph.label} className="h-full w-full" />
@@ -145,27 +167,15 @@ export function ProductView({
             aria-label={`Next photo, ${k + 1} of ${photos.length}`}
             className="relative block aspect-[4/5] w-full cursor-pointer touch-pan-y border-none bg-placeholder p-0 phone:aspect-auto phone:h-[clamp(270px,calc(100svh-410px),125vw)]"
           >
-            {/* The first photo shares its name with the card photo, so it glides in from the card. */}
-            <ViewTransition
-              name={k === 0 && colour === 0 ? `photo-${p.slug}` : undefined}
-            >
-              <span className="absolute inset-0 block">
-                {main.src ? (
-                  <Image
-                    src={main.src}
-                    alt={`${p.name}${col ? `, ${col.name}` : ""}`}
-                    fill
-                    preload={k === 0}
-                    sizes="(max-width: 700px) 100vw, calc(100vw - 580px)"
-                    className="object-cover"
-                  />
-                ) : (
-                  <PhotoSlot
-                    label={main.label}
-                    className="absolute inset-0 h-full w-full"
-                  />
-                )}
-              </span>
+            {/* The group photo shares its name with the card photo, so it glides in from the card. */}
+            <ViewTransition name={k === 0 && colour === null ? `photo-${p.slug}` : undefined}>
+              <PhotoStack
+                photos={photos}
+                index={k}
+                alt={`${p.name}${col ? `, ${col.name}` : ""}`}
+                sizes="(max-width: 700px) 100vw, calc(100vw - 580px)"
+                preloadFirst
+              />
             </ViewTransition>
           </button>
           {p.tags.length > 0 && (
@@ -200,7 +210,7 @@ export function ProductView({
         <div className="no-scrollbar flex gap-2 overflow-x-auto min-[1024px]:hidden">
           {photos.map((ph, j) => (
             <button
-              key={`${colour}-${j}`}
+              key={`t-${j}`}
               type="button"
               onClick={() => setImg(j)}
               aria-label={`Photo ${j + 1}`}
@@ -218,7 +228,7 @@ export function ProductView({
                   alt=""
                   fill
                   sizes="72px"
-                  className="object-cover"
+                  className="bg-[#F5F4F2] object-contain"
                 />
               ) : (
                 <PhotoSlot label={ph.label} className="h-full w-full" />
@@ -244,33 +254,7 @@ export function ProductView({
           </p>
         </div>
 
-        {p.colours.length > 1 && (
-          <div className="flex items-center justify-between gap-4 border-y border-line py-4">
-            <p className="m-0 text-[15px]">{col?.name}</p>
-            <div className="flex gap-[14px] pr-1">
-              {p.colours.map((c, j) => (
-                <button
-                  key={c.name}
-                  type="button"
-                  onClick={() => {
-                    setColour(j);
-                    setImg(0);
-                  }}
-                  aria-label={c.name}
-                  aria-pressed={j === colour}
-                  className="size-7 cursor-pointer rounded-full border-none p-0 shadow-[inset_0_0_0_1px_rgba(14,14,14,0.18)] outline-offset-[3px]"
-                  style={{
-                    background: c.hex,
-                    outline:
-                      j === colour
-                        ? "1px solid var(--ink)"
-                        : "1px solid transparent",
-                  }}
-                />
-              ))}
-            </div>
-          </div>
-        )}
+        {multi && <ColourRow colours={p.colours} selected={colour} onPick={pick} warn={warn} rowRef={colourRow} />}
 
         <div className="-mt-2 flex flex-col gap-1 text-[14px] text-muted">
           <p className="m-0">Pay cash when it arrives. Every order is confirmed on WhatsApp.</p>
@@ -295,7 +279,7 @@ export function ProductView({
             <button
               type="button"
               onClick={addToBag}
-              disabled={!line}
+              disabled={!buyable}
               className={buttonClass("dark", "xl", "flex-[1_1_auto]")}
             >
               {p.soldOut ? "Sold out" : "Add to bag"}
@@ -334,7 +318,7 @@ export function ProductView({
           ) : (
             <button
               type="button"
-              disabled={!line}
+              disabled={!buyable}
               onClick={buyNow}
               className={buttonClass("outline", "xl")}
             >
@@ -374,11 +358,14 @@ export function ProductView({
             aria-labelledby={`${ids}-tab-${tab}`}
           >
             {tab === 0 && (
-              <ul className={`m-0 pl-[18px] ${tabBody}`}>
-                {details.map((d) => (
-                  <li key={d}>{d}</li>
-                ))}
-              </ul>
+              <div className={tabBody}>
+                {p.description && <p className="m-0">{p.description}</p>}
+                <ul className={`m-0 pl-[18px] ${tabBody}`}>
+                  {details.map((d) => (
+                    <li key={d}>{d}</li>
+                  ))}
+                </ul>
+              </div>
             )}
             {tab === 1 && (
               <div className={tabBody}>
@@ -437,6 +424,7 @@ export function ProductView({
             </p>
             {pair.map((s) => {
               const l = lineFor(s);
+              const choose = needsColour(s) && sellable(s);
               return (
                 <div
                   key={s.slug}
@@ -466,18 +454,20 @@ export function ProductView({
                   </div>
                   <button
                     type="button"
-                    disabled={!l}
-                    onClick={(e) =>
-                      l &&
-                      flyToBag(
-                        e.currentTarget.parentElement?.firstElementChild?.getBoundingClientRect(),
-                        l.image,
-                      ).then(() => add(l))
-                    }
-                    aria-label={`Add ${s.name}`}
+                    disabled={!l && !choose}
+                    onClick={(e) => {
+                      // A bag with colours opens its quick view so a colour is picked first.
+                      if (choose) return openQuickView(s, e.currentTarget);
+                      if (l)
+                        flyToBag(
+                          e.currentTarget.parentElement?.firstElementChild?.getBoundingClientRect(),
+                          l.image,
+                        ).then(() => add(l));
+                    }}
+                    aria-label={choose ? `Choose a colour for ${s.name}` : `Add ${s.name}`}
                     className={buttonClass("dark", "add")}
                   >
-                    Add
+                    {choose ? "Choose" : "Add"}
                   </button>
                 </div>
               );
@@ -487,7 +477,7 @@ export function ProductView({
       </div>
       {/* Phone and tablet: Add to bag and Buy it now always visible at the bottom of the screen. */}
       <div className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-line bg-paper px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] min-[1024px]:hidden">
-        <button type="button" onClick={addToBag} disabled={!line} className={buttonClass("dark", "lg", "h-12 min-w-0 flex-1 px-3")}>
+        <button type="button" onClick={addToBag} disabled={!buyable} className={buttonClass("dark", "lg", "h-12 min-w-0 flex-1 px-3")}>
           {p.soldOut ? "Sold out" : "Add to bag"}
         </button>
         {p.soldOut ? (
@@ -497,7 +487,7 @@ export function ProductView({
             </a>
           ) : null
         ) : (
-          <button type="button" onClick={buyNow} disabled={!line} className={buttonClass("outline", "lg", "h-12 min-w-0 flex-1 px-3")}>
+          <button type="button" onClick={buyNow} disabled={!buyable} className={buttonClass("outline", "lg", "h-12 min-w-0 flex-1 px-3")}>
             Buy it now
           </button>
         )}

@@ -6,7 +6,7 @@ import { buttonClass } from "@/components/ui/Button";
 import { CloseIcon, TrashIcon } from "@/components/ui/icons";
 import { deliveryFor } from "@/lib/delivery";
 import { formatPKR } from "@/lib/format";
-import { lineFor, type Product } from "@/lib/products";
+import { lineFor, needsColour, type Product } from "@/lib/products";
 import { categories } from "@/lib/nav";
 import { bagMessage, waLink } from "@/lib/whatsapp";
 import { useBag } from "./BagProvider";
@@ -123,7 +123,7 @@ export function BagDrawer({ newArrivals }: { newArrivals: Product[] }) {
               {suggestNew.length > 0 && (
                 <>
                   <p className={label}>New arrivals</p>
-                  <SuggestList items={suggestNew} onAdd={(p) => add(lineFor(p)!)} />
+                  <SuggestList items={suggestNew} onAdd={(p) => add(lineFor(p)!)} onChoose={close} />
                 </>
               )}
             </>
@@ -206,7 +206,8 @@ export function BagDrawer({ newArrivals }: { newArrivals: Product[] }) {
   );
 }
 
-function SuggestList({ items, onAdd }: { items: Product[]; onAdd: (p: Product) => void }) {
+/** A bag with colours is not added from here: "Choose" opens its page so a colour is picked first. */
+function SuggestList({ items, onAdd, onChoose }: { items: Product[]; onAdd: (p: Product) => void; onChoose: () => void }) {
   return (
     <div className="pt-1 pb-6">
       {items.map((p) => (
@@ -216,9 +217,15 @@ function SuggestList({ items, onAdd }: { items: Product[]; onAdd: (p: Product) =
             <p className="m-0 text-[15px]">{p.name}</p>
             <p className="m-0 text-[14px] font-medium tabular-nums">{p.price}</p>
           </div>
-          <button type="button" onClick={() => onAdd(p)} aria-label={`Add ${p.name}`} className={buttonClass("dark", "add")}>
-            Add
-          </button>
+          {needsColour(p) ? (
+            <Link href={`/products/${p.slug}`} onClick={onChoose} aria-label={`Choose a colour for ${p.name}`} className={buttonClass("dark", "add")}>
+              Choose
+            </Link>
+          ) : (
+            <button type="button" onClick={() => onAdd(p)} aria-label={`Add ${p.name}`} className={buttonClass("dark", "add")}>
+              Add
+            </button>
+          )}
         </div>
       ))}
     </div>
