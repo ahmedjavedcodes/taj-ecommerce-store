@@ -1,0 +1,421 @@
+{
+ "coach-tabby-bag": {
+  "images": [
+   "/products/coach-tabby-bag/1-20e520fe.webp",
+   "/products/coach-tabby-bag/2-c9200d2a.webp",
+   "/products/coach-tabby-bag/3-b2dc4b2e.webp",
+   "/products/coach-tabby-bag/4-4e83791d.webp"
+  ],
+  "colourSlot": 2,
+  "colours": [
+   {
+    "name": "Black with rivets",
+    "hex": "#1C1C1C",
+    "swatch": "linear-gradient(135deg, #1C1C1C 55%, #9A4A22 55%)",
+    "cover": "/products/coach-tabby-bag/3-b2dc4b2e.webp"
+   },
+   {
+    "name": "Denim",
+    "hex": "#3C5A80",
+    "cover": "/products/coach-tabby-bag/5-c8eb738d.webp"
+   },
+   {
+    "name": "Black and tan signature",
+    "hex": "#1C1C1C",
+    "swatch": "linear-gradient(135deg, #1C1C1C 50%, #B08A64 50%)",
+    "cover": "/products/coach-tabby-bag/6-e232f2fe.webp"
+   },
+   {
+    "name": "Brown and mustard",
+    "hex": "#6B4A2E",
+    "swatch": "linear-gradient(135deg, #6B4A2E 50%, #D9A21B 50%)",
+    "cover": "/products/coach-tabby-bag/7-32f873e3.webp"
+   },
+   {
+    "name": "Chalk and tan signature",
+    "hex": "#EFEBE2",
+    "swatch": "linear-gradient(135deg, #EFEBE2 50%, #B08A64 50%)",
+    "cover": "/products/coach-tabby-bag/8-6b939f27.webp"
+   },
+   {
+    "name": "Rust and tan signature",
+    "hex": "#B5532A",
+    "swatch": "linear-gradient(135deg, #B5532A 50%, #B08A64 50%)",
+    "cover": "/products/coach-tabby-bag/9-547260b5.webp"
+   },
+   {
+    "name": "Light tan signature",
+    "hex": "#D9A07A",
+    "swatch": "linear-gradient(135deg, #D9A07A 50%, #C9B49A 50%)",
+    "cover": "/products/coach-tabby-bag/10-f2698bc4.webp"
+   },
+   {
+    "name": "Dark brown signature",
+    "hex": "#4A3A33",
+    "swatch": "linear-gradient(135deg, #4A3A33 50%, #7A5A44 50%)",
+    "cover": "/products/coach-tabby-bag/11-4d2b2a06.webp"
+   },
+   {
+    "name": "Black",
+    "hex": "#1C1C1C",
+    "cover": "/products/coach-tabby-bag/12-0d1d6f32.webp"
+   },
+   {
+    "name": "Chalk",
+    "hex": "#EFEBE2",
+    "cover": "/products/coach-tabby-bag/13-6ea1f603.webp"
+   },
+   {
+    "name": "Dark brown",
+    "hex": "#4A3A33",
+    "cover": "/products/coach-tabby-bag/14-7b6e2533.webp"
+   },
+   {
+    "name": "Wine",
+    "hex": "#5E1F2A",
+    "cover": "/products/coach-tabby-bag/15-332473eb.webp"
+   },
+   {
+    "name": "Taupe",
+    "hex": "#8C7E72",
+    "cover": "/products/coach-tabby-bag/16-2917409b.webp"
+   }
+  ]
+ },
+ "chanel-classic-flap-quilted-bag": {
+  "images": [
+   "/products/chanel-classic-flap-quilted-bag/1-3896d59c.webp",
+   "/products/chanel-classic-flap-quilted-bag/2-6041bf86.webp",
+   "/products/chanel-classic-flap-quilted-bag/3-a71ff5ad.webp",
+   "/products/chanel-classic-flap-quilted-bag/4-5f098f40.webp",
+   "/products/chanel-classic-flap-quilted-bag/5-05989f47.webp"
+  ],
+  "colourSlot": 3,
+  "colours": [
+   {
+    "name": "White",
+    "hex": "#F4F2EE",
+    "cover": "/products/chanel-classic-flap-quilted-bag/4-5f098f40.webp"
+   }
+  ]
+ },
+ "aldo-floral-flap-bag": {
+  "images": [
+   "/products/aldo-floral-flap-bag/1-f3a9c904.webp",
+   "/products/aldo-floral-flap-bag/2-c47741b6.webp",
+   "/products/aldo-floral-flap-bag/3-5bb19965.webp",
+   "/products/aldo-floral-flap-bag/4-79bbc32f.webp"
+  ],
+  "colourSlot": 3,
+  "colours": [
+   {
+    "name": "Floral",
+    "hex": "#F7F3EC",
+    "swatch": "radial-gradient(circle at 32% 32%, #E8743B 0 20%, transparent 21%), radial-gradient(circle at 68% 66%, #F2C14E 0 18%, transparent 19%), #F7F3EC",
+    "cover": "/products/aldo-floral-flap-bag/4-79bbc32f.webp"
+   },
+   {
+    "name": "Blue floral",
+    "hex": "#F7F3EC",
+    "swatch": "radial-gradient(circle at 32% 32%, #6F8FC9 0 20%, transparent 21%), radial-gradient(circle at 68% 66%, #9BB5DF 0 18%, transparent 19%), #F7F3EC",
+    "cover": "/products/aldo-floral-flap-bag/5-f0679a26.webp"
+   },
+   {
+    "name": "Pink floral",
+    "hex": "#F7F3EC",
+    "swatch": "radial-gradient(circle at 32% 32%, #D9637A 0 20%, transparent 21%), radial-gradient(circle at 68% 66%, #E9A0B0 0 18%, transparent 19%), #F7F3EC",
+    "cover": "/products/aldo-floral-flap-bag/6-0078b851.webp"
+   }
+  ]
+ },
+ "coach-hobo-with-chain-bag": {
+  "images": [
+   "/products/coach-hobo-with-chain-bag/1-b18d5e0f.webp",
+   "/products/coach-hobo-with-chain-bag/2-21105512.webp",
+   "/products/coach-hobo-with-chain-bag/3-83bc26f4.webp",
+   "/products/coach-hobo-with-chain-bag/4-9a86a1aa.webp"
+  ],
+  "colourSlot": 3,
+  "colours": [
+   {
+    "name": "Graphite signature",
+    "hex": "#3B3B3D",
+    "swatch": "linear-gradient(135deg, #4A4A4C 50%, #1C1C1C 50%)",
+    "cover": "/products/coach-hobo-with-chain-bag/4-9a86a1aa.webp"
+   },
+   {
+    "name": "Black",
+    "hex": "#1C1C1C",
+    "cover": "/products/coach-hobo-with-chain-bag/5-84eeb265.webp"
+   },
+   {
+    "name": "Khaki and black signature",
+    "hex": "#A88E70",
+    "swatch": "linear-gradient(135deg, #A88E70 50%, #1C1C1C 50%)",
+    "cover": "/products/coach-hobo-with-chain-bag/6-20be4e86.webp"
+   },
+   {
+    "name": "Brown and black signature",
+    "hex": "#5A4438",
+    "swatch": "linear-gradient(135deg, #5A4438 50%, #1C1C1C 50%)",
+    "cover": "/products/coach-hobo-with-chain-bag/7-168be563.webp"
+   },
+   {
+    "name": "Brown and redwood signature",
+    "hex": "#5A4438",
+    "swatch": "linear-gradient(135deg, #5A4438 50%, #A4532E 50%)",
+    "cover": "/products/coach-hobo-with-chain-bag/8-ddd25b95.webp"
+   },
+   {
+    "name": "Khaki and chalk signature",
+    "hex": "#B59C7C",
+    "swatch": "linear-gradient(135deg, #B59C7C 50%, #EFEBE2 50%)",
+    "cover": "/products/coach-hobo-with-chain-bag/9-13420e21.webp"
+   },
+   {
+    "name": "Light khaki signature",
+    "hex": "#CDB79A",
+    "swatch": "linear-gradient(135deg, #CDB79A 50%, #9A8670 50%)",
+    "cover": "/products/coach-hobo-with-chain-bag/10-aca16fc5.webp"
+   },
+   {
+    "name": "Chalk signature",
+    "hex": "#EFEBE2",
+    "swatch": "linear-gradient(135deg, #EFEBE2 50%, #D9D2C3 50%)",
+    "cover": "/products/coach-hobo-with-chain-bag/11-b22bec35.webp"
+   }
+  ]
+ },
+ "coach-teri-hobo-bag": {
+  "images": [
+   "/products/coach-teri-hobo-bag/1-57d9cbc8.webp",
+   "/products/coach-teri-hobo-bag/2-dde6afe1.webp",
+   "/products/coach-teri-hobo-bag/3-58ce05a3.webp",
+   "/products/coach-teri-hobo-bag/4-5f3331f4.webp"
+  ],
+  "colourSlot": 3,
+  "colours": [
+   {
+    "name": "Black",
+    "hex": "#1C1C1C",
+    "cover": "/products/coach-teri-hobo-bag/4-5f3331f4.webp"
+   },
+   {
+    "name": "Saddle brown",
+    "hex": "#7A3E22",
+    "cover": "/products/coach-teri-hobo-bag/5-1d377b84.webp"
+   },
+   {
+    "name": "Chalk",
+    "hex": "#EFEBE2",
+    "cover": "/products/coach-teri-hobo-bag/6-f92825a2.webp"
+   },
+   {
+    "name": "Forest green",
+    "hex": "#1F3B33",
+    "cover": "/products/coach-teri-hobo-bag/7-cd728720.webp"
+   },
+   {
+    "name": "Pink signature",
+    "hex": "#F2B8C0",
+    "swatch": "linear-gradient(135deg, #F2B8C0 50%, #E48A99 50%)",
+    "cover": "/products/coach-teri-hobo-bag/8-5ced2a79.webp"
+   }
+  ]
+ },
+ "small-crescent-moon-bag": {
+  "images": [
+   "/products/small-crescent-moon-bag/1-a5a96f04.webp",
+   "/products/small-crescent-moon-bag/2-a0ffad8a.webp",
+   "/products/small-crescent-moon-bag/3-4f181f5f.webp",
+   "/products/small-crescent-moon-bag/4-0d0a462d.webp"
+  ],
+  "colourSlot": 3,
+  "colours": [
+   {
+    "name": "Black",
+    "hex": "#1C1C1C",
+    "cover": "/products/small-crescent-moon-bag/4-0d0a462d.webp"
+   },
+   {
+    "name": "Green",
+    "hex": "#86B66A",
+    "cover": "/products/small-crescent-moon-bag/5-526bd9a8.webp"
+   },
+   {
+    "name": "Pink",
+    "hex": "#D8A8B8",
+    "cover": "/products/small-crescent-moon-bag/6-ea5846a3.webp"
+   }
+  ]
+ },
+ "coach-bucket-bag": {
+  "images": [
+   "/products/coach-bucket-bag/1-edf60f51.webp",
+   "/products/coach-bucket-bag/2-dd291ca2.webp",
+   "/products/coach-bucket-bag/3-adc2807e.webp",
+   "/products/coach-bucket-bag/4-957ede74.webp",
+   "/products/coach-bucket-bag/5-47cf42e4.webp"
+  ],
+  "colourSlot": 3,
+  "colours": [
+   {
+    "name": "Shell print",
+    "hex": "#D9C3A5",
+    "swatch": "repeating-linear-gradient(45deg, #D9C3A5 0 4px, #3B2A22 4px 5px)",
+    "cover": "/products/coach-bucket-bag/4-957ede74.webp"
+   },
+   {
+    "name": "Pink signature",
+    "hex": "#F2A9B9",
+    "swatch": "linear-gradient(135deg, #F2A9B9 50%, #F7C9D3 50%)",
+    "cover": "/products/coach-bucket-bag/6-246e06a7.webp"
+   },
+   {
+    "name": "Light blue signature",
+    "hex": "#D5DCEB",
+    "swatch": "linear-gradient(135deg, #D5DCEB 50%, #B9C2D6 50%)",
+    "cover": "/products/coach-bucket-bag/7-8c88a13c.webp"
+   }
+  ]
+ },
+ "lv-onthego-tote-bag": {
+  "images": [
+   "/products/lv-onthego-tote-bag/1-734d0973.webp",
+   "/products/lv-onthego-tote-bag/2-3e09d362.webp",
+   "/products/lv-onthego-tote-bag/3-54f9b6c0.webp",
+   "/products/lv-onthego-tote-bag/4-02e0eb63.webp"
+  ],
+  "colourSlot": 3,
+  "colours": [
+   {
+    "name": "Black and beige",
+    "hex": "#1C1C1C",
+    "swatch": "linear-gradient(135deg, #1C1C1C 50%, #E3CDB0 50%)",
+    "cover": "/products/lv-onthego-tote-bag/4-02e0eb63.webp"
+   },
+   {
+    "name": "Black",
+    "hex": "#1C1C1C",
+    "cover": "/products/lv-onthego-tote-bag/5-c6b20cba.webp"
+   }
+  ]
+ },
+ "coach-city-tote-bag": {
+  "images": [
+   "/products/coach-city-tote-bag/1-3f63232d.webp",
+   "/products/coach-city-tote-bag/2-3cf7d713.webp",
+   "/products/coach-city-tote-bag/3-eb218dfe.webp",
+   "/products/coach-city-tote-bag/4-586a2ae5.webp"
+  ],
+  "colourSlot": 3,
+  "colours": [
+   {
+    "name": "Navy cherry",
+    "hex": "#2E3F66",
+    "cover": "/products/coach-city-tote-bag/4-586a2ae5.webp"
+   }
+  ]
+ },
+ "coach-signature-tote-bag": {
+  "images": [
+   "/products/coach-signature-tote-bag/1-51fa8101.webp",
+   "/products/coach-signature-tote-bag/2-288b13c9.webp",
+   "/products/coach-signature-tote-bag/3-7945359c.webp",
+   "/products/coach-signature-tote-bag/4-32a37258.webp",
+   "/products/coach-signature-tote-bag/5-88c1b570.webp"
+  ],
+  "colourSlot": 3,
+  "colours": [
+   {
+    "name": "Light khaki signature",
+    "hex": "#D9C7A8",
+    "swatch": "linear-gradient(135deg, #E3D5BC 50%, #C9B28E 50%)",
+    "cover": "/products/coach-signature-tote-bag/4-32a37258.webp"
+   },
+   {
+    "name": "Khaki and brown signature",
+    "hex": "#8C6A4A",
+    "swatch": "linear-gradient(135deg, #B08A64 50%, #5A4030 50%)",
+    "cover": "/products/coach-signature-tote-bag/6-e63bea44.webp"
+   },
+   {
+    "name": "Brown and black signature",
+    "hex": "#4A3A33",
+    "swatch": "linear-gradient(135deg, #4A3A33 50%, #1C1C1C 50%)",
+    "cover": "/products/coach-signature-tote-bag/7-5f8ad3b6.webp"
+   },
+   {
+    "name": "Graphite signature",
+    "hex": "#3B3B3D",
+    "swatch": "linear-gradient(135deg, #4A4A4C 50%, #1C1C1C 50%)",
+    "cover": "/products/coach-signature-tote-bag/8-a5fe747e.webp"
+   },
+   {
+    "name": "Chalk signature",
+    "hex": "#E6E6E8",
+    "swatch": "linear-gradient(135deg, #EFEFF1 50%, #CFCFD4 50%)",
+    "cover": "/products/coach-signature-tote-bag/9-96ce52af.webp"
+   }
+  ]
+ },
+ "coach-mollie-tote-bag": {
+  "images": [
+   "/products/coach-mollie-tote-bag/1-c41eef8f.webp",
+   "/products/coach-mollie-tote-bag/2-88131ee1.webp",
+   "/products/coach-mollie-tote-bag/3-0a835fb9.webp",
+   "/products/coach-mollie-tote-bag/4-dd4e85df.webp",
+   "/products/coach-mollie-tote-bag/5-d52657f7.webp"
+  ],
+  "colourSlot": 3,
+  "colours": [
+   {
+    "name": "Khaki and saddle",
+    "hex": "#CDB79A",
+    "swatch": "linear-gradient(135deg, #D9C7A8 50%, #9A5A30 50%)",
+    "cover": "/products/coach-mollie-tote-bag/4-dd4e85df.webp"
+   },
+   {
+    "name": "Pink",
+    "hex": "#F2C4CC",
+    "swatch": "linear-gradient(135deg, #F2C4CC 50%, #F8E3E6 50%)",
+    "cover": "/products/coach-mollie-tote-bag/6-a24ef0e2.webp"
+   },
+   {
+    "name": "Yellow",
+    "hex": "#F2E6A6",
+    "swatch": "linear-gradient(135deg, #F2E6A6 50%, #FAF4D6 50%)",
+    "cover": "/products/coach-mollie-tote-bag/7-db14e6fb.webp"
+   },
+   {
+    "name": "Navy cherry",
+    "hex": "#2E3F66",
+    "swatch": "radial-gradient(circle at 35% 40%, #E0708A 0 18%, transparent 19%), radial-gradient(circle at 65% 62%, #7A1E2C 0 18%, transparent 19%), #2E3F66",
+    "cover": "/products/coach-mollie-tote-bag/8-155aabe8.webp"
+   },
+   {
+    "name": "Brown cherry",
+    "hex": "#8C6A4A",
+    "swatch": "radial-gradient(circle at 35% 40%, #E8858F 0 18%, transparent 19%), radial-gradient(circle at 65% 62%, #6A1E2C 0 18%, transparent 19%), #9A7656",
+    "cover": "/products/coach-mollie-tote-bag/9-baa14f44.webp"
+   }
+  ]
+ },
+ "chanel-kelly-style-top-handle-bag": {
+  "images": [
+   "/products/chanel-kelly-style-top-handle-bag/1-31646f5a.webp",
+   "/products/chanel-kelly-style-top-handle-bag/2-8f0aca8c.webp",
+   "/products/chanel-kelly-style-top-handle-bag/3-eedfda49.webp",
+   "/products/chanel-kelly-style-top-handle-bag/4-d72d7955.webp",
+   "/products/chanel-kelly-style-top-handle-bag/5-c7c4d031.webp"
+  ],
+  "colourSlot": 3,
+  "colours": [
+   {
+    "name": "White",
+    "hex": "#F4F2EE",
+    "cover": "/products/chanel-kelly-style-top-handle-bag/4-d72d7955.webp"
+   }
+  ]
+ }
+}

@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useSyncExternalStore } from "react";
+import { productSlugs, renamedSlugs } from "@/data/slugs";
 
 /** Favourite bags, kept in this browser only. Shared so a card and the quick view stay in step. */
 const KEY = "taj-favs";
@@ -11,7 +12,12 @@ function read(): string[] {
   if (cache) return cache;
   try {
     const v = JSON.parse(localStorage.getItem(KEY) || "[]");
-    cache = Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+    const saved: string[] = Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+    // A heart saved under a bag's older slug moves to its current one; hearts for bags that no longer exist are
+    // dropped, so the count in the header matches the Favourites page.
+    const known = new Set(productSlugs);
+    cache = [...new Set(saved.map((s) => renamedSlugs[s] ?? s))].filter((s) => known.has(s));
+    if (cache.length !== saved.length || cache.some((s, i) => s !== saved[i])) localStorage.setItem(KEY, JSON.stringify(cache));
   } catch {
     cache = [];
   }

@@ -18,22 +18,37 @@ export function getRow(row: keyof typeof rows): Product[] {
 const TO_SHOOT = ["Side view", "Inside", "Detail"];
 
 /**
- * The photos for the quick view and the product page: every photo of the bag, the group photo first,
- * then empty slots for any side, inside and detail shots still to be taken (so there are always four).
- * Picking a colour does not change this list; it jumps to that colour's photo (see coverIndex).
+ * The slides as they show with a colour picked (null = none yet): the picked colour's own photo becomes the
+ * first slide, shown in full (owner's request, 25 Dec), and the rest follow in order. On a bag with a colour
+ * slide (`colourSlot`, the cross-body bags and totes), that slide is the one replaced.
  */
-export function galleryFor(p: Product): GalleryItem[] {
-  const photos = p.images;
+export function slidesFor(p: Product, colour: number | null): string[] {
+  const cover = colour === null || p.colours.length < 2 ? undefined : p.colours[colour]?.cover;
+  if (!cover) return p.images;
+  return [cover, ...p.images.filter((src, i) => src !== cover && i !== p.colourSlot)];
+}
+
+/** Every photo to keep loaded so a colour tap is instant: the slides, then colour photos that are not slides. */
+export function photoStack(p: Product): string[] {
+  const extra = p.colours.map((c) => c.cover).filter((c): c is string => !!c && !p.images.includes(c));
+  return [...p.images, ...new Set(extra)];
+}
+
+/**
+ * The photos for the quick view and the product page: the bag's slides for the picked colour, then empty
+ * slots for any side, inside and detail shots still to be taken (so there are always four).
+ */
+export function galleryFor(p: Product, colour: number | null = null): GalleryItem[] {
+  const photos = slidesFor(p, colour);
   const first: GalleryItem = { src: photos[0] ?? null, label: p.name };
   const rest = photos.slice(1).map((src, i) => ({ src, label: TO_SHOOT[i] ?? `Photo ${i + 2}` }));
   const slots = TO_SHOOT.slice(rest.length).map((label) => ({ src: null, label }));
   return [first, ...rest, ...slots];
 }
 
-/** Where a colour's own photo sits in the gallery, or -1 when it has none (the photo then stays as it is). */
+/** The slide that shows a colour's own photo: the first, or -1 when it has none (the photo then stays as it is). */
 export function coverIndex(p: Product, colourIndex: number): number {
-  const cover = p.colours[colourIndex]?.cover;
-  return cover ? p.images.indexOf(cover) : -1;
+  return p.colours.length > 1 && p.colours[colourIndex]?.cover ? 0 : -1;
 }
 
 /** A bag with more than one colour must have a colour picked before it can be added (owner's rule). */

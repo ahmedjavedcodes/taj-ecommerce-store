@@ -1,5 +1,8 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
+import { useBag } from "@/components/bag/BagProvider";
+import { FreeDeliveryBar } from "@/components/bag/FreeDeliveryBar";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   BagIcon,
@@ -11,6 +14,14 @@ import { categories, social } from "@/lib/nav";
 
 const FOCUSABLE =
   'button:not([disabled]), [href], input, [tabindex]:not([tabindex="-1"])';
+
+/** A bag photo beside each category (owner's request), the same product shots as the home page category tiles. */
+const thumbs: Record<string, string> = {
+  "/collections/fancy-clutches": "/images/tile-clutches-product.jpg",
+  "/collections/cross-body": "/images/tile-crossbody-product.jpg",
+  "/collections/premium-bags": "/images/menu-premium-kelly.jpg", // the Chanel Kelly flat lay (owner's pick)
+  "/collections/totes": "/images/tile-totes-product.jpg",
+};
 
 const more = [
   { name: "New Arrivals", href: "/#new" },
@@ -33,6 +44,7 @@ export function MobileMenu({
   whatsappHref: string;
 }) {
   const panel = useRef<HTMLDivElement>(null);
+  const { subtotal } = useBag();
   const closeBtn = useRef<HTMLButtonElement>(null);
   const [leaving, setLeaving] = useState(false);
   // X and Esc slide the menu back out before it closes; links close at once (the page changes anyway).
@@ -132,6 +144,8 @@ export function MobileMenu({
             <SearchIcon size={18} strokeWidth={1.5} />
             <span>Search bags</span>
           </Link>
+          {/* The free-delivery truck and progress, as in the bag (owner's request). */}
+          <FreeDeliveryBar subtotal={subtotal} className="mt-4" />
         </div>
 
         <p className="mx-5 mt-[34px] mb-1 text-[12px] font-semibold tracking-[0.18em] text-muted-2 uppercase">
@@ -143,9 +157,14 @@ export function MobileMenu({
               key={c.href}
               href={c.href}
               onClick={onClose}
-              className="flex items-center justify-between border-b border-line py-4 text-[22px] font-medium tracking-[-0.01em] text-ink"
+              className="flex items-center gap-4 border-b border-line py-3 text-[22px] font-medium tracking-[-0.01em] text-ink"
             >
-              {c.name}
+              {thumbs[c.href] && (
+                <span className="relative h-[70px] w-14 flex-none overflow-hidden bg-[#F5F4F2]">
+                  <Image src={thumbs[c.href]} alt="" fill sizes="56px" className="object-cover" />
+                </span>
+              )}
+              <span className="flex-1">{c.name}</span>
               <svg
                 aria-hidden="true"
                 width="16"
@@ -183,15 +202,7 @@ export function MobileMenu({
           ))}
         </div>
 
-        <div className="flex flex-col gap-[14px] px-5 pt-[18px] pb-9">
-          <a
-            href={whatsappHref}
-            onClick={onClose}
-            className="flex h-[50px] items-center justify-center gap-[10px] bg-ink text-[15px] font-semibold text-paper"
-          >
-            <WhatsAppIcon size={18} />
-            Chat with us on WhatsApp
-          </a>
+        <div className="flex flex-col gap-[14px] px-5 pt-[18px] pb-6">
           <p className="m-0 text-center text-[13px] leading-[1.6] text-muted-2">
             Pay on delivery · Every order personally confirmed
           </p>
@@ -203,6 +214,18 @@ export function MobileMenu({
               TikTok
             </a>
           </p>
+        </div>
+
+        {/* Always at the bottom of the screen while the menu scrolls (owner's request). */}
+        <div className="sticky bottom-0 z-10 border-t border-line bg-paper px-5 pt-3 pb-[max(12px,env(safe-area-inset-bottom))]">
+          <a
+            href={whatsappHref}
+            onClick={onClose}
+            className="flex h-[50px] items-center justify-center gap-[10px] bg-ink text-[15px] font-semibold text-paper"
+          >
+            <WhatsAppIcon size={18} />
+            Chat with us on WhatsApp
+          </a>
         </div>
       </div>
     </>

@@ -71,17 +71,7 @@ button[aria-pressed="true"] > .heart-icon {
 /* Product page on phone/tablet: room for the fixed Add to bag / Buy it now bar. */
 @media (max-width: 1023px) {
   html.has-buy-bar body {
-    padding-bottom: 72px;
-  }
-}
-
-/* Quick view photo: once a short window squeezes it wider than tall, show the whole bag, uncropped. */
-.qv-photo {
-  container-type: size;
-}
-@container (min-aspect-ratio: 1 / 1) {
-  .qv-photo img {
-    object-fit: contain !important;
+    padding-bottom: var(--buy-bar, 72px);
   }
 }
 

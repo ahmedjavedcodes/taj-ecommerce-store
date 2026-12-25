@@ -6,20 +6,43 @@ import { useBag } from "@/components/bag/BagProvider";
 import { DeliveryEstimate } from "@/components/bag/DeliveryEstimate";
 import { DELIVERY_CHARGE, DELIVERY_DAYS, FREE_DELIVERY_FROM } from "@/lib/delivery";
 import { formatPKR } from "@/lib/format";
-import { flyToBag } from "@/components/bag/flyToBag";
+import { flyToBag, flyToFavourites } from "@/components/bag/flyToBag";
 import { buttonClass } from "@/components/ui/Button";
 import { chipBox, TagChip } from "@/components/ui/Chip";
 import { HeartIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { useFavourite } from "@/lib/favourites";
-import { coverIndex, galleryFor, lineFor, needsColour, sellable, type Product } from "@/lib/products";
+import { coverIndex, galleryFor, photoStack, lineFor, needsColour, sellable, type Product } from "@/lib/products";
 import { ColourRow } from "./ColourRow";
-import { PhotoStack } from "./PhotoStack";
+import { PhotoCarousel } from "./PhotoCarousel";
 import { useQuickView } from "./QuickView";
 import { trackViewProduct } from "@/lib/pixels";
 import { track } from "@/lib/track";
 
-const TABS = ["Details", "Delivery & returns", "Questions"] as const;
+/** Care guides by material (owner's request). General care, no promises about the bag itself. */
+const CARE: Record<"crystal" | "metal" | "canvas" | "leather", [string, string][]> = {
+  crystal: [
+    ["Storing", "Keep it in a soft pouch, away from other jewellery, so the stones stay unscratched."],
+    ["Cleaning", "Wipe gently with a dry, soft cloth. No water or cleaner on the stones."],
+    ["Everyday", "Let perfume, hairspray and lotion dry before you hold it."],
+    ["Packing", "Carry only what fits easily, so the clasp closes without force."],
+  ],
+  metal: [
+    ["Cleaning", "Wipe with a dry, soft cloth to lift fingerprints and keep the shine."],
+    ["Everyday", "Keep it away from water, perfume and hairspray."],
+    ["Storing", "Keep it in a soft pouch so the polished finish stays unscratched."],
+  ],
+  canvas: [
+    ["Regular care", "Use a slightly damp, soft cloth for dust and marks, then let it dry in the air."],
+    ["Everyday", "Keep it out of strong sun and away from heat, and keep pens capped inside."],
+    ["Storing", "Fill it with paper and keep it in a soft bag, so it holds its shape."],
+  ],
+  leather: [
+    ["Regular care", "Wipe with a dry or slightly damp soft cloth. Always clean in the direction of the grain."],
+    ["Everyday", "Keep it away from rain, strong sun and heat. Light colours pick up colour from dark denim."],
+    ["Storing", "Fill it with paper and keep it in a soft bag, so it holds its shape."],
+  ],
+};
 const tabBody = "flex flex-col gap-2 text-[14px] leading-[1.6] text-[#3F3C37]";
 
 /**
@@ -46,22 +69,24 @@ export function ProductView({
   const [colour, setColour] = useState<number | null>(multi ? null : 0);
   const [warn, setWarn] = useState(false);
   const [img, setImg] = useState(0);
-  const [tab, setTab] = useState(0);
   const [fav, toggleFav] = useFavourite(p.slug);
+  // Hearting: the photo flies into the heart in the header (owner's request). Nothing opens.
+  const heart = () => {
+    if (!fav) flyToFavourites(photoBox.current?.getBoundingClientRect(), photos[k]?.src);
+    toggleFav();
+  };
   const { add } = useBag();
   const { open: openQuickView } = useQuickView();
   const colourRow = useRef<HTMLDivElement>(null);
+  const buyBar = useRef<HTMLDivElement>(null);
   const router = useRouter();
-  const ids = useId();
-  const swipe = useRef<{ x: number; y: number; moved: boolean } | null>(null);
   const photoBox = useRef<HTMLDivElement>(null);
 
-  const photos = galleryFor(p);
+  const photos = galleryFor(p, colour);
   const k = Math.min(img, photos.length - 1);
   const col = colour === null ? undefined : p.colours[colour];
   const line = lineFor(p, colour);
   const buyable = sellable(p);
-  const go = (n: number) => setImg((n + photos.length) % photos.length);
   const pick = (j: number) => {
     setColour(j);
     setWarn(false);
@@ -92,18 +117,27 @@ export function ProductView({
   // Phone and tablet: the buttons live in a bar fixed to the bottom of the screen (owner's request);
   // the page gets room at the bottom so the bar never covers the footer.
   useEffect(() => {
-    document.documentElement.classList.add("has-buy-bar");
-    return () => document.documentElement.classList.remove("has-buy-bar");
+    const root = document.documentElement;
+    root.classList.add("has-buy-bar");
+    // The bar's height changes with the colour rows: keep the page's bottom padding the same.
+    const bar = buyBar.current;
+    const ro = bar && typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => root.style.setProperty("--buy-bar", `${bar.offsetHeight}px`)) : null;
+    if (bar) ro?.observe(bar);
+    return () => {
+      ro?.disconnect();
+      root.classList.remove("has-buy-bar");
+      root.style.removeProperty("--buy-bar");
+    };
   }, []);
 
-  const details = [
-    ...(p.details ?? []),
-    "Size: [W × H × D cm]",
-    "Strap: [DETACHABLE STRAP? CONFIRM]",
-  ];
+  // Description points: only what the supplier's listing says (scripts/data/product-info.json). Nothing is shown
+  // for details it doesn't give, such as a size (owner's request), and no placeholders.
+  const points: [string, string][] = p.info?.points ?? (p.details ?? []).map((d): [string, string] => ["Detail", d]);
+  const care = p.info ? CARE[p.info.care] : null;
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_460px] items-start gap-x-10 px-10 pt-6 pb-24 mid:mx-auto mid:w-full mid:max-w-[640px] mid:grid-cols-1 mid:gap-y-6 mid:px-6 phone:grid-cols-1 phone:px-0 phone:pt-0 phone:pb-10">
+
       {/* Desktop: the whole 4:5 photo fits in the window under the header (no scrolling to see it);
           it is centred in its column. Phone: full width, as in the design. */}
       <div className="flex items-start justify-center gap-4">
@@ -141,43 +175,22 @@ export function ProductView({
           ref={photoBox}
           className="relative min-w-0 flex-1 desk:max-w-[calc((100svh-140px)*0.8)]"
         >
-          <button
-            type="button"
-            onClick={() => {
-              if (!swipe.current?.moved) go(k + 1);
-            }}
-            onPointerDown={(e) => {
-              swipe.current =
-                e.pointerType === "touch"
-                  ? { x: e.clientX, y: e.clientY, moved: false }
-                  : null;
-            }}
-            onPointerUp={(e) => {
-              const s = swipe.current;
-              if (!s) return;
-              const dx = e.clientX - s.x;
-              if (
-                Math.abs(dx) > 40 &&
-                Math.abs(dx) > Math.abs(e.clientY - s.y)
-              ) {
-                s.moved = true;
-                go(dx < 0 ? k + 1 : k - 1);
-              }
-            }}
-            aria-label={`Next photo, ${k + 1} of ${photos.length}`}
-            className="relative block aspect-[4/5] w-full cursor-pointer touch-pan-y border-none bg-placeholder p-0 phone:aspect-auto phone:h-[clamp(270px,calc(100svh-410px),125vw)]"
-          >
-            {/* The group photo shares its name with the card photo, so it glides in from the card. */}
-            <ViewTransition name={k === 0 && colour === null ? `photo-${p.slug}` : undefined}>
-              <PhotoStack
-                photos={photos}
-                index={k}
-                alt={`${p.name}${col ? `, ${col.name}` : ""}`}
-                sizes="(max-width: 700px) 100vw, calc(100vw - 580px)"
-                preloadFirst
-              />
-            </ViewTransition>
-          </button>
+          {/* Full-size slides, the next one peeking in at the right (owner's request). */}
+          <PhotoCarousel
+            photos={photos}
+            index={k}
+            onIndex={setImg}
+            alt={`${p.name}${col ? `, ${col.name}` : ""}`}
+            sizes="(max-width: 700px) 88vw, calc((100vw - 580px) * 0.88)"
+            extra={photoStack(p)}
+            preloadFirst
+            // The first photo shares its name with the card photo, so it glides in from the card.
+            first={(photo) => (
+              <ViewTransition name={k === 0 && colour === null ? `photo-${p.slug}` : undefined}>
+                <span className="absolute inset-0 block">{photo}</span>
+              </ViewTransition>
+            )}
+          />
           {p.tags.length > 0 && (
             <div className="pointer-events-none absolute top-4 left-4 flex gap-[6px]">
               {p.tags.map((t) => (
@@ -215,7 +228,7 @@ export function ProductView({
               onClick={() => setImg(j)}
               aria-label={`Photo ${j + 1}`}
               aria-current={j === k}
-              className="relative aspect-[4/5] w-[72px] flex-[0_0_72px] cursor-pointer border-none bg-placeholder p-0 outline-offset-[-1px]"
+              className="relative aspect-[4/5] w-[52px] flex-[0_0_52px] cursor-pointer border-none bg-placeholder p-0 outline-offset-[-1px]"
               style={{
                 outline:
                   j === k ? "1px solid var(--ink)" : "1px solid transparent",
@@ -227,7 +240,7 @@ export function ProductView({
                   src={ph.src}
                   alt=""
                   fill
-                  sizes="72px"
+                  sizes="52px"
                   className="bg-[#F5F4F2] object-contain"
                 />
               ) : (
@@ -237,7 +250,9 @@ export function ProductView({
           ))}
         </div>
 
-        <div className="flex items-start justify-between gap-5">
+        {/* Phone and tablet: the name and price show in the fixed bar with the colours (owner's request), so this
+            row is hidden from view there; the h1 stays in the page for search engines and screen readers. */}
+        <div className="flex items-start justify-between gap-5 max-[1023px]:sr-only">
           <h1 className="m-0 text-[22px] leading-[1.3] font-medium phone:text-[19px]">
             {p.name}
           </h1>
@@ -254,7 +269,12 @@ export function ProductView({
           </p>
         </div>
 
-        {multi && <ColourRow colours={p.colours} selected={colour} onPick={pick} warn={warn} rowRef={colourRow} />}
+        {/* Desktop: the colours sit here. Phone and tablet: they sit in the fixed bar at the bottom, always in view. */}
+        {p.colours.length > 0 && (
+          <div className="max-[1023px]:hidden">
+            <ColourRow productName={p.name} colours={p.colours} selected={colour} onPick={pick} warn={warn} rowRef={colourRow} />
+          </div>
+        )}
 
         <div className="-mt-2 flex flex-col gap-1 text-[14px] text-muted">
           <p className="m-0">Pay cash when it arrives. Every order is confirmed on WhatsApp.</p>
@@ -266,7 +286,7 @@ export function ProductView({
         {/* Phone and tablet: favourites scrolls with the page (only the buy buttons are fixed). */}
         <button
           type="button"
-          onClick={toggleFav}
+          onClick={heart}
           aria-pressed={fav}
           className={buttonClass("outline", "lg", "h-12 w-full min-[1024px]:hidden")}
         >
@@ -286,7 +306,7 @@ export function ProductView({
             </button>
             <button
               type="button"
-              onClick={toggleFav}
+              onClick={heart}
               aria-label={fav ? "Remove from favourites" : "Add to favourites"}
               aria-pressed={fav}
               className="flex size-14 flex-[0_0_56px] cursor-pointer items-center justify-center border border-ink bg-paper p-0 text-ink"
@@ -327,61 +347,53 @@ export function ProductView({
           )}
         </div>
 
-        <div className="flex flex-col gap-4">
-          <div
-            role="tablist"
-            aria-label="Product information"
-            className="flex gap-7 border-b border-line"
-          >
-            {TABS.map((t, j) => (
-              <button
-                key={t}
-                type="button"
-                role="tab"
-                id={`${ids}-tab-${j}`}
-                aria-selected={j === tab}
-                aria-controls={`${ids}-panel`}
-                onClick={() => setTab(j)}
-                className={`-mb-px h-11 cursor-pointer border-x-0 border-t-0 border-b-2 bg-transparent p-0 text-[13px] font-semibold tracking-[0.12em] uppercase ${
-                  j === tab
-                    ? "border-ink text-ink"
-                    : "border-transparent text-[#8A867E]"
-                }`}
-              >
-                {t}
-              </button>
-            ))}
-          </div>
-          <div
-            role="tabpanel"
-            id={`${ids}-panel`}
-            aria-labelledby={`${ids}-tab-${tab}`}
-          >
-            {tab === 0 && (
-              <div className={tabBody}>
-                {p.description && <p className="m-0">{p.description}</p>}
-                <ul className={`m-0 pl-[18px] ${tabBody}`}>
-                  {details.map((d) => (
-                    <li key={d}>{d}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            {tab === 1 && (
-              <div className={tabBody}>
-                <p className="m-0">
-                  Cash on delivery. We confirm every order with you on WhatsApp
-                  before it leaves.
-                </p>
-                <p className="m-0">
-                  Delivery time: {DELIVERY_DAYS.from}–{DELIVERY_DAYS.to} business days. Delivery charge:{" "}
-                  {formatPKR(DELIVERY_CHARGE)}, free on orders of {formatPKR(FREE_DELIVERY_FROM)} or more.
-                </p>
-                <p className="m-0">Exchanges and returns: [YOUR POLICY].</p>
-              </div>
-            )}
-            {tab === 2 && (
-              <div className={`${tabBody} gap-3`}>
+        {/* Product information as open/close sections (owner's request, after a reference): Description, Shipping
+            information, Care guide and Questions. Description starts open. */}
+        <div className="flex flex-col border-t border-line">
+          <InfoSection title="Description" open>
+            <div className={tabBody}>
+              {p.description && <p className="m-0">{p.description}</p>}
+              <ul className="m-0 flex list-none flex-col gap-[6px] p-0">
+                {points.map(([label, text]) => (
+                  <li key={label}>
+                    <strong className="font-semibold text-ink">{label}:</strong> {text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </InfoSection>
+          <InfoSection title="Shipping information">
+            <ul className={`m-0 list-none p-0 ${tabBody}`}>
+              <li>
+                <strong className="font-semibold text-ink">Payment:</strong> Cash on delivery. You pay when it arrives.
+              </li>
+              <li>
+                <strong className="font-semibold text-ink">Confirmation:</strong> We confirm every order with you on WhatsApp before it leaves.
+              </li>
+              <li>
+                <strong className="font-semibold text-ink">Delivery time:</strong> {DELIVERY_DAYS.from} to {DELIVERY_DAYS.to} business days, anywhere in Pakistan.
+              </li>
+              <li>
+                <strong className="font-semibold text-ink">Delivery charge:</strong> {formatPKR(DELIVERY_CHARGE)}, free on orders of {formatPKR(FREE_DELIVERY_FROM)} or more.
+              </li>
+              <li>
+                <strong className="font-semibold text-ink">Exchanges and returns:</strong> [YOUR POLICY].
+              </li>
+            </ul>
+          </InfoSection>
+          {care && (
+            <InfoSection title="Care guide">
+              <ul className={`m-0 list-none p-0 ${tabBody}`}>
+                {care.map(([label, text]) => (
+                  <li key={label}>
+                    <strong className="font-semibold text-ink">{label}:</strong> {text}
+                  </li>
+                ))}
+              </ul>
+            </InfoSection>
+          )}
+          <InfoSection title="Questions">
+            <div className={`${tabBody} gap-3`}>
                 <p className="m-0">
                   Want to see it in a video first, or check the colour in
                   daylight? Ask us on WhatsApp.
@@ -413,8 +425,7 @@ export function ProductView({
                   </button>
                 )}
               </div>
-            )}
-          </div>
+          </InfoSection>
         </div>
 
         {pair.length > 0 && (
@@ -476,7 +487,22 @@ export function ProductView({
         )}
       </div>
       {/* Phone and tablet: Add to bag and Buy it now always visible at the bottom of the screen. */}
-      <div className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-line bg-paper px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] min-[1024px]:hidden">
+      {/* The colours ride in the bar too, so they never scroll out of view (owner's request). */}
+      <div ref={buyBar} className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] min-[1024px]:hidden">
+        {/* The name and price ride in the bar too (owner's request): always fully in view, with the colours. */}
+        <div className="flex items-baseline justify-between gap-3 pb-2">
+          <p className="m-0 min-w-0 text-[16px] font-medium leading-[1.3]">
+            {p.name}
+            {/* The picked colour next to the name (owner's request). */}
+            {p.colours.length > 0 && <span className={`font-normal ${col ? "text-ink" : "text-muted"}`}> · {col ? col.name : "Choose a colour"}</span>}
+          </p>
+          <p className="m-0 flex-none text-right text-[16px] font-medium tabular-nums">
+            {p.price}
+            {p.compareAt && <span className="ml-2 text-[13px] font-normal text-strike line-through">{p.compareAt}</span>}
+          </p>
+        </div>
+        {p.colours.length > 0 && <ColourRow compact size={22} productName={p.name} colours={p.colours} selected={colour} onPick={pick} warn={warn} />}
+        <div className="flex gap-2">
         <button type="button" onClick={addToBag} disabled={!buyable} className={buttonClass("dark", "lg", "h-12 min-w-0 flex-1 px-3")}>
           {p.soldOut ? "Sold out" : "Add to bag"}
         </button>
@@ -491,6 +517,35 @@ export function ProductView({
             Buy it now
           </button>
         )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** One open/close section of product information: a title row with + / −, and its text underneath. */
+function InfoSection({ title, open = false, children }: { title: string; open?: boolean; children: React.ReactNode }) {
+  const [on, setOn] = useState(open);
+  const id = useId();
+  return (
+    <div className="border-b border-line">
+      <h2 className="m-0">
+        <button
+          type="button"
+          onClick={() => setOn((v) => !v)}
+          aria-expanded={on}
+          aria-controls={id}
+          className="flex h-14 w-full cursor-pointer items-center justify-between border-none bg-transparent p-0 text-left text-[16px] font-medium text-ink"
+        >
+          {title}
+          <span aria-hidden="true" className="relative block size-3">
+            <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-ink" />
+            <span className={`absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-ink transition-transform duration-200 ${on ? "scale-y-0" : ""}`} />
+          </span>
+        </button>
+      </h2>
+      <div id={id} hidden={!on} className="pb-5">
+        {children}
       </div>
     </div>
   );

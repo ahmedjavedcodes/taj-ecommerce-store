@@ -25,7 +25,7 @@ export function CollectionView({ products, label }: { products: Product[]; label
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const [panel, setPanel] = useState(false);
   const [desk, setDesk] = useState<DeskCols>(4);
-  const [phone, setPhone] = useState<PhoneCols>(2);
+  const [phone, setPhone] = useState<PhoneCols>(1);
 
   // Read the filters from the URL once in the browser (links with ?type=… can be shared).
   useEffect(() => {

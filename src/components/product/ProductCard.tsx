@@ -1,22 +1,25 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, ViewTransition } from "react";
+import { useMedia } from "@/lib/useMedia";
 import { useFavourite } from "@/lib/favourites";
-import { coverIndex, lineFor, needsColour, sellable, type Product } from "@/lib/products";
+import { coverIndex, lineFor, needsColour, photoStack, sellable, slidesFor, type Product } from "@/lib/products";
 import { useBag } from "@/components/bag/BagProvider";
-import { flyToBag } from "@/components/bag/flyToBag";
+import { flyToBag, flyToFavourites } from "@/components/bag/flyToBag";
 import { chipBox, TagRow } from "@/components/ui/Chip";
 import { BagIcon, HeartIcon, PlusIcon } from "@/components/ui/icons";
 import { titleCase } from "@/components/ui/PhotoSlot";
 import { swatchBackground } from "./ColourRow";
+import { PhotoCarousel } from "./PhotoCarousel";
 import { useQuickView } from "./QuickView";
 
 const glow = "drop-shadow-[0_0_1.5px_rgba(255,255,255,0.95)]";
 
-/** Previous / next photo arrows: desktop with a mouse only, shown while the card is hovered or focused. */
+/** Previous / next photo arrows: on desktop while the card is hovered or focused; on phone always (owner's request). */
 const photoArrow =
-  "absolute top-1/2 z-[2] flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center border-none bg-white/70 p-0 text-ink opacity-0 backdrop-blur-[4px] transition-opacity duration-200 pointer-events-none hover-desk:group-hover/card:pointer-events-auto hover-desk:group-hover/card:opacity-100 focus-visible:pointer-events-auto focus-visible:opacity-100";
+  "absolute top-1/2 z-[2] flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center border-none bg-white/50 p-0 text-ink opacity-0 backdrop-blur-[4px] transition-opacity duration-200 pointer-events-none hover-desk:group-hover/card:pointer-events-auto hover-desk:group-hover/card:opacity-100 focus-visible:pointer-events-auto focus-visible:opacity-100 phone:pointer-events-auto phone:size-7 phone:opacity-100";
 
 /** How far a finger or mouse has to move sideways, in px, to count as a swipe on the photo. */
 const SWIPE = 40;
@@ -28,8 +31,12 @@ const SWIPE = 40;
  * compare-at struck through, then the colour row (only for more than one colour).
  * The photo and the name open the product page.
  */
-export function ProductCard({ product: p, variant = "row" }: { product: Product; variant?: "row" | "grid" }) {
+export function ProductCard({ product: p, variant = "row", peek = false }: { product: Product; variant?: "row" | "grid"; peek?: boolean }) {
   const grid = variant === "grid";
+  // One bag per row on a phone (owner's request): the photos slide sideways with the next one peeking in.
+  const phone = useMedia("(max-width: 700px)");
+  const slider = peek && phone && p.images.length > 1;
+  const router = useRouter();
   const [fav, toggleFav] = useFavourite(p.slug);
   const { add } = useBag();
   // The photo on show and the colour picked. Swiping or the arrows change the photo; tapping a colour jumps to its photo.
@@ -43,6 +50,8 @@ export function ProductCard({ product: p, variant = "row" }: { product: Product;
   const [colour, setColour] = useState<number | null>(multi ? null : 0);
   const photoCount = p.images.length;
   const shown = hover ?? rest;
+  // The photo on show: the slide, which on a bag with a colour slide shows the picked colour's photo.
+  const shownSrc = slidesFor(p, colour)[shown];
   const go = (step: number) => setRest((i) => (i + step + photoCount) % photoCount);
   const pick = (index: number) => {
     setColour(index);
@@ -70,6 +79,20 @@ export function ProductCard({ product: p, variant = "row" }: { product: Product;
     io.observe(el);
     return () => io.disconnect();
   }, [near]);
+  // Once the visitor has looked (the mouse leaves the card, or the card scrolls off screen), it goes back to
+  // the first photo (owner's request). The picked colour stays picked.
+  useEffect(() => {
+    const el = card.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        setRest(0);
+        setHover(null);
+      }
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const { open } = useQuickView();
   const href = `/products/${p.slug}`;
   const label = titleCase(p.name);
@@ -77,88 +100,124 @@ export function ProductCard({ product: p, variant = "row" }: { product: Product;
   const light = !grid && p.iconTone === "light";
 
   return (
-    <article ref={card} onPointerEnter={() => setNear(true)} onTouchStart={() => setNear(true)} data-reveal={grid ? true : undefined} className={`group/card ${grid ? "flex min-w-0 flex-col" : "flex flex-[0_0_clamp(230px,24%,360px)] snap-start flex-col"}`}>
+    <article
+      ref={card}
+      onPointerEnter={() => setNear(true)}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") setRest(0);
+      }} onTouchStart={() => setNear(true)} data-reveal={grid ? true : undefined} className={`group/card ${grid ? "flex min-w-0 flex-col" : "flex flex-[0_0_clamp(230px,24%,360px)] snap-start flex-col"}`}>
       <div className="relative">
-        <Link
-          href={href}
-          tabIndex={-1}
-          aria-hidden="true"
-          draggable={false}
-          // pan-y: a sideways drag on the photo flips photos instead of scrolling the row (the row still scrolls from the text below).
-          className="block touch-pan-y overflow-hidden"
-          onPointerDown={(e) => {
-            swipe.current = { x: e.clientX, y: e.clientY };
-            swiped.current = false;
-          }}
-          onPointerUp={(e) => {
-            const s = swipe.current;
-            swipe.current = null;
-            if (!s || photoCount < 2) return;
-            const dx = e.clientX - s.x;
-            if (Math.abs(dx) >= SWIPE && Math.abs(dx) > Math.abs(e.clientY - s.y) * 1.2) {
-              swiped.current = true;
-              go(dx < 0 ? 1 : -1);
-            }
-          }}
-          onPointerCancel={() => (swipe.current = null)}
-          // Mouse only: hovering the photo swaps to the next photo (one photo, no sliding); leaving puts it back.
-          onPointerEnter={(e) => {
-            if (e.pointerType === "mouse" && photoCount > 1) setHover((rest + 1) % photoCount);
-          }}
-          onPointerLeave={() => setHover(null)}
-          // A swipe must not also open the product page.
-          onClickCapture={(e) => {
-            if (swiped.current) {
-              e.preventDefault();
-              swiped.current = false;
-            }
-          }}
-        >
-          {/* Same name as the product page photo, so the photo glides from the card into the page. */}
-          <ViewTransition name={`photo-${p.slug}`}>
-            {p.images[0] ? (
-              <div className="relative aspect-[4/5] w-full bg-[#F5F4F2]">
-                {/* The photos are stacked, the one on show opaque: a swap is instant. The first loads with the page,
-                    the rest as soon as the card is near the screen. */}
-                {p.images.map((src, i) =>
-                  i === 0 || near ? (
-                    <Image
-                      key={src}
-                      src={src}
-                      alt={i === shown ? label : ""}
-                      fill
-                      draggable={false}
-                      {...(i === 0 ? {} : { loading: "eager" as const })}
-                      sizes={grid ? "(max-width: 700px) 50vw, 25vw" : "(max-width: 700px) 230px, (max-width: 1500px) 24vw, 360px"}
-                      className={`select-none object-contain ${i === shown ? "opacity-100" : "opacity-0"}`}
-                    />
-                  ) : null,
-                )}
-              </div>
-            ) : (
-              <div className="flex aspect-[4/5] w-full items-center justify-center bg-placeholder text-[12px] text-muted">
-                {label}
-              </div>
+        {slider ? (
+          <PhotoCarousel
+            photos={slidesFor(p, colour).map((src) => ({ src, label }))}
+            index={rest}
+            onIndex={setRest}
+            alt={label}
+            sizes="94vw"
+            slideWidth="94%"
+            extra={photoStack(p)}
+            label={label}
+            lazy
+            onOpen={() => router.push(href)}
+            // Same name as the product page photo, so the photo glides from the card into the page.
+            first={(photo) => (
+              <ViewTransition name={`photo-${p.slug}`}>
+                <span className="absolute inset-0 block">{photo}</span>
+              </ViewTransition>
             )}
-          </ViewTransition>
-        </Link>
+          />
+        ) : (
+          <Link
+            href={href}
+            tabIndex={-1}
+            aria-hidden="true"
+            draggable={false}
+            // pan-y: a sideways drag on the photo flips photos instead of scrolling the row (the row still scrolls from the text below).
+            className="block touch-pan-y overflow-hidden"
+            onPointerDown={(e) => {
+              swipe.current = { x: e.clientX, y: e.clientY };
+              swiped.current = false;
+            }}
+            onPointerUp={(e) => {
+              const s = swipe.current;
+              swipe.current = null;
+              if (!s || photoCount < 2) return;
+              const dx = e.clientX - s.x;
+              if (Math.abs(dx) >= SWIPE && Math.abs(dx) > Math.abs(e.clientY - s.y) * 1.2) {
+                swiped.current = true;
+                go(dx < 0 ? 1 : -1);
+              }
+            }}
+            onPointerCancel={() => (swipe.current = null)}
+            // Mouse only: hovering the photo swaps to one other photo (no sliding); leaving puts it back.
+            onPointerEnter={(e) => {
+              // Owner's request: hover shows the bag's second photo (the woman wearing it on the new bags),
+              // wherever it sits once a colour has moved its own photo to the front.
+              if (e.pointerType !== "mouse" || photoCount < 2) return;
+              const worn = slidesFor(p, colour).indexOf(p.images[1]);
+              setHover(worn >= 0 && worn !== rest ? worn : (rest + 1) % photoCount);
+            }}
+            onPointerLeave={() => setHover(null)}
+            // A swipe must not also open the product page.
+            onClickCapture={(e) => {
+              if (swiped.current) {
+                e.preventDefault();
+                swiped.current = false;
+              }
+            }}
+          >
+            {/* Same name as the product page photo, so the photo glides from the card into the page. */}
+            <ViewTransition name={`photo-${p.slug}`}>
+              {p.images[0] ? (
+                <div className="relative aspect-[4/5] w-full bg-[#F5F4F2]">
+                  {/* The photos are stacked, the one on show opaque: a swap is instant. The first loads with the page,
+                      the rest as soon as the card is near the screen. */}
+                  {photoStack(p).map((src, i) =>
+                    i === 0 || near ? (
+                      <Image
+                        key={src}
+                        src={src}
+                        alt={src === shownSrc ? label : ""}
+                        fill
+                        draggable={false}
+                        {...(i === 0 ? {} : { loading: "eager" as const })}
+                        sizes={grid ? "(max-width: 700px) 100vw, (max-width: 1400px) 34vw, 25vw" : "(max-width: 700px) 230px, (max-width: 1500px) 24vw, 360px"}
+                        className={`select-none object-cover ${src === shownSrc ? "opacity-100" : "opacity-0"}`}
+                      />
+                    ) : null,
+                  )}
+                </div>
+              ) : (
+                <div className="flex aspect-[4/5] w-full items-center justify-center bg-placeholder text-[12px] text-muted">
+                  {label}
+                </div>
+              )}
+            </ViewTransition>
+          </Link>
+        )}
 
         <TagRow tags={grid ? p.tags.slice(0, 1) : p.tags} />
 
         {photoCount > 1 && (
           <>
+            {!slider && (
+            <>
+            {rest > 0 && (
             <button type="button" onClick={() => go(-1)} aria-label={`${label}: previous photo`} className={`${photoArrow} left-2`}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M15 5l-7 7 7 7" />
               </svg>
             </button>
+            )}
             <button type="button" onClick={() => go(1)} aria-label={`${label}: next photo`} className={`${photoArrow} right-2`}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M9 5l7 7-7 7" />
               </svg>
             </button>
+            </>
+            )}
             {/* Progress along the photos: a thin black line on a pale track at the photo's foot. No numbers. */}
-            <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[2px] bg-white/60">
+            <span aria-hidden="true" className={`pointer-events-none absolute bottom-0 left-0 z-[1] h-[2px] bg-white/60 ${slider ? "right-[6%]" : "right-0"}`}>
               <span
                 className="block h-full bg-ink transition-transform duration-300 ease-[cubic-bezier(.2,.8,.2,1)]"
                 style={{ width: `${100 / photoCount}%`, transform: `translateX(${shown * 100}%)` }}
@@ -197,16 +256,20 @@ export function ProductCard({ product: p, variant = "row" }: { product: Product;
           onClick={(e) => open(p, e.currentTarget, colour)}
           aria-label={`Quick view ${p.name}`}
           aria-haspopup="dialog"
-          className={`${chipBox} absolute right-3 bottom-3 z-[2] flex w-[26px] cursor-pointer items-center justify-center border-none p-0 text-ink`}
+          className={`${chipBox} absolute bottom-3 z-[2] ${slider ? "right-[calc(6%+12px)]" : "right-3"} flex w-[26px] cursor-pointer items-center justify-center border-none p-0 text-ink`}
         >
           <PlusIcon size={15} strokeWidth={1.5} />
         </button>
         <button
           type="button"
-          onClick={toggleFav}
+          onClick={(e) => {
+            // Hearting: the photo flies into the heart in the header (owner's request). Nothing opens.
+            if (!fav) flyToFavourites(e.currentTarget.parentElement?.getBoundingClientRect(), shownSrc ?? p.images[0]);
+            toggleFav();
+          }}
           aria-label={fav ? `Remove ${label} from favourites` : `Add ${label} to favourites`}
           aria-pressed={fav}
-          className={`absolute top-3 right-3 z-[2] flex size-[26px] cursor-pointer items-center justify-center border-none bg-transparent p-0 ${light ? "text-paper" : "text-ink"}`}
+          className={`absolute top-3 z-[2] flex size-[26px] ${slider ? "right-[calc(6%+12px)]" : "right-3"} cursor-pointer items-center justify-center border-none bg-transparent p-0 ${light ? "text-paper" : "text-ink"}`}
         >
           <HeartIcon size={21} strokeWidth={1.3} filled={fav} className={light ? "" : glow} />
         </button>
@@ -227,8 +290,8 @@ export function ProductCard({ product: p, variant = "row" }: { product: Product;
             </>
           )}
         </p>
-        {multi && (
-          <div aria-label={`Available in ${p.colours.length} colours`} className="-mt-[10px] flex flex-col gap-[10px]">
+        {p.colours.length > 0 && (
+          <div aria-label={p.colours.length > 1 ? `Available in ${p.colours.length} colours` : `Colour: ${p.colours[0].name}`} className="-mt-[10px] flex flex-col gap-[10px]">
             <span className="text-[13px] text-muted">{colour === null ? "Choose a colour" : p.colours[colour].name}</span>
             {/* The swatches sit on their own line under the name: 18px, 8px apart, wrapping when a bag has many. */}
             <span className="flex flex-wrap items-center gap-2 pl-[3px]">

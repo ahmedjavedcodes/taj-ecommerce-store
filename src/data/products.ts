@@ -28,11 +28,15 @@ export type SampleProduct = {
   /** All photos, the group photo (all colours) first. */
   images: string[];
   colours: ProductColour[];
+  /** The slide that shows the picked colour: its photo there becomes that colour's cover (cross-body bags). */
+  colourSlot?: number;
   /** Colour of the heart and plus on the photo, so they stay visible. */
   iconTone: "light" | "dark";
   description?: string;
   /** Bullet lines for the product page's Details tab. */
   details?: string[];
+  /** The product page's Description points ([label, text]) and which care guide applies. */
+  info?: { points: [string, string][]; care: "crystal" | "metal" | "canvas" | "leather" };
   /** "crystal" or "metal" for clutches, from the listings file. */
   type?: string | null;
 };
@@ -83,7 +87,32 @@ export const sampleProducts: SampleProduct[] = [
       "Two rings at the top for a chain",
       "Available in gold, black and silver"
     ],
-    "type": "metal"
+    "type": "metal",
+    "info": {
+      "care": "metal",
+      "points": [
+        [
+          "Design",
+          "A sculpted flower with six petals."
+        ],
+        [
+          "Finish",
+          "Mirror-polished metal that catches the light from every side."
+        ],
+        [
+          "Closure",
+          "Hinged opening."
+        ],
+        [
+          "Chain",
+          "Two rings at the top to clip on a chain."
+        ],
+        [
+          "Occasion",
+          "Weddings, dholkis and dinners."
+        ]
+      ]
+    }
   },
   {
     "slug": "crystal-bow-clutch",
@@ -149,7 +178,36 @@ export const sampleProducts: SampleProduct[] = [
       "Wine red and purple have rows of long-cut stones",
       "Available in six colours"
     ],
-    "type": "crystal"
+    "type": "crystal",
+    "info": {
+      "care": "crystal",
+      "points": [
+        [
+          "Design",
+          "A bow with soft folds on both sides."
+        ],
+        [
+          "Embellishment",
+          "Fully covered in crystals and rhinestones. Wine red and purple add rows of long-cut stones."
+        ],
+        [
+          "Build",
+          "A hard case base, so it keeps its shape."
+        ],
+        [
+          "Closure",
+          "Top clasp with two decorative balls."
+        ],
+        [
+          "Fits",
+          "Your phone, cards, keys and a lipstick."
+        ],
+        [
+          "Occasion",
+          "Weddings, dholkis and formal dinners."
+        ]
+      ]
+    }
   },
   {
     "slug": "crystal-bear-clutch",
@@ -205,7 +263,36 @@ export const sampleProducts: SampleProduct[] = [
       "Teddy bear shape, fully covered in crystals",
       "Flower detail on the front"
     ],
-    "type": "crystal"
+    "type": "crystal",
+    "info": {
+      "care": "crystal",
+      "points": [
+        [
+          "Design",
+          "A sculpted teddy bear with a detailed face and a small flower on the front."
+        ],
+        [
+          "Embellishment",
+          "Fully covered in crystals and rhinestones."
+        ],
+        [
+          "Build",
+          "A hard case base, so it keeps its shape."
+        ],
+        [
+          "Closure",
+          "Secure clasp at the top."
+        ],
+        [
+          "Fits",
+          "Your phone, cards, keys and a lipstick."
+        ],
+        [
+          "Occasion",
+          "Parties, weddings and festive evenings."
+        ]
+      ]
+    }
   },
   {
     "slug": "cat-crystal-clutch",
@@ -255,7 +342,36 @@ export const sampleProducts: SampleProduct[] = [
     "details": [
       "Sitting cat shape, fully covered in crystals"
     ],
-    "type": "crystal"
+    "type": "crystal",
+    "info": {
+      "care": "crystal",
+      "points": [
+        [
+          "Design",
+          "A sitting cat, sculpted in 3D."
+        ],
+        [
+          "Embellishment",
+          "Fully covered in crystals."
+        ],
+        [
+          "Closure",
+          "Secure closure at the top."
+        ],
+        [
+          "Size",
+          "About 18 to 20 cm tall, 13 to 15 cm wide and 5 to 8 cm deep."
+        ],
+        [
+          "Fits",
+          "Your essentials: cards, keys and a lipstick."
+        ],
+        [
+          "Occasion",
+          "Weddings, parties and special evenings."
+        ]
+      ]
+    }
   },
   {
     "slug": "crystal-swan-clutch",
@@ -334,7 +450,32 @@ export const sampleProducts: SampleProduct[] = [
     "details": [
       "Swan shape, fully covered in crystals"
     ],
-    "type": "crystal"
+    "type": "crystal",
+    "info": {
+      "care": "crystal",
+      "points": [
+        [
+          "Design",
+          "A swan with a long curved neck. Some colours have a black head or multicolour wings."
+        ],
+        [
+          "Embellishment",
+          "Fully covered in crystals."
+        ],
+        [
+          "Closure",
+          "Clasp at the top."
+        ],
+        [
+          "Fits",
+          "Your essentials: cards, keys and a lipstick."
+        ],
+        [
+          "Occasion",
+          "Weddings, parties and special evenings."
+        ]
+      ]
+    }
   },
   {
     "slug": "crystal-bird-clutch",
@@ -414,7 +555,28 @@ export const sampleProducts: SampleProduct[] = [
       "Bird shape with open filigree work",
       "Set with crystals"
     ],
-    "type": "crystal"
+    "type": "crystal",
+    "info": {
+      "care": "crystal",
+      "points": [
+        [
+          "Design",
+          "A bird with open filigree feather work."
+        ],
+        [
+          "Material",
+          "Metal body set with crystals and rhinestones."
+        ],
+        [
+          "Closure",
+          "Hinged opening."
+        ],
+        [
+          "Occasion",
+          "Weddings, dholkis and dinners."
+        ]
+      ]
+    }
   },
   {
     "slug": "crystal-horse-clutch",
@@ -451,7 +613,28 @@ export const sampleProducts: SampleProduct[] = [
       "Horse head shape, covered in crystals",
       "Butterfly-style clasp"
     ],
-    "type": "crystal"
+    "type": "crystal",
+    "info": {
+      "care": "crystal",
+      "points": [
+        [
+          "Design",
+          "A sculpted horse head."
+        ],
+        [
+          "Embellishment",
+          "Covered in crystals."
+        ],
+        [
+          "Closure",
+          "Butterfly-style clasp."
+        ],
+        [
+          "Occasion",
+          "Weddings, parties and special evenings."
+        ]
+      ]
+    }
   },
   {
     "slug": "flower-basket-clutch",
@@ -507,7 +690,24 @@ export const sampleProducts: SampleProduct[] = [
       "Crystal roses over the top",
       "Woven-pattern stone base"
     ],
-    "type": "crystal"
+    "type": "crystal",
+    "info": {
+      "care": "crystal",
+      "points": [
+        [
+          "Design",
+          "A basket of roses, sculpted in crystal."
+        ],
+        [
+          "Base",
+          "A woven-pattern stone base, like a real basket."
+        ],
+        [
+          "Occasion",
+          "Weddings, dholkis and dinners."
+        ]
+      ]
+    }
   },
   {
     "slug": "crystal-pineapple-clutch",
@@ -550,7 +750,20 @@ export const sampleProducts: SampleProduct[] = [
     "details": [
       "Pineapple shape with a crown of marquise stones"
     ],
-    "type": "crystal"
+    "type": "crystal",
+    "info": {
+      "care": "crystal",
+      "points": [
+        [
+          "Design",
+          "A pineapple set with crystals, topped with a crown of marquise stones."
+        ],
+        [
+          "Occasion",
+          "Weddings, parties and special evenings."
+        ]
+      ]
+    }
   },
   {
     "slug": "crystal-globe-clutch",
@@ -608,7 +821,28 @@ export const sampleProducts: SampleProduct[] = [
       "Round balloon body with a small basket below",
       "Set with crystals"
     ],
-    "type": "crystal"
+    "type": "crystal",
+    "info": {
+      "care": "crystal",
+      "points": [
+        [
+          "Design",
+          "A round hot-air balloon with a small basket below."
+        ],
+        [
+          "Embellishment",
+          "Set with crystals."
+        ],
+        [
+          "Strap",
+          "Long chain strap to wear on the shoulder."
+        ],
+        [
+          "Occasion",
+          "Weddings, parties and special evenings."
+        ]
+      ]
+    }
   },
   {
     "slug": "crystal-butterfly-clutch",
@@ -665,7 +899,20 @@ export const sampleProducts: SampleProduct[] = [
     "details": [
       "Butterfly shape, covered in crystals"
     ],
-    "type": "crystal"
+    "type": "crystal",
+    "info": {
+      "care": "crystal",
+      "points": [
+        [
+          "Design",
+          "A butterfly with crystal-covered wings."
+        ],
+        [
+          "Occasion",
+          "Weddings, parties and special evenings."
+        ]
+      ]
+    }
   },
   {
     "slug": "coach-tabby-bag",
@@ -677,46 +924,125 @@ export const sampleProducts: SampleProduct[] = [
     ],
     "soldOut": false,
     "images": [
-      "/products/coach-tabby-bag/1.webp",
-      "/products/coach-tabby-bag/2.webp",
-      "/products/coach-tabby-bag/3.webp",
-      "/products/coach-tabby-bag/4.webp",
-      "/products/coach-tabby-bag/5.webp",
-      "/products/coach-tabby-bag/6.webp"
+      "/products/coach-tabby-bag/1-20e520fe.webp",
+      "/products/coach-tabby-bag/2-c9200d2a.webp",
+      "/products/coach-tabby-bag/3-b2dc4b2e.webp",
+      "/products/coach-tabby-bag/4-4e83791d.webp"
     ],
     "colours": [
       {
-        "name": "Blue",
-        "hex": "#4A78D0",
-        "images": [],
-        "cover": "/products/coach-tabby-bag/1.webp"
+        "name": "Black with rivets",
+        "hex": "#1C1C1C",
+        "swatch": "linear-gradient(135deg, #1C1C1C 55%, #9A4A22 55%)",
+        "cover": "/products/coach-tabby-bag/3-b2dc4b2e.webp",
+        "images": []
+      },
+      {
+        "name": "Denim",
+        "hex": "#3C5A80",
+        "cover": "/products/coach-tabby-bag/5-c8eb738d.webp",
+        "images": []
+      },
+      {
+        "name": "Black and tan signature",
+        "hex": "#1C1C1C",
+        "swatch": "linear-gradient(135deg, #1C1C1C 50%, #B08A64 50%)",
+        "cover": "/products/coach-tabby-bag/6-e232f2fe.webp",
+        "images": []
+      },
+      {
+        "name": "Brown and mustard",
+        "hex": "#6B4A2E",
+        "swatch": "linear-gradient(135deg, #6B4A2E 50%, #D9A21B 50%)",
+        "cover": "/products/coach-tabby-bag/7-32f873e3.webp",
+        "images": []
+      },
+      {
+        "name": "Chalk and tan signature",
+        "hex": "#EFEBE2",
+        "swatch": "linear-gradient(135deg, #EFEBE2 50%, #B08A64 50%)",
+        "cover": "/products/coach-tabby-bag/8-6b939f27.webp",
+        "images": []
+      },
+      {
+        "name": "Rust and tan signature",
+        "hex": "#B5532A",
+        "swatch": "linear-gradient(135deg, #B5532A 50%, #B08A64 50%)",
+        "cover": "/products/coach-tabby-bag/9-547260b5.webp",
+        "images": []
+      },
+      {
+        "name": "Light tan signature",
+        "hex": "#D9A07A",
+        "swatch": "linear-gradient(135deg, #D9A07A 50%, #C9B49A 50%)",
+        "cover": "/products/coach-tabby-bag/10-f2698bc4.webp",
+        "images": []
+      },
+      {
+        "name": "Dark brown signature",
+        "hex": "#4A3A33",
+        "swatch": "linear-gradient(135deg, #4A3A33 50%, #7A5A44 50%)",
+        "cover": "/products/coach-tabby-bag/11-4d2b2a06.webp",
+        "images": []
       },
       {
         "name": "Black",
-        "hex": "#000000",
-        "images": [],
-        "cover": "/products/coach-tabby-bag/2.webp"
+        "hex": "#1C1C1C",
+        "cover": "/products/coach-tabby-bag/12-0d1d6f32.webp",
+        "images": []
       },
       {
-        "name": "Multicolor",
-        "hex": "#C9A0DC",
-        "images": [],
-        "cover": "/products/coach-tabby-bag/3.webp"
+        "name": "Chalk",
+        "hex": "#EFEBE2",
+        "cover": "/products/coach-tabby-bag/13-6ea1f603.webp",
+        "images": []
       },
       {
-        "name": "Tie-dye",
-        "hex": "#8FB3E0",
-        "images": [],
-        "cover": "/products/coach-tabby-bag/4.webp"
+        "name": "Dark brown",
+        "hex": "#4A3A33",
+        "cover": "/products/coach-tabby-bag/14-7b6e2533.webp",
+        "images": []
       },
       {
-        "name": "Animal",
-        "hex": "#B8905A",
-        "images": [],
-        "cover": "/products/coach-tabby-bag/5.webp"
+        "name": "Wine",
+        "hex": "#5E1F2A",
+        "cover": "/products/coach-tabby-bag/15-332473eb.webp",
+        "images": []
+      },
+      {
+        "name": "Taupe",
+        "hex": "#8C7E72",
+        "cover": "/products/coach-tabby-bag/16-2917409b.webp",
+        "images": []
       }
     ],
-    "iconTone": "dark"
+    "colourSlot": 2,
+    "iconTone": "dark",
+    "info": {
+      "care": "leather",
+      "points": [
+        [
+          "Design",
+          "A structured flap bag with the signature C closure."
+        ],
+        [
+          "Size",
+          "About 26 × 15 × 8 cm (10.25 × 6 × 3.25 in)."
+        ],
+        [
+          "Straps",
+          "Two detachable straps: a short one to carry on the shoulder and a long one to wear cross-body."
+        ],
+        [
+          "Pockets",
+          "An outside slip pocket and pockets inside."
+        ],
+        [
+          "Closure",
+          "Snap closure under the flap."
+        ]
+      ]
+    }
   },
   {
     "slug": "chanel-classic-flap-quilted-bag",
@@ -728,15 +1054,42 @@ export const sampleProducts: SampleProduct[] = [
     ],
     "soldOut": false,
     "images": [
-      "/products/chanel-classic-flap-quilted-bag/1.webp",
-      "/products/chanel-classic-flap-quilted-bag/2.webp",
-      "/products/chanel-classic-flap-quilted-bag/3.webp",
-      "/products/chanel-classic-flap-quilted-bag/4.webp",
-      "/products/chanel-classic-flap-quilted-bag/5.webp",
-      "/products/chanel-classic-flap-quilted-bag/6.webp"
+      "/products/chanel-classic-flap-quilted-bag/1-3896d59c.webp",
+      "/products/chanel-classic-flap-quilted-bag/2-6041bf86.webp",
+      "/products/chanel-classic-flap-quilted-bag/3-a71ff5ad.webp",
+      "/products/chanel-classic-flap-quilted-bag/4-5f098f40.webp",
+      "/products/chanel-classic-flap-quilted-bag/5-05989f47.webp"
     ],
-    "colours": [],
-    "iconTone": "dark"
+    "colours": [
+      {
+        "name": "White",
+        "hex": "#F4F2EE",
+        "cover": "/products/chanel-classic-flap-quilted-bag/4-5f098f40.webp",
+        "images": []
+      }
+    ],
+    "iconTone": "dark",
+    "info": {
+      "care": "leather",
+      "points": [
+        [
+          "Design",
+          "A diamond-quilted flap bag with an interlocking CC turn-lock."
+        ],
+        [
+          "Finish",
+          "Pebbled caviar-texture leather that holds its shape."
+        ],
+        [
+          "Strap",
+          "Chain strap woven with leather, worn long or doubled on the shoulder."
+        ],
+        [
+          "Inside",
+          "Room for your everyday essentials, with compartments to keep them in order."
+        ]
+      ]
+    }
   },
   {
     "slug": "aldo-floral-flap-bag",
@@ -748,42 +1101,57 @@ export const sampleProducts: SampleProduct[] = [
     ],
     "soldOut": false,
     "images": [
-      "/products/aldo-floral-flap-bag/1.webp",
-      "/products/aldo-floral-flap-bag/2.webp",
-      "/products/aldo-floral-flap-bag/3.webp",
-      "/products/aldo-floral-flap-bag/4.webp"
+      "/products/aldo-floral-flap-bag/1-f3a9c904.webp",
+      "/products/aldo-floral-flap-bag/2-c47741b6.webp",
+      "/products/aldo-floral-flap-bag/3-5bb19965.webp",
+      "/products/aldo-floral-flap-bag/4-79bbc32f.webp"
     ],
     "colours": [
       {
         "name": "Floral",
-        "hex": "#E7B7C4",
-        "images": [],
-        "cover": "/products/aldo-floral-flap-bag/1.webp"
-      },
-      {
-        "name": "Black",
-        "hex": "#000000",
+        "hex": "#F7F3EC",
+        "swatch": "radial-gradient(circle at 32% 32%, #E8743B 0 20%, transparent 21%), radial-gradient(circle at 68% 66%, #F2C14E 0 18%, transparent 19%), #F7F3EC",
+        "cover": "/products/aldo-floral-flap-bag/4-79bbc32f.webp",
         "images": []
       },
       {
-        "name": "Blue",
-        "hex": "#4A78D0",
-        "images": [],
-        "cover": "/products/aldo-floral-flap-bag/2.webp"
+        "name": "Blue floral",
+        "hex": "#F7F3EC",
+        "swatch": "radial-gradient(circle at 32% 32%, #6F8FC9 0 20%, transparent 21%), radial-gradient(circle at 68% 66%, #9BB5DF 0 18%, transparent 19%), #F7F3EC",
+        "cover": "/products/aldo-floral-flap-bag/5-f0679a26.webp",
+        "images": []
       },
       {
-        "name": "Shocking pink",
-        "hex": "#F0449B",
-        "images": [],
-        "cover": "/products/aldo-floral-flap-bag/3.webp"
-      },
-      {
-        "name": "Red",
-        "hex": "#E53A2A",
+        "name": "Pink floral",
+        "hex": "#F7F3EC",
+        "swatch": "radial-gradient(circle at 32% 32%, #D9637A 0 20%, transparent 21%), radial-gradient(circle at 68% 66%, #E9A0B0 0 18%, transparent 19%), #F7F3EC",
+        "cover": "/products/aldo-floral-flap-bag/6-0078b851.webp",
         "images": []
       }
     ],
-    "iconTone": "dark"
+    "colourSlot": 3,
+    "iconTone": "dark",
+    "info": {
+      "care": "leather",
+      "points": [
+        [
+          "Design",
+          "A structured top-handle bag in a floral and butterfly print."
+        ],
+        [
+          "Handle",
+          "Braided top handle."
+        ],
+        [
+          "Strap",
+          "Long gold chain strap to wear on the shoulder or cross-body."
+        ],
+        [
+          "Hardware",
+          "Gold-tone, with a hanging charm tag on a gold chain."
+        ]
+      ]
+    }
   },
   {
     "slug": "coach-teri-hobo-bag",
@@ -795,40 +1163,71 @@ export const sampleProducts: SampleProduct[] = [
     ],
     "soldOut": false,
     "images": [
-      "/products/coach-teri-hobo-bag/1.webp",
-      "/products/coach-teri-hobo-bag/2.webp",
-      "/products/coach-teri-hobo-bag/3.webp",
-      "/products/coach-teri-hobo-bag/4.webp",
-      "/products/coach-teri-hobo-bag/5.webp",
-      "/products/coach-teri-hobo-bag/6.webp"
+      "/products/coach-teri-hobo-bag/1-57d9cbc8.webp",
+      "/products/coach-teri-hobo-bag/2-dde6afe1.webp",
+      "/products/coach-teri-hobo-bag/3-58ce05a3.webp",
+      "/products/coach-teri-hobo-bag/4-5f3331f4.webp"
     ],
     "colours": [
       {
         "name": "Black",
-        "hex": "#000000",
-        "images": [],
-        "cover": "/products/coach-teri-hobo-bag/1.webp"
+        "hex": "#1C1C1C",
+        "cover": "/products/coach-teri-hobo-bag/4-5f3331f4.webp",
+        "images": []
       },
       {
-        "name": "Brown",
-        "hex": "#8B5A3C",
-        "images": [],
-        "cover": "/products/coach-teri-hobo-bag/2.webp"
+        "name": "Saddle brown",
+        "hex": "#7A3E22",
+        "cover": "/products/coach-teri-hobo-bag/5-1d377b84.webp",
+        "images": []
       },
       {
-        "name": "White",
-        "hex": "#F5F5F0",
-        "images": [],
-        "cover": "/products/coach-teri-hobo-bag/3.webp"
+        "name": "Chalk",
+        "hex": "#EFEBE2",
+        "cover": "/products/coach-teri-hobo-bag/6-f92825a2.webp",
+        "images": []
       },
       {
-        "name": "Green",
-        "hex": "#3E8E5A",
-        "images": [],
-        "cover": "/products/coach-teri-hobo-bag/4.webp"
+        "name": "Forest green",
+        "hex": "#1F3B33",
+        "cover": "/products/coach-teri-hobo-bag/7-cd728720.webp",
+        "images": []
+      },
+      {
+        "name": "Pink signature",
+        "hex": "#F2B8C0",
+        "swatch": "linear-gradient(135deg, #F2B8C0 50%, #E48A99 50%)",
+        "cover": "/products/coach-teri-hobo-bag/8-5ced2a79.webp",
+        "images": []
       }
     ],
-    "iconTone": "dark"
+    "colourSlot": 3,
+    "iconTone": "dark",
+    "info": {
+      "care": "leather",
+      "points": [
+        [
+          "Design",
+          "A slim shoulder bag inspired by the 90s baguette."
+        ],
+        [
+          "Material",
+          "Smooth leather."
+        ],
+        [
+          "Closure",
+          "Zip top."
+        ],
+        [
+          "Straps",
+          "A short detachable strap for the shoulder and a long adjustable strap to wear cross-body."
+        ],
+        [
+          "Hardware",
+          "Metal logo at the front."
+        ]
+      ]
+    }
   },
   {
     "slug": "coach-hobo-with-chain-bag",
@@ -838,15 +1237,91 @@ export const sampleProducts: SampleProduct[] = [
     "tags": [],
     "soldOut": false,
     "images": [
-      "/products/coach-hobo-with-chain-bag/1.webp",
-      "/products/coach-hobo-with-chain-bag/2.webp",
-      "/products/coach-hobo-with-chain-bag/3.webp",
-      "/products/coach-hobo-with-chain-bag/4.webp",
-      "/products/coach-hobo-with-chain-bag/5.webp",
-      "/products/coach-hobo-with-chain-bag/6.webp"
+      "/products/coach-hobo-with-chain-bag/1-b18d5e0f.webp",
+      "/products/coach-hobo-with-chain-bag/2-21105512.webp",
+      "/products/coach-hobo-with-chain-bag/3-83bc26f4.webp",
+      "/products/coach-hobo-with-chain-bag/4-9a86a1aa.webp"
     ],
-    "colours": [],
-    "iconTone": "dark"
+    "colours": [
+      {
+        "name": "Graphite signature",
+        "hex": "#3B3B3D",
+        "swatch": "linear-gradient(135deg, #4A4A4C 50%, #1C1C1C 50%)",
+        "cover": "/products/coach-hobo-with-chain-bag/4-9a86a1aa.webp",
+        "images": []
+      },
+      {
+        "name": "Black",
+        "hex": "#1C1C1C",
+        "cover": "/products/coach-hobo-with-chain-bag/5-84eeb265.webp",
+        "images": []
+      },
+      {
+        "name": "Khaki and black signature",
+        "hex": "#A88E70",
+        "swatch": "linear-gradient(135deg, #A88E70 50%, #1C1C1C 50%)",
+        "cover": "/products/coach-hobo-with-chain-bag/6-20be4e86.webp",
+        "images": []
+      },
+      {
+        "name": "Brown and black signature",
+        "hex": "#5A4438",
+        "swatch": "linear-gradient(135deg, #5A4438 50%, #1C1C1C 50%)",
+        "cover": "/products/coach-hobo-with-chain-bag/7-168be563.webp",
+        "images": []
+      },
+      {
+        "name": "Brown and redwood signature",
+        "hex": "#5A4438",
+        "swatch": "linear-gradient(135deg, #5A4438 50%, #A4532E 50%)",
+        "cover": "/products/coach-hobo-with-chain-bag/8-ddd25b95.webp",
+        "images": []
+      },
+      {
+        "name": "Khaki and chalk signature",
+        "hex": "#B59C7C",
+        "swatch": "linear-gradient(135deg, #B59C7C 50%, #EFEBE2 50%)",
+        "cover": "/products/coach-hobo-with-chain-bag/9-13420e21.webp",
+        "images": []
+      },
+      {
+        "name": "Light khaki signature",
+        "hex": "#CDB79A",
+        "swatch": "linear-gradient(135deg, #CDB79A 50%, #9A8670 50%)",
+        "cover": "/products/coach-hobo-with-chain-bag/10-aca16fc5.webp",
+        "images": []
+      },
+      {
+        "name": "Chalk signature",
+        "hex": "#EFEBE2",
+        "swatch": "linear-gradient(135deg, #EFEBE2 50%, #D9D2C3 50%)",
+        "cover": "/products/coach-hobo-with-chain-bag/11-b22bec35.webp",
+        "images": []
+      }
+    ],
+    "colourSlot": 3,
+    "iconTone": "dark",
+    "info": {
+      "care": "canvas",
+      "points": [
+        [
+          "Design",
+          "A curved shoulder bag in signature canvas with leather trim."
+        ],
+        [
+          "Straps",
+          "A short chain-and-leather strap for the shoulder and a long detachable strap to wear cross-body."
+        ],
+        [
+          "Closure",
+          "Zip top."
+        ],
+        [
+          "Hardware",
+          "Gold-tone, with a leather hang tag."
+        ]
+      ]
+    }
   },
   {
     "slug": "small-crescent-moon-bag",
@@ -856,12 +1331,54 @@ export const sampleProducts: SampleProduct[] = [
     "tags": [],
     "soldOut": false,
     "images": [
-      "/products/small-crescent-moon-bag/1.webp",
-      "/products/small-crescent-moon-bag/2.webp",
-      "/products/small-crescent-moon-bag/3.webp"
+      "/products/small-crescent-moon-bag/1-a5a96f04.webp",
+      "/products/small-crescent-moon-bag/2-a0ffad8a.webp",
+      "/products/small-crescent-moon-bag/3-4f181f5f.webp",
+      "/products/small-crescent-moon-bag/4-0d0a462d.webp"
     ],
-    "colours": [],
-    "iconTone": "dark"
+    "colours": [
+      {
+        "name": "Black",
+        "hex": "#1C1C1C",
+        "cover": "/products/small-crescent-moon-bag/4-0d0a462d.webp",
+        "images": []
+      },
+      {
+        "name": "Green",
+        "hex": "#86B66A",
+        "cover": "/products/small-crescent-moon-bag/5-526bd9a8.webp",
+        "images": []
+      },
+      {
+        "name": "Pink",
+        "hex": "#D8A8B8",
+        "cover": "/products/small-crescent-moon-bag/6-ea5846a3.webp",
+        "images": []
+      }
+    ],
+    "colourSlot": 3,
+    "iconTone": "dark",
+    "info": {
+      "care": "leather",
+      "points": [
+        [
+          "Design",
+          "A small crescent-shaped bag that sits close to the body."
+        ],
+        [
+          "Handle",
+          "Short top handle with a swivel clip, and side rings for a strap."
+        ],
+        [
+          "Charm",
+          "A C charm on a short chain."
+        ],
+        [
+          "Closure",
+          "Zip top."
+        ]
+      ]
+    }
   },
   {
     "slug": "coach-bucket-bag",
@@ -873,39 +1390,58 @@ export const sampleProducts: SampleProduct[] = [
     ],
     "soldOut": false,
     "images": [
-      "/products/coach-bucket-bag/1.webp",
-      "/products/coach-bucket-bag/2.webp",
-      "/products/coach-bucket-bag/3.webp",
-      "/products/coach-bucket-bag/4.webp",
-      "/products/coach-bucket-bag/5.webp",
-      "/products/coach-bucket-bag/6.webp"
+      "/products/coach-bucket-bag/1-edf60f51.webp",
+      "/products/coach-bucket-bag/2-dd291ca2.webp",
+      "/products/coach-bucket-bag/3-adc2807e.webp",
+      "/products/coach-bucket-bag/4-957ede74.webp",
+      "/products/coach-bucket-bag/5-47cf42e4.webp"
     ],
     "colours": [
       {
-        "name": "Beige",
-        "hex": "#E8DCC2",
+        "name": "Shell print",
+        "hex": "#D9C3A5",
+        "swatch": "repeating-linear-gradient(45deg, #D9C3A5 0 4px, #3B2A22 4px 5px)",
+        "cover": "/products/coach-bucket-bag/4-957ede74.webp",
         "images": []
       },
       {
-        "name": "Pink",
-        "hex": "#F0A6C0",
-        "images": [],
-        "cover": "/products/coach-bucket-bag/1.webp"
+        "name": "Pink signature",
+        "hex": "#F2A9B9",
+        "swatch": "linear-gradient(135deg, #F2A9B9 50%, #F7C9D3 50%)",
+        "cover": "/products/coach-bucket-bag/6-246e06a7.webp",
+        "images": []
       },
       {
-        "name": "Multicolor",
-        "hex": "#C9A0DC",
-        "images": [],
-        "cover": "/products/coach-bucket-bag/2.webp"
-      },
-      {
-        "name": "Blue",
-        "hex": "#4A78D0",
-        "images": [],
-        "cover": "/products/coach-bucket-bag/3.webp"
+        "name": "Light blue signature",
+        "hex": "#D5DCEB",
+        "swatch": "linear-gradient(135deg, #D5DCEB 50%, #B9C2D6 50%)",
+        "cover": "/products/coach-bucket-bag/7-8c88a13c.webp",
+        "images": []
       }
     ],
-    "iconTone": "dark"
+    "colourSlot": 3,
+    "iconTone": "dark",
+    "info": {
+      "care": "canvas",
+      "points": [
+        [
+          "Design",
+          "A bucket shape in signature coated canvas."
+        ],
+        [
+          "Strap",
+          "Leather shoulder strap."
+        ],
+        [
+          "Inside",
+          "A spacious open interior."
+        ],
+        [
+          "Size",
+          "About 30 × 28 × 12 cm."
+        ]
+      ]
+    }
   },
   {
     "slug": "chanel-kelly-style-top-handle-bag",
@@ -917,10 +1453,38 @@ export const sampleProducts: SampleProduct[] = [
     ],
     "soldOut": false,
     "images": [
-      "/products/chanel-kelly-style-top-handle-bag/1.webp"
+      "/products/chanel-kelly-style-top-handle-bag/1-31646f5a.webp",
+      "/products/chanel-kelly-style-top-handle-bag/2-8f0aca8c.webp",
+      "/products/chanel-kelly-style-top-handle-bag/3-eedfda49.webp",
+      "/products/chanel-kelly-style-top-handle-bag/4-d72d7955.webp",
+      "/products/chanel-kelly-style-top-handle-bag/5-c7c4d031.webp"
     ],
-    "colours": [],
-    "iconTone": "dark"
+    "colours": [
+      {
+        "name": "White",
+        "hex": "#F4F2EE",
+        "cover": "/products/chanel-kelly-style-top-handle-bag/4-d72d7955.webp",
+        "images": []
+      }
+    ],
+    "iconTone": "dark",
+    "info": {
+      "care": "leather",
+      "points": [
+        [
+          "Design",
+          "A small quilted top-handle bag with a flap and a CC turn-lock."
+        ],
+        [
+          "Handle",
+          "Rounded top handle."
+        ],
+        [
+          "Strap",
+          "Chain strap woven with leather, to wear on the shoulder or cross-body."
+        ]
+      ]
+    }
   },
   {
     "slug": "lv-onthego-tote-bag",
@@ -932,26 +1496,53 @@ export const sampleProducts: SampleProduct[] = [
     ],
     "soldOut": false,
     "images": [
-      "/products/lv-onthego-tote-bag/1.webp",
-      "/products/lv-onthego-tote-bag/2.webp",
-      "/products/lv-onthego-tote-bag/3.webp",
-      "/products/lv-onthego-tote-bag/4.webp"
+      "/products/lv-onthego-tote-bag/1-734d0973.webp",
+      "/products/lv-onthego-tote-bag/2-3e09d362.webp",
+      "/products/lv-onthego-tote-bag/3-54f9b6c0.webp",
+      "/products/lv-onthego-tote-bag/4-02e0eb63.webp"
     ],
     "colours": [
       {
-        "name": "Floral",
-        "hex": "#E7B7C4",
-        "images": [],
-        "cover": "/products/lv-onthego-tote-bag/1.webp"
+        "name": "Black and beige",
+        "hex": "#1C1C1C",
+        "swatch": "linear-gradient(135deg, #1C1C1C 50%, #E3CDB0 50%)",
+        "cover": "/products/lv-onthego-tote-bag/4-02e0eb63.webp",
+        "images": []
       },
       {
         "name": "Black",
-        "hex": "#000000",
-        "images": [],
-        "cover": "/products/lv-onthego-tote-bag/2.webp"
+        "hex": "#1C1C1C",
+        "cover": "/products/lv-onthego-tote-bag/5-c6b20cba.webp",
+        "images": []
       }
     ],
-    "iconTone": "dark"
+    "colourSlot": 3,
+    "iconTone": "dark",
+    "info": {
+      "care": "leather",
+      "points": [
+        [
+          "Design",
+          "A structured tote with an oversized monogram."
+        ],
+        [
+          "Finish",
+          "Grained leather with the monogram embossed in."
+        ],
+        [
+          "Handles",
+          "Two top handles to carry by hand or on the shoulder."
+        ],
+        [
+          "Closure",
+          "Open top."
+        ],
+        [
+          "Inside",
+          "One large compartment for daily and work essentials."
+        ]
+      ]
+    }
   },
   {
     "slug": "coach-city-tote-bag",
@@ -963,11 +1554,45 @@ export const sampleProducts: SampleProduct[] = [
     ],
     "soldOut": false,
     "images": [
-      "/products/coach-city-tote-bag/1.webp",
-      "/products/coach-city-tote-bag/2.webp"
+      "/products/coach-city-tote-bag/1-3f63232d.webp",
+      "/products/coach-city-tote-bag/2-3cf7d713.webp",
+      "/products/coach-city-tote-bag/3-eb218dfe.webp",
+      "/products/coach-city-tote-bag/4-586a2ae5.webp"
     ],
-    "colours": [],
-    "iconTone": "dark"
+    "colours": [
+      {
+        "name": "Navy cherry",
+        "hex": "#2E3F66",
+        "cover": "/products/coach-city-tote-bag/4-586a2ae5.webp",
+        "images": []
+      }
+    ],
+    "iconTone": "dark",
+    "info": {
+      "care": "canvas",
+      "points": [
+        [
+          "Design",
+          "Signature canvas with a cherry print."
+        ],
+        [
+          "Material",
+          "Coated canvas with leather handles and trim."
+        ],
+        [
+          "Size",
+          "About 33 × 29 × 16 cm (13 × 11.5 × 6.25 in). Fits a 13-inch laptop."
+        ],
+        [
+          "Handles",
+          "A 25 cm drop, so it sits on the shoulder."
+        ],
+        [
+          "Closure",
+          "Snap closure, with a zip pocket inside."
+        ]
+      ]
+    }
   },
   {
     "slug": "coach-signature-tote-bag",
@@ -979,46 +1604,76 @@ export const sampleProducts: SampleProduct[] = [
     ],
     "soldOut": false,
     "images": [
-      "/products/coach-signature-tote-bag/1.webp",
-      "/products/coach-signature-tote-bag/2.webp",
-      "/products/coach-signature-tote-bag/3.webp",
-      "/products/coach-signature-tote-bag/4.webp",
-      "/products/coach-signature-tote-bag/5.webp",
-      "/products/coach-signature-tote-bag/6.webp"
+      "/products/coach-signature-tote-bag/1-51fa8101.webp",
+      "/products/coach-signature-tote-bag/2-288b13c9.webp",
+      "/products/coach-signature-tote-bag/3-7945359c.webp",
+      "/products/coach-signature-tote-bag/4-32a37258.webp",
+      "/products/coach-signature-tote-bag/5-88c1b570.webp"
     ],
     "colours": [
       {
-        "name": "Beige",
-        "hex": "#E8DCC2",
-        "images": [],
-        "cover": "/products/coach-signature-tote-bag/1.webp"
+        "name": "Light khaki signature",
+        "hex": "#D9C7A8",
+        "swatch": "linear-gradient(135deg, #E3D5BC 50%, #C9B28E 50%)",
+        "cover": "/products/coach-signature-tote-bag/4-32a37258.webp",
+        "images": []
       },
       {
-        "name": "Brown",
-        "hex": "#8B5A3C",
-        "images": [],
-        "cover": "/products/coach-signature-tote-bag/2.webp"
+        "name": "Khaki and brown signature",
+        "hex": "#8C6A4A",
+        "swatch": "linear-gradient(135deg, #B08A64 50%, #5A4030 50%)",
+        "cover": "/products/coach-signature-tote-bag/6-e63bea44.webp",
+        "images": []
       },
       {
-        "name": "Black",
-        "hex": "#000000",
-        "images": [],
-        "cover": "/products/coach-signature-tote-bag/3.webp"
+        "name": "Brown and black signature",
+        "hex": "#4A3A33",
+        "swatch": "linear-gradient(135deg, #4A3A33 50%, #1C1C1C 50%)",
+        "cover": "/products/coach-signature-tote-bag/7-5f8ad3b6.webp",
+        "images": []
       },
       {
-        "name": "Floral",
-        "hex": "#E7B7C4",
-        "images": [],
-        "cover": "/products/coach-signature-tote-bag/4.webp"
+        "name": "Graphite signature",
+        "hex": "#3B3B3D",
+        "swatch": "linear-gradient(135deg, #4A4A4C 50%, #1C1C1C 50%)",
+        "cover": "/products/coach-signature-tote-bag/8-a5fe747e.webp",
+        "images": []
       },
       {
-        "name": "White",
-        "hex": "#F5F5F0",
-        "images": [],
-        "cover": "/products/coach-signature-tote-bag/5.webp"
+        "name": "Chalk signature",
+        "hex": "#E6E6E8",
+        "swatch": "linear-gradient(135deg, #EFEFF1 50%, #CFCFD4 50%)",
+        "cover": "/products/coach-signature-tote-bag/9-96ce52af.webp",
+        "images": []
       }
     ],
-    "iconTone": "dark"
+    "colourSlot": 3,
+    "iconTone": "dark",
+    "info": {
+      "care": "canvas",
+      "points": [
+        [
+          "Design",
+          "A structured tote in signature canvas with leather trim."
+        ],
+        [
+          "Handles",
+          "Two top handles to carry by hand."
+        ],
+        [
+          "Strap",
+          "Detachable, adjustable shoulder strap."
+        ],
+        [
+          "Closure",
+          "Zip top."
+        ],
+        [
+          "Inside",
+          "A spacious main compartment for daily essentials."
+        ]
+      ]
+    }
   },
   {
     "slug": "coach-mollie-tote-bag",
@@ -1030,46 +1685,76 @@ export const sampleProducts: SampleProduct[] = [
     ],
     "soldOut": false,
     "images": [
-      "/products/coach-mollie-tote-bag/1.webp",
-      "/products/coach-mollie-tote-bag/2.webp",
-      "/products/coach-mollie-tote-bag/3.webp",
-      "/products/coach-mollie-tote-bag/4.webp",
-      "/products/coach-mollie-tote-bag/5.webp",
-      "/products/coach-mollie-tote-bag/6.webp"
+      "/products/coach-mollie-tote-bag/1-c41eef8f.webp",
+      "/products/coach-mollie-tote-bag/2-88131ee1.webp",
+      "/products/coach-mollie-tote-bag/3-0a835fb9.webp",
+      "/products/coach-mollie-tote-bag/4-dd4e85df.webp",
+      "/products/coach-mollie-tote-bag/5-d52657f7.webp"
     ],
     "colours": [
       {
-        "name": "Beige",
-        "hex": "#E8DCC2",
-        "images": [],
-        "cover": "/products/coach-mollie-tote-bag/1.webp"
+        "name": "Khaki and saddle",
+        "hex": "#CDB79A",
+        "swatch": "linear-gradient(135deg, #D9C7A8 50%, #9A5A30 50%)",
+        "cover": "/products/coach-mollie-tote-bag/4-dd4e85df.webp",
+        "images": []
       },
       {
         "name": "Pink",
-        "hex": "#F0A6C0",
-        "images": [],
-        "cover": "/products/coach-mollie-tote-bag/2.webp"
+        "hex": "#F2C4CC",
+        "swatch": "linear-gradient(135deg, #F2C4CC 50%, #F8E3E6 50%)",
+        "cover": "/products/coach-mollie-tote-bag/6-a24ef0e2.webp",
+        "images": []
       },
       {
         "name": "Yellow",
-        "hex": "#F4E04D",
-        "images": [],
-        "cover": "/products/coach-mollie-tote-bag/3.webp"
+        "hex": "#F2E6A6",
+        "swatch": "linear-gradient(135deg, #F2E6A6 50%, #FAF4D6 50%)",
+        "cover": "/products/coach-mollie-tote-bag/7-db14e6fb.webp",
+        "images": []
       },
       {
-        "name": "Navy",
-        "hex": "#1F2A5C",
-        "images": [],
-        "cover": "/products/coach-mollie-tote-bag/4.webp"
+        "name": "Navy cherry",
+        "hex": "#2E3F66",
+        "swatch": "radial-gradient(circle at 35% 40%, #E0708A 0 18%, transparent 19%), radial-gradient(circle at 65% 62%, #7A1E2C 0 18%, transparent 19%), #2E3F66",
+        "cover": "/products/coach-mollie-tote-bag/8-155aabe8.webp",
+        "images": []
       },
       {
-        "name": "Bronze",
-        "hex": "#B08D57",
-        "images": [],
-        "cover": "/products/coach-mollie-tote-bag/5.webp"
+        "name": "Brown cherry",
+        "hex": "#8C6A4A",
+        "swatch": "radial-gradient(circle at 35% 40%, #E8858F 0 18%, transparent 19%), radial-gradient(circle at 65% 62%, #6A1E2C 0 18%, transparent 19%), #9A7656",
+        "cover": "/products/coach-mollie-tote-bag/9-baa14f44.webp",
+        "images": []
       }
     ],
-    "iconTone": "dark"
+    "colourSlot": 3,
+    "iconTone": "dark",
+    "info": {
+      "care": "canvas",
+      "points": [
+        [
+          "Design",
+          "Signature coated canvas with smooth leather trim."
+        ],
+        [
+          "Handles",
+          "Two leather handles with a buckle detail."
+        ],
+        [
+          "Strap",
+          "Detachable, adjustable strap to wear on the shoulder or cross-body."
+        ],
+        [
+          "Hardware",
+          "Gold-tone, with a leather hang tag."
+        ],
+        [
+          "Inside",
+          "A spacious main compartment for daily essentials."
+        ]
+      ]
+    }
   }
 ];
 

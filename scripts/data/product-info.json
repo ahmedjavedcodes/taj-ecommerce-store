@@ -1,0 +1,218 @@
+{
+  "_note": "The product page's Description and Care guide (owner's request, 25 Dec). Written from the supplier's listings (bismillahbagshop.com) where they are specific and match the photos, in TAJ's words; supplier lines that were generic, wrong (pony hair, home decor) or about authenticity are left out. Only details the supplier gives are listed; nothing else is shown, not even a placeholder (owner's request). care: crystal, metal, canvas or leather. gen-catalogue-data.mjs copies this into src/data/products.ts.",
+  "rose-flower-crystal-clutch": {
+    "care": "metal",
+    "points": [
+      ["Design", "A sculpted flower with six petals."],
+      ["Finish", "Mirror-polished metal that catches the light from every side."],
+      ["Closure", "Hinged opening."],
+      ["Chain", "Two rings at the top to clip on a chain."],
+      ["Occasion", "Weddings, dholkis and dinners."]
+    ]
+  },
+  "crystal-bow-clutch": {
+    "care": "crystal",
+    "points": [
+      ["Design", "A bow with soft folds on both sides."],
+      ["Embellishment", "Fully covered in crystals and rhinestones. Wine red and purple add rows of long-cut stones."],
+      ["Build", "A hard case base, so it keeps its shape."],
+      ["Closure", "Top clasp with two decorative balls."],
+      ["Fits", "Your phone, cards, keys and a lipstick."],
+      ["Occasion", "Weddings, dholkis and formal dinners."]
+    ]
+  },
+  "crystal-bear-clutch": {
+    "care": "crystal",
+    "points": [
+      ["Design", "A sculpted teddy bear with a detailed face and a small flower on the front."],
+      ["Embellishment", "Fully covered in crystals and rhinestones."],
+      ["Build", "A hard case base, so it keeps its shape."],
+      ["Closure", "Secure clasp at the top."],
+      ["Fits", "Your phone, cards, keys and a lipstick."],
+      ["Occasion", "Parties, weddings and festive evenings."]
+    ]
+  },
+  "cat-crystal-clutch": {
+    "care": "crystal",
+    "points": [
+      ["Design", "A sitting cat, sculpted in 3D."],
+      ["Embellishment", "Fully covered in crystals."],
+      ["Closure", "Secure closure at the top."],
+      ["Size", "About 18 to 20 cm tall, 13 to 15 cm wide and 5 to 8 cm deep."],
+      ["Fits", "Your essentials: cards, keys and a lipstick."],
+      ["Occasion", "Weddings, parties and special evenings."]
+    ]
+  },
+  "crystal-swan-clutch": {
+    "care": "crystal",
+    "points": [
+      ["Design", "A swan with a long curved neck. Some colours have a black head or multicolour wings."],
+      ["Embellishment", "Fully covered in crystals."],
+      ["Closure", "Clasp at the top."],
+      ["Fits", "Your essentials: cards, keys and a lipstick."],
+      ["Occasion", "Weddings, parties and special evenings."]
+    ]
+  },
+  "crystal-bird-clutch": {
+    "care": "crystal",
+    "points": [
+      ["Design", "A bird with open filigree feather work."],
+      ["Material", "Metal body set with crystals and rhinestones."],
+      ["Closure", "Hinged opening."],
+      ["Occasion", "Weddings, dholkis and dinners."]
+    ]
+  },
+  "crystal-horse-clutch": {
+    "care": "crystal",
+    "points": [
+      ["Design", "A sculpted horse head."],
+      ["Embellishment", "Covered in crystals."],
+      ["Closure", "Butterfly-style clasp."],
+      ["Occasion", "Weddings, parties and special evenings."]
+    ]
+  },
+  "flower-basket-clutch": {
+    "care": "crystal",
+    "points": [
+      ["Design", "A basket of roses, sculpted in crystal."],
+      ["Base", "A woven-pattern stone base, like a real basket."],
+      ["Occasion", "Weddings, dholkis and dinners."]
+    ]
+  },
+  "crystal-pineapple-clutch": {
+    "care": "crystal",
+    "points": [
+      ["Design", "A pineapple set with crystals, topped with a crown of marquise stones."],
+      ["Occasion", "Weddings, parties and special evenings."]
+    ]
+  },
+  "crystal-globe-clutch": {
+    "care": "crystal",
+    "points": [
+      ["Design", "A round hot-air balloon with a small basket below."],
+      ["Embellishment", "Set with crystals."],
+      ["Strap", "Long chain strap to wear on the shoulder."],
+      ["Occasion", "Weddings, parties and special evenings."]
+    ]
+  },
+  "crystal-butterfly-clutch": {
+    "care": "crystal",
+    "points": [
+      ["Design", "A butterfly with crystal-covered wings."],
+      ["Occasion", "Weddings, parties and special evenings."]
+    ]
+  },
+  "coach-tabby-bag": {
+    "care": "leather",
+    "points": [
+      ["Design", "A structured flap bag with the signature C closure."],
+      ["Size", "About 26 × 15 × 8 cm (10.25 × 6 × 3.25 in)."],
+      ["Straps", "Two detachable straps: a short one to carry on the shoulder and a long one to wear cross-body."],
+      ["Pockets", "An outside slip pocket and pockets inside."],
+      ["Closure", "Snap closure under the flap."]
+    ]
+  },
+  "chanel-classic-flap-quilted-bag": {
+    "care": "leather",
+    "points": [
+      ["Design", "A diamond-quilted flap bag with an interlocking CC turn-lock."],
+      ["Finish", "Pebbled caviar-texture leather that holds its shape."],
+      ["Strap", "Chain strap woven with leather, worn long or doubled on the shoulder."],
+      ["Inside", "Room for your everyday essentials, with compartments to keep them in order."]
+    ]
+  },
+  "aldo-floral-flap-bag": {
+    "care": "leather",
+    "points": [
+      ["Design", "A structured top-handle bag in a floral and butterfly print."],
+      ["Handle", "Braided top handle."],
+      ["Strap", "Long gold chain strap to wear on the shoulder or cross-body."],
+      ["Hardware", "Gold-tone, with a hanging charm tag on a gold chain."]
+    ]
+  },
+  "coach-teri-hobo-bag": {
+    "care": "leather",
+    "points": [
+      ["Design", "A slim shoulder bag inspired by the 90s baguette."],
+      ["Material", "Smooth leather."],
+      ["Closure", "Zip top."],
+      ["Straps", "A short detachable strap for the shoulder and a long adjustable strap to wear cross-body."],
+      ["Hardware", "Metal logo at the front."]
+    ]
+  },
+  "coach-hobo-with-chain-bag": {
+    "care": "canvas",
+    "points": [
+      ["Design", "A curved shoulder bag in signature canvas with leather trim."],
+      ["Straps", "A short chain-and-leather strap for the shoulder and a long detachable strap to wear cross-body."],
+      ["Closure", "Zip top."],
+      ["Hardware", "Gold-tone, with a leather hang tag."]
+    ]
+  },
+  "small-crescent-moon-bag": {
+    "care": "leather",
+    "points": [
+      ["Design", "A small crescent-shaped bag that sits close to the body."],
+      ["Handle", "Short top handle with a swivel clip, and side rings for a strap."],
+      ["Charm", "A C charm on a short chain."],
+      ["Closure", "Zip top."]
+    ]
+  },
+  "coach-bucket-bag": {
+    "care": "canvas",
+    "points": [
+      ["Design", "A bucket shape in signature coated canvas."],
+      ["Strap", "Leather shoulder strap."],
+      ["Inside", "A spacious open interior."],
+      ["Size", "About 30 × 28 × 12 cm."]
+    ]
+  },
+  "chanel-kelly-style-top-handle-bag": {
+    "care": "leather",
+    "points": [
+      ["Design", "A small quilted top-handle bag with a flap and a CC turn-lock."],
+      ["Handle", "Rounded top handle."],
+      ["Strap", "Chain strap woven with leather, to wear on the shoulder or cross-body."]
+    ]
+  },
+  "lv-onthego-tote-bag": {
+    "care": "leather",
+    "points": [
+      ["Design", "A structured tote with an oversized monogram."],
+      ["Finish", "Grained leather with the monogram embossed in."],
+      ["Handles", "Two top handles to carry by hand or on the shoulder."],
+      ["Closure", "Open top."],
+      ["Inside", "One large compartment for daily and work essentials."]
+    ]
+  },
+  "coach-city-tote-bag": {
+    "care": "canvas",
+    "points": [
+      ["Design", "Signature canvas with a cherry print."],
+      ["Material", "Coated canvas with leather handles and trim."],
+      ["Size", "About 33 × 29 × 16 cm (13 × 11.5 × 6.25 in). Fits a 13-inch laptop."],
+      ["Handles", "A 25 cm drop, so it sits on the shoulder."],
+      ["Closure", "Snap closure, with a zip pocket inside."]
+    ]
+  },
+  "coach-signature-tote-bag": {
+    "care": "canvas",
+    "points": [
+      ["Design", "A structured tote in signature canvas with leather trim."],
+      ["Handles", "Two top handles to carry by hand."],
+      ["Strap", "Detachable, adjustable shoulder strap."],
+      ["Closure", "Zip top."],
+      ["Inside", "A spacious main compartment for daily essentials."]
+    ]
+  },
+  "coach-mollie-tote-bag": {
+    "care": "canvas",
+    "points": [
+      ["Design", "Signature coated canvas with smooth leather trim."],
+      ["Handles", "Two leather handles with a buckle detail."],
+      ["Strap", "Detachable, adjustable strap to wear on the shoulder or cross-body."],
+      ["Hardware", "Gold-tone, with a leather hang tag."],
+      ["Inside", "A spacious main compartment for daily essentials."]
+    ]
+  }
+}

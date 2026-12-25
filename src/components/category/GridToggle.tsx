@@ -24,8 +24,8 @@ export function GridToggle({ cols, on, onClick }: { cols: number; on: boolean; o
   );
 }
 
-/** Desktop: 2, 4 or 6 across (4 is the default). Phone: 1 or 2 across (2 is the default). */
-export const DESK_COLS = [2, 4, 6] as const;
+/** Desktop: 2, 3, 4 or 6 across (4 is the default). Phone: 1 or 2 across (1 is the default, owner's request). */
+export const DESK_COLS = [2, 3, 4, 6] as const;
 export const PHONE_COLS = [1, 2] as const;
 export type DeskCols = (typeof DESK_COLS)[number];
 export type PhoneCols = (typeof PHONE_COLS)[number];

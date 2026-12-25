@@ -14,7 +14,7 @@ type Slide = {
   title: string;
   cta: string;
   href: string;
-  /** Slide 1 sits middle-left on desktop; the others bottom-centre. On phone all are bottom-centre. */
+  /** Fancy Clutches and Cross-body sit middle-left on desktop; the others bottom-centre. On phone all are bottom-centre. */
   side?: boolean;
 };
 
@@ -26,6 +26,17 @@ const slides: Slide[] = [
     title: "Fancy Clutches",
     cta: "Shop Fancy Clutches",
     href: categoryLinks.fancyClutches.href,
+    side: true,
+  },
+  {
+    // Back at the owner's request (25 Dec), after Fancy Clutches, with the new street photos.
+    shot: shots.heroCrossBody,
+    alt: "Woman in an olive trench coat carrying a signature-print shoulder bag",
+    script: "Hands free, all day",
+    title: "Cross-body Bags",
+    cta: "Shop Cross-body",
+    href: categoryLinks.crossBody.href,
+    // Text middle-left like Fancy Clutches (owner's request), over the open street on the left of the photo.
     side: true,
   },
   {
@@ -58,7 +69,7 @@ const fadeSide =
 /**
  * Hero slideshow (SPEC.md 6.2). Slides move sideways (owner's request); a touch swipe drags them. Its height is the design's 880px (760px on phone) but never taller
  * than the window, so the whole hero, button included, is visible without scrolling.
- * 3 slides (Cross-body removed at the owner's request), 6 seconds each, looping. Thin dashes under it:
+ * 4 slides (Cross-body back after Fancy Clutches, owner's request 25 Dec), 6 seconds each, looping. Thin dashes under it:
  * the open slide's dash is long and fills over the 6 seconds; tapping a dash jumps there.
  * Swipe on phone. Pauses while the tab is hidden; no autoplay with reduced motion.
  */

@@ -83,3 +83,13 @@ export function TrashIcon({ size = 16, strokeWidth = 1.5, className }: P) {
     </svg>
   );
 }
+
+export function InfoIcon({ size = 14, strokeWidth = 1.4, className }: P) {
+  return (
+    <svg {...base(size)} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5" />
+      <path d="M12 7.5h.01" strokeWidth={2.2} />
+    </svg>
+  );
+}

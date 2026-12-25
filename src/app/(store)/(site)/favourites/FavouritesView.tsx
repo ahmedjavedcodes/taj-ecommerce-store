@@ -10,7 +10,7 @@ import type { Product } from "@/lib/products";
 export function FavouritesView({ products }: { products: Product[] }) {
   const { slugs, ready } = useFavourites();
   const [desk, setDesk] = useState<DeskCols>(4);
-  const [phone, setPhone] = useState<PhoneCols>(2);
+  const [phone, setPhone] = useState<PhoneCols>(1);
   // Nothing until the browser's list is read, so the empty state never flashes before the bags.
   if (!ready) return <div className="min-h-[50vh]" />;
 

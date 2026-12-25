@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/components/bag/BagProvider";
 import { BagIcon, HeartIcon, MenuIcon, WhatsAppIcon } from "@/components/ui/icons";
@@ -24,6 +25,9 @@ const navLink: Record<Variant, string> = {
  * Desktop: Fancy Clutches / Cross-body / Totes, TAJ, Premium Bags / WhatsApp / favourites / bag.
  * Below 1100px (phone and tablet): menu, TAJ, favourites, bag. (The design has search where the heart is.)
  */
+/** The last page shown in this tab. Kept outside the component, so it survives the header remounting on each page. */
+let lastPath: string | null = null;
+
 export function Header({
   variant = "white",
   whatsappHref,
@@ -36,6 +40,21 @@ export function Header({
 }) {
   const [menu, setMenu] = useState(false);
   const burger = useRef<HTMLButtonElement>(null);
+  // Note that the visitor has moved between store pages, so the product page's Back button can go back.
+  const pathname = usePathname();
+  const router = useRouter();
+  // Product pages: a back arrow beside the menu (owner's request). It goes back when the visitor came from another
+  // store page, otherwise to all bags.
+  const showBack = (current ?? pathname)?.startsWith("/products/");
+  const goBack = () => {
+    const fromHere = sessionStorage.getItem("taj-in-app") === "1" || (document.referrer && new URL(document.referrer).origin === location.origin);
+    if (fromHere && history.length > 1) router.back();
+    else router.push("/collections/all");
+  };
+  useEffect(() => {
+    if (lastPath && lastPath !== pathname) sessionStorage.setItem("taj-in-app", "1");
+    lastPath = pathname;
+  }, [pathname]);
   const { count, setOpen } = useCart();
   const { slugs: favs } = useFavourites();
   const favCount = favs.length;
@@ -50,6 +69,7 @@ export function Header({
     <header
       className={`relative z-[2] grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-8 px-10 py-[22px] phone:gap-3 phone:px-4 phone:py-3`}
     >
+      <div className="flex min-w-0 items-center gap-1">
       <button
         ref={burger}
         type="button"
@@ -60,6 +80,18 @@ export function Header({
       >
         <MenuIcon size={24} strokeWidth={1.6} />
       </button>
+      {showBack && (
+        <button
+          type="button"
+          onClick={goBack}
+          aria-label="Go back"
+          className={`-ml-[10px] mr-4 flex size-11 flex-none cursor-pointer items-center justify-center border-none bg-transparent p-0 navc:mr-0 navc:ml-0 ${fg}`}
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </button>
+      )}
       <nav
         aria-label="Main"
         className="flex flex-wrap justify-start gap-x-10 gap-y-1 text-[13px] font-semibold tracking-[0.14em] uppercase navc:hidden"
@@ -70,6 +102,7 @@ export function Header({
           </Link>
         ))}
       </nav>
+      </div>
       <Link href="/" aria-label="TAJ home" className={`text-[40px] leading-none font-bold phone:text-[30px] ${fg}`}>
         TAJ
       </Link>
@@ -88,9 +121,19 @@ export function Header({
           href="/favourites"
           aria-label={favCount ? `Favourites, ${favCount} ${favCount === 1 ? "bag" : "bags"}` : "Favourites"}
           aria-current={current === "/favourites" ? "page" : undefined}
-          className={`flex h-11 w-6 items-center justify-center ${fg}`}
+          data-fav-icon
+          className={`relative flex h-11 w-6 items-center justify-center ${fg}`}
         >
           <HeartIcon size={22} strokeWidth={1.6} filled={favCount > 0} />
+          {/* How many bags are in Favourites (owner's request), drawn like the bag's count. */}
+          {favCount > 0 && (
+            <span
+              key={favCount}
+              className={`absolute -right-[9px] bottom-1 animate-[badge-bump_.35s_cubic-bezier(.2,.8,.2,1)] flex h-[18px] min-w-[18px] items-center justify-center rounded-[9px] border bg-ink text-[11px] tracking-normal text-paper ${look === "overlay" ? "border-paper" : "border-ink"}`}
+            >
+              {favCount}
+            </span>
+          )}
         </Link>
         <button
           type="button"

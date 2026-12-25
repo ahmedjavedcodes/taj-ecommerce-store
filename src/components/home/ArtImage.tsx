@@ -57,7 +57,7 @@ export const shots = {
   heroClutches: { desktop: wide("hero-clutches"), phonePosition: "57% 50%" },
   heroPremium: { desktop: wide("hero-premium"), phone: tall("hero-premium") },
   heroTotes: { desktop: wide("hero-totes"), phone: tall("hero-totes") },
-  heroCrossBody: { desktop: wide("hero-crossbody"), phonePosition: "64% 50%" },
+  heroCrossBody: { desktop: wide("hero-crossbody-street"), phone: tall("hero-crossbody-street") },
   floral: { desktop: wide2x("banner-floral"), phone: tall("banner-floral") },
   crystal: { desktop: wide2x("banner-crystal"), phone: tall("banner-crystal") },
   totes: { desktop: wide2x("banner-totes"), phone: tall("banner-totes") },
