@@ -18,8 +18,8 @@ export default function Privacy() {
         <section>
           <h2 className="font-display mb-2 text-2xl">What we collect</h2>
           <p>
-            When you place an order we keep your name, mobile number, city, address and the bags you ordered. We do not
-            ask for card details, and you do not need an account.
+            When you place an order we keep your name, mobile number, city, address and the bags you ordered, and your
+            email if you give one. We do not ask for card details, and you do not need an account.
           </p>
           <p className="mt-3">
             At checkout, once you have typed your mobile number, we keep your name, number and city even if you don&apos;t
@@ -35,8 +35,9 @@ export default function Privacy() {
           <h2 className="font-display mb-2 text-2xl">Why</h2>
           <p>
             To confirm your order, deliver it and help if something goes wrong. If you leave checkout without ordering, we
-            may message you once on WhatsApp to help you finish it. Knowing how the shop is used helps us improve it. We do
-            not sell your details.
+            may message you once on WhatsApp to help you finish it. If you give your email and leave &quot;Email me new
+            offers and products&quot; ticked, we email you new bags and offers; untick it, or ask us any time, and we stop.
+            Knowing how the shop is used helps us improve it. We do not sell your details.
           </p>
           <p className="mt-3">
             When we advertise on Instagram, Facebook, TikTok or Google, their tools on this site note pages viewed, bags

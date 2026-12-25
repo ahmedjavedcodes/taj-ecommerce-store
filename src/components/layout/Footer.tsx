@@ -39,7 +39,7 @@ export async function Footer() {
             <Link href="/#trust" className={link}>
               Delivery
             </Link>
-            <Link href="/#trust" className={link}>
+            <Link href="/returns" className={link}>
               Returns
             </Link>
             <a href={wa} className={link}>

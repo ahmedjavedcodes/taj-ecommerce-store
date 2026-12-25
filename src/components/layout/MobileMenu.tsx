@@ -28,7 +28,7 @@ const more = [
   { name: "Crystal Clutches", href: "/#crystal" },
   { name: "The Lookbook", href: "/#lookbook" },
   { name: "How to Order", href: "/#trust" },
-  { name: "Delivery & Returns", href: "/#trust" },
+  { name: "Delivery & Returns", href: "/returns" },
 ];
 
 /** Full-screen text menu on ivory, for phones. Slides in from the left (like the bag from the right) and back out. */

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, ViewTransition } from "react";
@@ -377,7 +378,11 @@ export function ProductView({
                 <strong className="font-semibold text-ink">Delivery charge:</strong> {formatPKR(DELIVERY_CHARGE)}, free on orders of {formatPKR(FREE_DELIVERY_FROM)} or more.
               </li>
               <li>
-                <strong className="font-semibold text-ink">Exchanges and returns:</strong> [YOUR POLICY].
+                <strong className="font-semibold text-ink">Returns:</strong> 7 days after you receive it, unused, with tags and
+                in its original packaging.{" "}
+                <Link href="/returns" className="text-ink underline underline-offset-4">
+                  Returns policy
+                </Link>
               </li>
             </ul>
           </InfoSection>

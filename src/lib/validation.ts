@@ -38,6 +38,15 @@ export const checkoutSchema = z
       .string()
       .trim()
       .refine((v) => normalisePKMobile(v) !== null, "Please enter a Pakistani mobile number, like 0300 1234567."),
+    // Optional (owner's request, 25 Dec): for order updates and, if they keep the box ticked, new offers.
+    email: z
+      .string()
+      .trim()
+      .max(120, "Please keep your email under 120 characters.")
+      .optional()
+      .default("")
+      .refine((v) => v === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), "Please enter an email like name@example.com, or leave it empty."),
+    emailOffers: z.string().optional(),
     city: z.string().trim().min(1, "Please choose your city."),
     otherCity: z.string().trim().max(60).optional().default(""),
     area: z.string().trim().min(2, "Please enter your area or society, like DHA Phase 5.").max(80),

@@ -17,6 +17,8 @@ export async function placeOrder(_prev: CheckoutState, formData: FormData): Prom
   const parsed = checkoutSchema.safeParse({
     name: formData.get("name") ?? "",
     phone: formData.get("phone") ?? "",
+    email: formData.get("email") ?? "",
+    emailOffers: formData.get("emailOffers") ?? undefined,
     city: formData.get("city") ?? "",
     otherCity: formData.get("otherCity") ?? "",
     area: formData.get("area") ?? "",
@@ -70,6 +72,16 @@ export async function placeOrder(_prev: CheckoutState, formData: FormData): Prom
 
   const order = (data as { out_id: string; out_order_no: number }[])[0];
   updateTag(CATALOGUE_TAG); // stock changed
+
+  // Email and the offers opt-in (supabase/migrations/0008_order_email.sql). The order is already placed, so a
+  // failure here (for example before that migration is run) is logged and never stops the buyer.
+  if (f.email) {
+    const { error: emailError } = await db
+      .from("orders")
+      .update({ email: f.email.toLowerCase(), email_offers: Boolean(f.emailOffers) })
+      .eq("id", order.out_id);
+    if (emailError) console.error("Saving the order email failed", emailError.message);
+  }
 
   after(() => notifyOwner(order.out_id).catch((e) => console.error("Order email failed", e)));
   redirect(`/order/${order.out_id}?placed=1`);

@@ -295,7 +295,7 @@ export function CheckoutForm() {
 
         <h1 className="m-0 text-[30px] leading-[1.05] font-extrabold uppercase phone:text-[24px]">Checkout</h1>
 
-        <section className="flex flex-col gap-3" aria-labelledby="co-delivery">
+        <section className="flex flex-col gap-4" aria-labelledby="co-delivery">
           <h2 id="co-delivery" className={sectionTitle}>
             Delivery details
           </h2>
@@ -309,6 +309,15 @@ export function CheckoutForm() {
             error={errors.phone}
             hint="We'll confirm your order on this number on WhatsApp. We keep it once you've typed it, so we can help if your order doesn't go through."
           />
+          {/* The email and its offers box are one block, so the spacing around it matches the other fields. */}
+          <div className="flex flex-col gap-[10px]">
+            <Field name="email" label="Email (optional)" type="email" inputMode="email" autoComplete="email" error={errors.email} />
+            {/* Ticked by default (owner's request). */}
+            <label className="flex min-h-6 cursor-pointer items-center gap-[10px] text-[14px] leading-[1.4] text-ink">
+              <input type="checkbox" name="emailOffers" defaultChecked className="m-0 size-4 flex-none cursor-pointer accent-[var(--ink)]" />
+              Email me new offers and products
+            </label>
+          </div>
           <div className="flex flex-col gap-1">
             <div className="relative">
               <select

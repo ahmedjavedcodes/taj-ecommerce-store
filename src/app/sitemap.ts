@@ -8,5 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...Object.keys(collections).map((c) => ({ url: `${site.url}/collections/${c}`, changeFrequency: "daily" as const, priority: 0.8 })),
     ...allProducts().map((p) => ({ url: `${site.url}/products/${p.slug}`, changeFrequency: "weekly" as const, priority: 0.7 })),
     { url: `${site.url}/privacy`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${site.url}/returns`, changeFrequency: "yearly", priority: 0.2 },
   ];
 }
