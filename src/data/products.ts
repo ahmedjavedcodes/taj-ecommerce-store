@@ -1703,14 +1703,14 @@ export const sampleProducts: SampleProduct[] = [
         "name": "Pink",
         "hex": "#F2C4CC",
         "swatch": "linear-gradient(135deg, #F2C4CC 50%, #F8E3E6 50%)",
-        "cover": "/products/coach-mollie-tote-bag/6-a24ef0e2.webp",
+        "cover": "/products/coach-mollie-tote-bag/6-e90aed40.webp",
         "images": []
       },
       {
         "name": "Yellow",
         "hex": "#F2E6A6",
         "swatch": "linear-gradient(135deg, #F2E6A6 50%, #FAF4D6 50%)",
-        "cover": "/products/coach-mollie-tote-bag/7-db14e6fb.webp",
+        "cover": "/products/coach-mollie-tote-bag/7-78f48f79.webp",
         "images": []
       },
       {
