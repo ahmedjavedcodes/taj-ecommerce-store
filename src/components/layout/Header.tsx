@@ -1,12 +1,13 @@
 "use client";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useCart } from "@/components/bag/BagProvider";
 import { BagIcon, HeartIcon, MenuIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { useFavourites } from "@/lib/favourites";
 import { categoryLinks } from "@/lib/nav";
 import { MobileMenu } from "./MobileMenu";
+import { NavTracker } from "./NavTracker";
 
 type Variant = "overlay" | "white";
 
@@ -25,9 +26,6 @@ const navLink: Record<Variant, string> = {
  * Desktop: Fancy Clutches / Cross-body / Totes, TAJ, Premium Bags / WhatsApp / favourites / bag.
  * Below 1100px (phone and tablet): menu, TAJ, favourites, bag. (The design has search where the heart is.)
  */
-/** The last page shown in this tab. Kept outside the component, so it survives the header remounting on each page. */
-let lastPath: string | null = null;
-
 export function Header({
   variant = "white",
   whatsappHref,
@@ -40,21 +38,15 @@ export function Header({
 }) {
   const [menu, setMenu] = useState(false);
   const burger = useRef<HTMLButtonElement>(null);
-  // Note that the visitor has moved between store pages, so the product page's Back button can go back.
-  const pathname = usePathname();
   const router = useRouter();
   // Product pages: a back arrow beside the menu (owner's request). It goes back when the visitor came from another
   // store page, otherwise to all bags.
-  const showBack = (current ?? pathname)?.startsWith("/products/");
+  const showBack = current?.startsWith("/products/") ?? false;
   const goBack = () => {
     const fromHere = sessionStorage.getItem("taj-in-app") === "1" || (document.referrer && new URL(document.referrer).origin === location.origin);
     if (fromHere && history.length > 1) router.back();
     else router.push("/collections/all");
   };
-  useEffect(() => {
-    if (lastPath && lastPath !== pathname) sessionStorage.setItem("taj-in-app", "1");
-    lastPath = pathname;
-  }, [pathname]);
   const { count, setOpen } = useCart();
   const { slugs: favs } = useFavourites();
   const favCount = favs.length;
@@ -157,6 +149,9 @@ export function Header({
 
   return (
     <>
+      <Suspense fallback={null}>
+        <NavTracker />
+      </Suspense>
       <div
         // z-40: above product cards (their hearts sit at z-2) when the bar is pinned over them.
         className={variant === "overlay" ? "absolute inset-x-0 top-0 z-40" : "relative z-40"}

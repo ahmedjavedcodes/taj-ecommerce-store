@@ -498,8 +498,10 @@ export function ProductView({
         <div className="flex items-baseline justify-between gap-3 pb-2">
           <p className="m-0 min-w-0 text-[16px] font-medium leading-[1.3]">
             {p.name}
-            {/* The picked colour next to the name (owner's request). */}
-            {p.colours.length > 0 && <span className={`font-normal ${col ? "text-ink" : "text-muted"}`}> · {col ? col.name : "Choose a colour"}</span>}
+            {/* The picked colour on its own line under the name (owner's request). */}
+            {p.colours.length > 0 && (
+              <span className={`block text-[14px] font-normal ${col ? "text-ink" : "text-muted"}`}>{col ? col.name : "Choose a colour"}</span>
+            )}
           </p>
           <p className="m-0 flex-none text-right text-[16px] font-medium tabular-nums">
             {p.price}
